@@ -179,6 +179,92 @@ def face_stats(state):
     return sorted(rows, key=lambda x: -x[1])
 
 
+# ------------------------------------------------ self-learning (owner, 11-29: "grow the page by itself over time")
+LEARN_STOP = set("the a an and or of to in on for with from at by as is are was be after over amid new his her their its "
+                 "says said just will about into this that than more most facts fact first again big top could would "
+                 "now how why what who has have had not but all out up off can may gets get got makes make elon musk "
+                 "musk's elon's".split())
+# hook styles the A/B test tries; the AI writes the first spoken line and the headline in that style
+HOOKS = {
+    "number": "Open with the most striking NUMBER or dollar figure from the facts (like '$450 billion gone in two days.').",
+    "question": "Open with a short, surprising QUESTION that the story then answers (like 'What if your car drove itself "
+                "to work tomorrow?'), using only the facts.",
+    "clash": "Open with the CLASH or the boldest claim: who against whom, or the most daring move (like 'Elon Musk just "
+             "fired back at Sam Altman.'), using only the facts.",
+}
+
+
+def _matured(state, days=30, min_hours=20):
+    """Live posts with stats that had time to collect views (20 h) and are not too old (30 days)."""
+    now, out = datetime.now(timezone.utc), []
+    for r in state["posted"]:
+        if r.get("dry_run") or not r.get("stats"):
+            continue
+        try:
+            age = now - datetime.fromisoformat(r["time"])
+        except Exception:
+            continue
+        if timedelta(hours=min_hours) <= age <= timedelta(days=days):
+            out.append(r)
+    return out
+
+
+def word_weights(state):
+    """What THIS page's audience reacts to, learned from the last 30 days: for every headline word used in 3+ posts,
+    how its posts scored against the typical post (log ratio, -1..+1). E.g. 'cybertruck' +0.8, 'midterms' -0.7."""
+    import math
+    import re
+    import statistics
+    recs = _matured(state)
+    if len(recs) < 20:
+        return {}
+    typical = statistics.median(score(r["stats"]) for r in recs) or 1
+    by_word = defaultdict(list)
+    for r in recs:
+        words = set(re.findall(r"[a-z0-9$]+", r.get("headline", "").replace("*", "").lower())) - LEARN_STOP
+        for w in words:
+            if len(w) >= 3:
+                by_word[w].append(score(r["stats"]))
+    return {w: max(-1.0, min(1.0, math.log((statistics.median(v) + 1) / (typical + 1))))
+            for w, v in by_word.items() if len(v) >= 3}
+
+
+def learned_appeal(text, weights):
+    """-1..+1: how well a topic's words did on this page (average of its known words)."""
+    import re
+    hits = [weights[w] for w in set(re.findall(r"[a-z0-9$]+", text.lower())) if w in weights]
+    return sum(hits) / len(hits) if hits else 0.0
+
+
+def pick_hook(state):
+    """A/B test of the hook styles: each style is tried until it has 3 matured posts; then the best-scoring one is
+    used, with every 4th post still trying another style so the winner keeps being checked."""
+    import statistics
+    recs = [r for r in _matured(state, days=21) if r.get("hook") in HOOKS]
+    scores = {h: [score(r["stats"]) for r in recs if r["hook"] == h] for h in HOOKS}
+    now = datetime.now(timezone.utc)
+    turn = now.timetuple().tm_yday * 24 + now.hour
+    untested = [h for h in HOOKS if len(scores[h]) < 3]
+    if untested:
+        return untested[turn % len(untested)]
+    ranked = sorted(HOOKS, key=lambda h: -statistics.median(scores[h]))
+    if turn % 4 == 0:  # explore
+        return ranked[1 + turn % (len(ranked) - 1)]
+    return ranked[0]
+
+
+def learning_notes(state, hook):
+    """Text for the AI: the hook style to use and the comment questions that got the most replies here."""
+    notes = f"HOOK STYLE FOR THIS POST (an A/B test on this page): {HOOKS[hook]}\n"
+    asked = sorted((r for r in _matured(state) if r.get("first_comment") and r["stats"].get("comments", 0) >= 5),
+                   key=lambda r: -r["stats"].get("comments", 0))[:3]
+    if asked:
+        notes += ("Questions that got the MOST comments on this page (write the closing question and first_comment "
+                  "in this style): " + " | ".join(f"\"{r['first_comment'][:90]}\" ({r['stats']['comments']} comments)"
+                                                 for r in asked) + "\n")
+    return notes + "\n"
+
+
 def star_face(state):
     """The page's best-performing face (needs 2+ posts), else Elon Musk."""
     return next((f for f, _, _, n in face_stats(state) if n >= 2), "Elon Musk")

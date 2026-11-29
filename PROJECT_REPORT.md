@@ -89,6 +89,15 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   (clarity for any 18-65 viewer) and the rewrite ask for plain words (no slang) that are still exciting and modern:
   money, what it means for ordinary people, cool future tech, records and 'first ever' moments, clashes, comeback
   stories, and questions asking their opinion ('Genius or reckless?', 'Would you buy one?').
+- **Self-learning (owner, 11-29: 'grow the page by itself over time'):**
+  - `insights.word_weights`: every run learns from the last 30 days which headline words did better or worse than
+    the typical post (log ratio, -1..+1, words in 3+ posts); star topics are ranked by the fixed rule + this.
+  - `insights.pick_hook`: A/B test of hook styles (number / question / clash); each needs 3 matured posts, then
+    the best one is used and every 4th post tries another (`record['hook']`).
+  - `insights.learning_notes`: the questions that got the most comments (`record['first_comment']`) are shown
+    to the AI as the style for new questions.
+  - A scheduled task on the owner's PC (`hype-atlas-review`, every 3 days, 11 AM PKT) has Claude review runs,
+    errors, quotas and the views trend, prepare fixes and ask for 'haan' before pushing.
 - **Clean Reels + self-healing (owner, 11-29, after views fell from ~1,480 to ~500 per post):**
   - Reels show only the logo/name, a small '+ Follow' pill (top right) and a small '★ Send Stars' pill (right side),
     both for the first 3 s (`reel.LABELS_UNTIL`); no category badge, Part pill, giveaway counter or big Stars pill.

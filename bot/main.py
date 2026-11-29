@@ -386,14 +386,19 @@ def main():
                 pool.append(c)
         except Exception as e:
             print(f"[main] extra sources for {star} failed: {e}")
-        # what goes viral here first (Tesla products, big money, SpaceX; politics and niche tech last), then
-        # buzzing on several platforms; politics is still used when it is the only fresh news
-        pool.sort(key=lambda c: (-star_appeal(c), -len(c.get("trends") or [])))
+        # what goes viral here first: the fixed rule (Tesla products, big money, SpaceX; politics and niche tech
+        # last) plus what the page itself learned from its last 30 days (insights.word_weights), then buzz across
+        # platforms; politics is still used when it is the only fresh news
+        weights = insights.word_weights(state)
+        learned = lambda c: insights.learned_appeal(
+            c["topic"] + " " + " ".join(n["title"] for n in c["news"][:3]), weights)
+        pool.sort(key=lambda c: (-(star_appeal(c) + learned(c)), -len(c.get("trends") or [])))
         if recovering(state):  # views fell: only what goes viral here, when there is any
-            pool = [c for c in pool if star_appeal(c) >= 1] or pool
-            print("[main] recovery mode: only Tesla / SpaceX / big-money topics")
+            pool = [c for c in pool if star_appeal(c) + learned(c) >= 1] or pool
+            print("[main] recovery mode: only the topics that go viral here")
+        print(f"[main] learned from {len(weights)} headline words of the last 30 days")
         for c in pool[:5]:
-            print(f"[main]   appeal {star_appeal(c):+d} | {c['topic'][:70]}")
+            print(f"[main]   appeal {star_appeal(c):+d} learned {learned(c):+.2f} | {c['topic'][:70]}")
         pool = pool[:10]
         try:
             pool.append(trends.person_facts(star))
@@ -470,6 +475,9 @@ def main():
                 print(f"[main] star slot: dropping '{q['headline'][:60]}' (not about {star})")
         return keep
 
+    hook = insights.pick_hook(state)  # the A/B-tested hook style for this post
+    special += insights.learning_notes(state, hook)
+    print(f"[main] hook style: {hook}")
     add_facts(candidates)
     known = candidates + all_candidates  # what the AI editor checks the scripts against
     posts = star_only(ai.write_posts(candidates, already, config.POSTS_PER_RUN + 2, performance, special))
@@ -647,7 +655,8 @@ def main():
                   "badge": p.get("badge", ""), "slot": f"{slot:%H}" if slot else "",
                   "face": p.get("wiki_title", "") if p.get("_person") else "",
                   "share_groups": p.get("share_groups", [])[:3],
-                  "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}
+                  "time": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+                  "hook": hook, "first_comment": p.get("first_comment", "")[:200]}  # what the page learns from
         if life_key and facts_topic and norm(p.get("topic", "")) == facts_topic:
             record["life"], record["life_part"] = life_key, part  # this chapter is told: the next slot takes another
         if config.DRY_RUN:
