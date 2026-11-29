@@ -25,6 +25,14 @@ def page_followers():
         return None
 
 
+def ig_media(media_id):
+    """(media_type, url) of an Instagram post: lets a post that only reached Instagram be retried on Facebook."""
+    r = requests.get(_url(media_id), timeout=30, params={
+        "fields": "media_type,media_url", "access_token": config.FB_PAGE_TOKEN})
+    data = _check(r, "Instagram media lookup")
+    return data.get("media_type", ""), data.get("media_url", "")
+
+
 def _check(r, what):
     try:
         data = r.json()

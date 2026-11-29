@@ -3,6 +3,8 @@ import json
 import os
 import re
 import sys
+
+import requests
 from datetime import datetime, timedelta, timezone
 
 from . import ai, config, growth, insights, meta, poster, reel, trends, youtube
@@ -196,6 +198,89 @@ def facts_for(p, cands):
     return "\n".join(f"- {n['title']}: {n.get('snippet', '')[:1200]}" for n in items)
 
 
+def retry_facebook(state):
+    """Owner, 11-29: a post must not be lost when Facebook refuses it for a while (spam limit, server error).
+    Posts of the last 6 hours that reached Instagram but not Facebook are posted to Facebook again from the
+    Instagram copy, at most twice, one hour apart (every run is about an hour after the last)."""
+    if config.DRY_RUN or not config.POST_TO_FACEBOOK:
+        return
+    now = datetime.now(timezone.utc)
+    for rec in state["posted"][-10:]:
+        if (rec.get("dry_run") or rec.get("facebook") or not rec.get("instagram") or not rec.get("caption")
+                or rec.get("fb_retries", 0) >= 2):
+            continue
+        try:
+            age = now - datetime.fromisoformat(rec["time"])
+            last = datetime.fromisoformat(rec.get("fb_retry_at", rec["time"]))
+        except Exception:
+            continue
+        if age > timedelta(hours=6) or now - last < timedelta(minutes=50):
+            continue
+        rec["fb_retries"], rec["fb_retry_at"] = rec.get("fb_retries", 0) + 1, now.isoformat(timespec="minutes")
+        try:
+            kind, url = meta.ig_media(rec["instagram"])
+            path = os.path.join(config.OUTPUT_DIR, f"retry-{rec['key'][:40]}" + (".mp4" if kind == "VIDEO" else ".jpg"))
+            os.makedirs(config.OUTPUT_DIR, exist_ok=True)
+            data = requests.get(url, timeout=120)
+            data.raise_for_status()
+            with open(path, "wb") as f:
+                f.write(data.content)
+            if kind == "VIDEO":
+                rec["facebook_reel"] = rec["facebook"] = meta.publish_reel(path, rec["caption"])
+            else:
+                rec["facebook_photo_id"], rec["facebook"] = meta.post_facebook_photo(path, rec["caption"])
+            rec.pop("facebook_error", None)
+            print(f"[retry] '{rec['headline'][:50]}' is now on Facebook too (try {rec['fb_retries']})")
+        except Exception as e:
+            rec["facebook_error"] = str(e)[:300]
+            print(f"[retry] Facebook still refuses '{rec['headline'][:50]}' (try {rec['fb_retries']}): {str(e)[:150]}")
+        save_state(state)
+
+
+def recovering(state):
+    """Recovery mode (set by health_check): views fell sharply, so the bot plays it safe for a day."""
+    try:
+        return datetime.now(timezone.utc) < datetime.fromisoformat(state.get("recovery_until", ""))
+    except ValueError:
+        return False
+
+
+def health_check(state):
+    """Once a day (owner, 11-29: 'improve by itself instead of telling me'): the posts of the last day (24-48 h
+    old) against the 7 days before them. If the typical post got less than half the views, recovery mode for the
+    next 24 h: only the topics that go viral here (Tesla products, big money, SpaceX), and no Stars / giveaway
+    asks in captions and comments (Facebook can cut the reach of posts that keep asking)."""
+    import statistics
+    now = datetime.now(timezone.utc)
+    today = (now - timedelta(hours=5)).date().isoformat()  # the New York day
+    if state.get("health_date") == today:
+        return
+    state["health_date"] = today
+    recent, base = [], []
+    for r in state["posted"]:
+        if r.get("dry_run") or (r.get("stats") or {}).get("views") is None:
+            continue
+        try:
+            age = now - datetime.fromisoformat(r["time"])
+        except Exception:
+            continue
+        views = r["stats"].get("views", 0)
+        if timedelta(hours=24) <= age < timedelta(hours=48):
+            recent.append(views)
+        elif timedelta(days=2) <= age < timedelta(days=9):
+            base.append(views)
+    if len(recent) < 3 or len(base) < 10:
+        print(f"[health] not enough data yet ({len(recent)} recent, {len(base)} older posts)")
+        return
+    r_med, b_med = statistics.median(recent), statistics.median(base)
+    print(f"[health] last day: typical post {r_med:.0f} views; the 7 days before: {b_med:.0f}")
+    if r_med < 0.5 * b_med:
+        state["recovery_until"] = (now + timedelta(hours=24)).isoformat(timespec="minutes")
+        print("[health] views fell by more than half -> recovery mode for 24 h: best topics only, no Stars or "
+              "giveaway asks in captions and comments")
+    save_state(state)
+
+
 def engage(state):
     """Live runs: answer comments and the daily growth to-do."""
     if config.DRY_RUN:
@@ -215,6 +300,11 @@ def main():
         insights.update_stats(state)
     except Exception as e:
         print(f"[insights] stats skipped: {e}")
+    for step in (retry_facebook, health_check):  # never let a safety step stop the posting
+        try:
+            step(state)
+        except Exception as e:
+            print(f"[main] {step.__name__} skipped: {e}")
     if not should_post_now(state):
         engage(state)  # between slots: answer comments + daily to-do
         return 0
@@ -299,6 +389,9 @@ def main():
         # what goes viral here first (Tesla products, big money, SpaceX; politics and niche tech last), then
         # buzzing on several platforms; politics is still used when it is the only fresh news
         pool.sort(key=lambda c: (-star_appeal(c), -len(c.get("trends") or [])))
+        if recovering(state):  # views fell: only what goes viral here, when there is any
+            pool = [c for c in pool if star_appeal(c) >= 1] or pool
+            print("[main] recovery mode: only Tesla / SpaceX / big-money topics")
         for c in pool[:5]:
             print(f"[main]   appeal {star_appeal(c):+d} | {c['topic'][:70]}")
         pool = pool[:10]
@@ -531,7 +624,7 @@ def main():
             if not p["caption"].startswith("📖"):
                 p["caption"] = f"📖 Elon Musk's Life, Part {part}\n\n" + p["caption"].strip()
             follow_line = f"👉 Follow Hype Atlas so you don't miss Part {part + 1} tomorrow 🚀 #HypeAtlas"
-        if config.GIVEAWAY_ON:  # the 10K giveaway event (rules are in the event, not in every caption)
+        if config.GIVEAWAY_ON and not recovering(state):  # the 10K giveaway event (rules are in the event)
             # the link once a day only, in the first star Reel (3:05 PM ET): the same link in every caption and
             # comment got the Page spam-limited (code 368, 11-29); the other posts point to the pinned event
             now_slot = current_slot(datetime.now(timezone.utc))
@@ -539,7 +632,7 @@ def main():
                     else "see the pinned event on our Page")
             follow_line += ("\n🎁 10K FOLLOWER GIVEAWAY: if we hit 10,000 followers by Dec 26, 10 followers win $100 "
                             f"each! Free to join, {link}")
-        if config.STARS_ON:  # Stars are real money for the page: a friendly ask, never a promise or bait
+        if config.STARS_ON and not recovering(state):  # Stars are real money: a friendly ask, never bait
             follow_line += ("\n⭐ Enjoying Elon's Life series? Send Stars to support the next part!" if part
                             else "\n⭐ Like what we do? Support Hype Atlas with Stars!")
         caption = p["caption"].strip() + "\n\n" + follow_line + "\n\n" + " ".join("#" + h for h in tags)
@@ -616,7 +709,7 @@ def main():
                 print(f"[threads] skipped: {e}")
         if config.FIRST_COMMENT and res.get("facebook"):
             comment = p.get("first_comment", "")
-            if config.GIVEAWAY_ON:  # the giveaway in every comment section (the Page's own comment shows first).
+            if config.GIVEAWAY_ON and not recovering(state):  # the giveaway in every comment section.
                 # No link here: the same link in every caption AND comment got the Page spam-limited (code 368,
                 # 11-29); the caption carries the link once
                 comment = (comment + "\n\n" if comment else "") + ("🎁 10K Follower Giveaway: 10 followers win $100! "
@@ -626,6 +719,8 @@ def main():
             print("[main] Upload failed on both platforms.")
             save_state(state)
             return 1
+        if not config.DRY_RUN and not res.get("facebook") and config.POST_TO_FACEBOOK:
+            record["caption"] = caption  # Facebook refused it: retry_facebook posts it again next hour
         state["posted"].append(record)
         done_keys.add(p["key"])
         made += 1

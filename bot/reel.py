@@ -33,7 +33,6 @@ PHOTO_W = 1920       # Wikimedia copy width: 1280px photos were blown up ~1.5-2x
 SCENE = 2.0          # target seconds per scene
 MAX_SCENES = 9
 VOICE_AT = 0.3       # narration starts after the hook frame
-FOLLOW_FROM = 1.0   # the follow label from the 1st second (owner, 11-24: ask viewers to follow from second 1)
 END_LEN = 1.8        # follow banner at the end (when there is no voice to time it)
 SUB_Y = 1225         # centre of the subtitles: low in the Reels safe zone, under the face (owner: a bit lower)
 FACE_Y = 720         # where a face is placed: below the logo, above the subtitles
@@ -710,22 +709,8 @@ def _header_layer(post):
         layer.alpha_composite(lg, (x, y))
     d.text((x + 120, y + 4), "HYPE ATLAS", font=_font("bold", 40), fill=WHITE, stroke_width=2, stroke_fill=(0, 0, 0))
     d.text((x + 122, y + 56), "VIRAL & TRENDING", font=_font("bold", 22), fill=YELLOW, stroke_width=2, stroke_fill=(0, 0, 0))
-    bf = _font("bold", 28)
-    label = (post.get("badge") or "TRENDING").upper()[:18]
-    bw = int(d.textlength(label, font=bf)) + 80
-    bx, by, bh = x, y + 130, 60
-    _paste_rounded(layer, _hgradient(bw, bh, [PINK, ORANGE]).convert("RGBA"), (bx, by), bh // 2)
-    d = ImageDraw.Draw(layer)
-    d.ellipse([bx + 24, by + bh // 2 - 8, bx + 40, by + bh // 2 + 8], fill=WHITE)
-    d.text((bx + 52, by + 13), label, font=bf, fill=WHITE)
-    if post.get("_life_part"):  # owner, 11-11: the series part on top, all through the Reel
-        pf = _font("bold", 58)
-        text = f"ELON'S LIFE  •  PART {post['_life_part']}"
-        pw, ph = int(d.textlength(text, font=pf)) + 90, 96
-        px, py = (RW - pw) // 2, by + bh + 34 + (GIVE_EXTRA if config.GIVEAWAY_ON else 0)
-        _paste_rounded(layer, _hgradient(pw, ph, [YELLOW, ORANGE]).convert("RGBA"), (px, py), ph // 2)
-        d = ImageDraw.Draw(layer)
-        d.text((px + 45, py + 17), text, font=pf, fill=(15, 15, 20))
+    # owner, 11-29: no category badge, Part pill, giveaway counter or big Stars pill on the Reel any more: they
+    # covered the top third of the video and views fell; only small follow / Stars labels for the first 3 s
     return layer
 
 
@@ -771,61 +756,41 @@ def _draw_subtitle(frame, chunk, t, font):
         x += ww + space
 
 
-GIVE_EXTRA = 56  # giveaway: the follow label has a 2nd line (counter + progress bar), the pills below move down
+LABELS_UNTIL = 3.0  # owner, 11-29: the small follow and Stars labels only in the first 3 seconds, then a clean video
 
 
 def _follow_label(post):
-    """Small '+ Follow for daily Elon Musk news' pill next to the category badge, on screen from 1s to the end:
-    most viewers leave before the end banner, so the reason to follow must show while they watch.
-    During the 10K giveaway: '+ Follow & win $100' with the live counter and a progress bar under it."""
-    from .poster import giveaway_status
+    """Small '+ Follow' pill at the top right, under the Reels top bar, for the first 3 seconds only."""
     layer = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    f = _font("bold", 34)  # owner, 11-24: 'a little more visible' -> bigger, brand yellow, with a shadow
-    text = "+ Follow & win $100: see pinned event" if config.GIVEAWAY_ON else f"+ Follow for {FOLLOW_PROMISE}"
-    f2, status = _font("bold", 27), giveaway_status(post) if config.GIVEAWAY_ON else ""
-    w = int(max(d.textlength(text, font=f), d.textlength(status, font=f2) if status else 0)) + 60
-    h = 72 + (GIVE_EXTRA if status else 0)
-    x, y = RW - PAD + 22 - w, 150 + 124  # right side, level with the category badge (below the Reels top bar)
-    shadow = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle([x + 4, y + 6, x + w + 4, y + h + 6], radius=36, fill=(0, 0, 0, 150))
-    layer.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(6)))
-    d.rounded_rectangle([x, y, x + w, y + h], radius=36, fill=YELLOW + (255,), outline=(255, 255, 255, 255), width=3)
-    d.text((x + 30, y + 15), text, font=f, fill=(15, 15, 20))
-    if status:
-        d.text((x + 30, y + 60), status, font=f2, fill=(15, 15, 20))
-        done = min(1.0, (post.get("_followers") or 0) / 10000)
-        bx0, bx1, by0 = x + 30, x + w - 30, y + h - 24
-        d.rounded_rectangle([bx0, by0, bx1, by0 + 12], radius=6, fill=(15, 15, 20, 255))
-        if done:
-            d.rounded_rectangle([bx0, by0, bx0 + max(12, int((bx1 - bx0) * done)), by0 + 12], radius=6, fill=PINK)
+    f = _font("bold", 28)
+    text = f"+ Follow for {FOLLOW_PROMISE}"
+    w, h = int(d.textlength(text, font=f)) + 48, 58
+    x, y = RW - PAD + 22 - w, 150 + 124
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=YELLOW + (240,), outline=(255, 255, 255, 230), width=2)
+    d.text((x + 24, y + 13), text, font=f, fill=(15, 15, 20))
     return layer
 
 
 def _stars_label(post):
-    """'★ Send Stars to support Hype Atlas' pill under the top labels (owner, 11-24: nobody reads captions, so the
-    Stars ask has to be in the video). The star is drawn: the font has no emoji."""
+    """Small '★ Send Stars' pill on the right side, mid-height, for the first 3 seconds only (owner, 11-29).
+    The star is drawn: the font has no emoji."""
     import math
     layer = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    f = _font("bold", 36)
-    part = post.get("_life_part")
-    text = f"Send Stars to support Part {part + 1}" if part else "Send Stars to support Hype Atlas"
-    w, h = int(d.textlength(text, font=f)) + 130, 76
-    x, y = (RW - w) // 2, (150 + 124 + 72 + 28 + ((96 + 22) if part else 0)  # under the badge row (and Part pill)
-                           + (GIVE_EXTRA if config.GIVEAWAY_ON else 0))
+    f = _font("bold", 26)
+    text = "Send Stars"
+    w, h = int(d.textlength(text, font=f)) + 74, 54
+    x, y = RW - 24 - w, 820  # right edge, beside the face, above the subtitles
     _paste_rounded(layer, _hgradient(w, h, [PINK, ORANGE]).convert("RGBA"), (x, y), h // 2)
     d = ImageDraw.Draw(layer)
-    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, outline=(255, 255, 255, 255), width=3)
-    cx, cy, r = x + 52, y + h // 2, 24
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, outline=(255, 255, 255, 230), width=2)
+    cx, cy, r = x + 28, y + h // 2, 15
     star = [(cx + (r if k % 2 == 0 else r * 0.45) * math.sin(k * math.pi / 5),
              cy - (r if k % 2 == 0 else r * 0.45) * math.cos(k * math.pi / 5)) for k in range(10)]
     d.polygon(star, fill=YELLOW, outline=(255, 255, 255))
-    d.text((x + 92, y + 16), text, font=f, fill=WHITE)
+    d.text((x + 52, y + 12), text, font=f, fill=WHITE)
     return layer
-
-
-STARS_FROM = 1.0  # seconds: the Stars ask from the start, with the follow label (owner, 11-26), to the end banner
 
 
 def _follow_banner():
@@ -851,7 +816,6 @@ def _frames(post, scenes, exe, duration, chunks, follow_at):
     banner = _follow_banner()
     label = _follow_label(post)
     stars = _stars_label(post) if config.STARS_ON else None
-    stars_at = STARS_FROM
     sub_font = _font("bold", 86)
     bar = _hgradient(RW, 10, [PINK, ORANGE, YELLOW]).convert("RGBA")
     total = sum(n for _, _, n in scenes)
@@ -876,12 +840,11 @@ def _frames(post, scenes, exe, duration, chunks, follow_at):
         frame = base.convert("RGBA")
         frame.alpha_composite(shade)
         frame.alpha_composite(header)
-        if config.GIVEAWAY_ON and t < follow_at:  # giveaway: on screen from the very first frame (owner, 11-26)
-            frame.alpha_composite(label)
-        elif FOLLOW_FROM <= t < follow_at:  # the reason to follow, while they watch (fades in)
-            frame.alpha_composite(_with_alpha(label, _ease(min(1.0, (t - FOLLOW_FROM) / 0.3))))
-        if stars is not None and stars_at <= t < follow_at:  # the Stars ask, inside the video (fades in)
-            frame.alpha_composite(_with_alpha(stars, _ease(min(1.0, (t - stars_at) / 0.3))))
+        if t < LABELS_UNTIL:  # small follow + Stars labels from the first frame, fading out at 3 s
+            fade = _ease(min(1.0, (LABELS_UNTIL - t) / 0.3))
+            frame.alpha_composite(_with_alpha(label, fade))
+            if stars is not None:
+                frame.alpha_composite(_with_alpha(stars, fade))
         if t < follow_at:  # no headline on top (owner's choice): the footage stays clear, the subtitles tell the story
             for chunk in chunks:
                 if chunk[0][1] <= t < chunk[-1][2] + 0.15:

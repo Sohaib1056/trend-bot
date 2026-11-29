@@ -89,6 +89,14 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   (clarity for any 18-65 viewer) and the rewrite ask for plain words (no slang) that are still exciting and modern:
   money, what it means for ordinary people, cool future tech, records and 'first ever' moments, clashes, comeback
   stories, and questions asking their opinion ('Genius or reckless?', 'Would you buy one?').
+- **Clean Reels + self-healing (owner, 11-29, after views fell from ~1,480 to ~500 per post):**
+  - Reels show only the logo/name, a small '+ Follow' pill (top right) and a small '★ Send Stars' pill (right side),
+    both for the first 3 s (`reel.LABELS_UNTIL`); no category badge, Part pill, giveaway counter or big Stars pill.
+  - `main.retry_facebook`: a post that reached Instagram but not Facebook (spam limit, server error) is posted to
+    Facebook again from the Instagram copy (`meta.ig_media`), at most twice, an hour apart, within 6 h.
+  - `main.health_check`: once per New York day, the posts 24-48 h old vs the 7 days before; if the typical post got
+    less than half the views -> `state['recovery_until']` = 24 h of recovery mode: only star topics with
+    `star_appeal >= 1`, and no Stars/giveaway lines in captions or first comments.
 - **10K giveaway** (owner, 11-26; event https://www.facebook.com/events/1657575395838001/ made and pinned to the Featured section
   on 11-26 (dated Dec 26 11 PM ET, the last day: Facebook events run at most ~2 weeks); `GIVEAWAY_URL`, ends after `GIVEAWAY_UNTIL` 2026-12-27 05:00
   UTC): a pinned Facebook event (text and rules in `branding/giveaway-event.md`): if the Page reaches 10,000
