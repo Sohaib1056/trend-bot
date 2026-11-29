@@ -1,21 +1,22 @@
 # Hype Atlas performance report
 
-_Updated 2026-11-29 02:06 UTC_
+_Updated 2026-11-29 04:13 UTC_
 
 ```
 Based on the last 287 posts on this page:
-Best categories: TECH (1024.0), CELEBRITY (981.1), BUSINESS (923.1)
+Best categories: TECH (1015.5), CELEBRITY (981.1), BUSINESS (934.1)
 Weakest categories: VIRAL (395.2), SPORTS (74.8)
-Format: reel (1006.2, 204 posts), photo (550.0, 83 posts)
-Best posting slots (UTC): 21:00 (1744.4), 02:00 (1219.0), 19:00 (1124.7)
+Format: reel (1005.8, 204 posts), photo (550.5, 83 posts)
+Best posting slots (UTC): 21:00 (1837.6), 02:00 (1174.9), 19:00 (1124.7)
 Best faces on this page (avg views per post): Elon Musk 2777 (267 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 0 | 4 | 0 | 1 | 11.0 |
-| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 131 | 3 | 0 | 0 | 32.2 |
+| 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 78 | 5 | 1 | 0 | 28.6 |
+| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 127 | 10 | 2 | 4 | 57.4 |
+| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 294 | 4 | 0 | 0 | 66.8 |
 | 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 43 | 2 | 1 | 0 | 15.6 |
 | 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 112 | 2 | 0 | 0 | 26.4 |
 | 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 410 | 15 | 4 | 0 | 124.0 |
@@ -41,10 +42,10 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2401 | 83 | 15 | 0 | 691.2 |
 | 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 941 | 80 | 28 | 15 | 438.2 |
 | 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2866 | 116 | 43 | 18 | 940.2 |
-| 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2141 | 177 | 27 | 0 | 863.2 |
+| 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2145 | 178 | 27 | 0 | 866.0 |
 | 2026-11-23T02:11 | reel | BUSINESS | Elon Musk’s Starbase creates 5,000 jobs in poor Texas town | 1973 | 151 | 28 | 0 | 780.6 |
 | 2026-11-23T00:07 | photo | TECH | Tesla robotaxi embeds Starlink directly in roof | 606 | 57 | 9 | 7 | 268.2 |
-| 2026-11-22T23:08 | reel | TECH | Elon Musk launches secret NROL-136 spy satellites | 2079 | 192 | 23 | 0 | 868.8 |
+| 2026-11-22T23:08 | reel | TECH | Elon Musk launches secret NROL-136 spy satellites | 2084 | 193 | 23 | 0 | 871.8 |
 | 2026-11-22T22:07 | reel | TECH | Elon Musk: Tesla AI chips drive 10x annual growth | 1334 | 95 | 11 | 0 | 489.8 |
 | 2026-11-22T20:07 | reel | TECH | Musk gives AI5 to robots, not cars | 1262 | 46 | 13 | 0 | 383.4 |
 | 2026-11-22T05:07 | photo | BUSINESS | Elon Musk's Cybertruck becomes America's fastest-selling used truck | 594 | 42 | 9 | 11 | 235.8 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-22T00:06 | photo | TECH | Elon Musk announces wide release of FSD v15 | 1163 | 68 | 18 | 8 | 428.6 |
 | 2026-11-21T23:14 | reel | BUSINESS | Elon Musk: Starlink phone service 40x bandwidth threatens AT&T revenue | 8440 | 410 | 52 | 0 | 2664.0 |
 | 2026-11-21T22:07 | reel | CELEBRITY | Elon Musk freezes during Argentina launch, says I don't know what to say | 8803 | 339 | 44 | 0 | 2570.6 |
-| 2026-11-21T20:07 | reel | POLITICS | Elon Musk hired five Democratic lobbyists | 1801 | 74 | 11 | 0 | 541.2 |
