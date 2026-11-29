@@ -1,19 +1,20 @@
 # Hype Atlas performance report
 
-_Updated 2026-11-28 23:06 UTC_
+_Updated 2026-11-29 00:05 UTC_
 
 ```
 Based on the last 287 posts on this page:
-Best categories: TECH (1019.7), CELEBRITY (981.1), BUSINESS (941.6)
+Best categories: TECH (1019.7), CELEBRITY (981.1), BUSINESS (934.4)
 Weakest categories: VIRAL (394.9), SPORTS (74.8)
-Format: reel (1008.4, 204 posts), photo (556.6, 83 posts)
+Format: reel (1003.7, 205 posts), photo (556.3, 82 posts)
 Best posting slots (UTC): 21:00 (1744.4), 02:00 (1218.0), 19:00 (1094.0)
-Best faces on this page (avg views per post): Elon Musk 2789 (267 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2784 (267 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 131 | 3 | 0 | 0 | 32.2 |
 | 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 13 | 1 | 0 | 0 | 4.6 |
 | 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 72 | 2 | 0 | 0 | 18.4 |
 | 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 321 | 15 | 4 | 0 | 106.2 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-21T22:07 | reel | CELEBRITY | Elon Musk freezes during Argentina launch, says I don't know what to say | 8803 | 339 | 44 | 0 | 2570.6 |
 | 2026-11-21T20:07 | reel | POLITICS | Elon Musk hired five Democratic lobbyists | 1801 | 74 | 11 | 0 | 541.2 |
 | 2026-11-21T05:08 | photo | TECH | Elon Musk’s SpaceX lands 11th droneship recovery after USSF‑317 launch | 991 | 86 | 40 | 15 | 496.2 |
-| 2026-11-21T04:10 | reel | TECH | Elon Musk crashes $1 million McLaren | 1584 | 143 | 36 | 0 | 710.8 |
