@@ -96,7 +96,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   win $100: see pinned event" from the first frame, photo posts show "WIN $100: SEE PINNED EVENT" top-right,
   a live counter ('4,182 / 10,000 followers · 31 days left', `poster.giveaway_status`; the follower count comes
   from `meta.page_followers()` once per run) on the Reel label (with a progress bar) and the photo,
-  captions link the event, and the Page's first comment on every Facebook post carries the event link (the Graph
+  the Page's first comment and 6 of 7 captions point to the pinned event WITHOUT the link since 11-29 (link only in
+  the 3:05 PM ET caption, once a day; the same link in
+  every caption and comment got the Page spam-limited, code 368; the Graph
   API cannot pin comments; the owner pins by hand where wanted).
 - **Stars** (`STARS_ON`, on since 11-24: the owner says Stars is on for the Page): captions get a short
   "⭐ ... Support Hype Atlas with Stars!" line (life series: "Send Stars to support the next part!"), and since

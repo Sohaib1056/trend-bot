@@ -10,7 +10,7 @@ from . import ai, config, growth, insights, meta, poster, reel, trends, youtube
 # extra safety net on top of the AI's own rules
 BLOCK_WORDS = re.compile(
     r"\b(dead|deadly|dies|died|death|deaths|fatal|fatality|fatalities|killed|kill|kills|murder|shooting|shot|stabb|crash|victim|funeral|obituary|"
-    r"suicide|attack|war|bomb|terror|rape|abuse|arrest|overdose|missing|gunfire|molotov|execution|executed|execute|lethal|shooter|firing squad|death row|convicted|sentenced|prison|trial|protests?|protesters?|riots?|teargas|"
+    r"suicide|attacks?|attacked|wars?|warfare|bombs?|bombing\w*|bombed|missiles?|military strikes?|terror\w*|rape|abuse|arrest\w*|overdose|missing|gunfire|molotov|execution|executed|execute|lethal|shooter|firing squad|death row|convicted|sentenced|prison|trial|protests?|protesters?|riots?|teargas|"
     # legal trouble (owner, 10-27: risky for the page and easy to get wrong)
     r"indict\w*|raid|raided|raids|subpoena\w*|fbi|(federal|criminal|justice department|doj) (probe|investigation)|"
     r"under investigation|(home|house|office)s? (was |were )?searched)\b", re.I)
@@ -532,8 +532,13 @@ def main():
                 p["caption"] = f"📖 Elon Musk's Life, Part {part}\n\n" + p["caption"].strip()
             follow_line = f"👉 Follow Hype Atlas so you don't miss Part {part + 1} tomorrow 🚀 #HypeAtlas"
         if config.GIVEAWAY_ON:  # the 10K giveaway event (rules are in the event, not in every caption)
+            # the link once a day only, in the first star Reel (3:05 PM ET): the same link in every caption and
+            # comment got the Page spam-limited (code 368, 11-29); the other posts point to the pinned event
+            now_slot = current_slot(datetime.now(timezone.utc))
+            link = (f"rules here: {config.GIVEAWAY_URL}" if now_slot and now_slot.hour == min(config.STAR_SLOTS_UTC)
+                    else "see the pinned event on our Page")
             follow_line += ("\n🎁 10K FOLLOWER GIVEAWAY: if we hit 10,000 followers by Dec 26, 10 followers win $100 "
-                            f"each! Free to join, rules here: {config.GIVEAWAY_URL}")
+                            f"each! Free to join, {link}")
         if config.STARS_ON:  # Stars are real money for the page: a friendly ask, never a promise or bait
             follow_line += ("\n⭐ Enjoying Elon's Life series? Send Stars to support the next part!" if part
                             else "\n⭐ Like what we do? Support Hype Atlas with Stars!")
@@ -611,9 +616,11 @@ def main():
                 print(f"[threads] skipped: {e}")
         if config.FIRST_COMMENT and res.get("facebook"):
             comment = p.get("first_comment", "")
-            if config.GIVEAWAY_ON:  # the event link in every comment section (the Page's own comment shows first)
+            if config.GIVEAWAY_ON:  # the giveaway in every comment section (the Page's own comment shows first).
+                # No link here: the same link in every caption AND comment got the Page spam-limited (code 368,
+                # 11-29); the caption carries the link once
                 comment = (comment + "\n\n" if comment else "") + ("🎁 10K Follower Giveaway: 10 followers win $100! "
-                                                                   f"Join free here: {config.GIVEAWAY_URL}")
+                                                                   "Free to join: see the pinned event on our Page")
             insights.first_comment(res["facebook"], comment)
         if not config.DRY_RUN and not any(k in res for k in ("facebook", "instagram")):
             print("[main] Upload failed on both platforms.")
