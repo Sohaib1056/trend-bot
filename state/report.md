@@ -1,44 +1,44 @@
 # Hype Atlas performance report
 
-_Updated 2026-11-29 20:05 UTC_
+_Updated 2026-11-29 22:06 UTC_
 
 ```
-Based on the last 286 posts on this page:
-Best categories: TECH (1023.0), CELEBRITY (981.1), BUSINESS (943.9)
-Weakest categories: VIRAL (400.4), SPORTS (74.8)
-Format: reel (1009.3, 204 posts), photo (556.9, 82 posts)
-Best posting slots (UTC): 21:00 (1837.6), 02:00 (1215.4), 19:00 (1124.7)
-Best faces on this page (avg views per post): Elon Musk 2794 (266 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Based on the last 285 posts on this page:
+Best categories: TECH (1030.7), CELEBRITY (981.1), BUSINESS (946.7)
+Weakest categories: VIRAL (402.1), SPORTS (74.8)
+Format: reel (1014.4, 203 posts), photo (557.7, 82 posts)
+Best posting slots (UTC): 21:00 (1837.6), 02:00 (1216.9), 19:00 (1124.7)
+Best faces on this page (avg views per post): Elon Musk 2806 (265 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 460 | 20 | 4 | 0 | 144.0 |
-| 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 386 | 20 | 11 | 0 | 150.2 |
-| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 456 | 45 | 18 | 8 | 241.2 |
-| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 585 | 29 | 8 | 0 | 199.0 |
-| 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 767 | 15 | 9 | 0 | 210.4 |
-| 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 925 | 19 | 4 | 0 | 235.0 |
-| 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 436 | 18 | 4 | 0 | 135.2 |
-| 2026-11-28T00:08 | photo | VIRAL | Elon Musk's Tesla sparks massive geyser at Livermore outlet | 603 | 54 | 17 | 5 | 285.6 |
-| 2026-11-27T23:11 | reel | TECH | Elon Musk’s X could sell user data when sold | 356 | 17 | 5 | 0 | 120.2 |
-| 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1575 | 40 | 8 | 0 | 419.0 |
-| 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1636 | 23 | 8 | 0 | 397.2 |
-| 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 496 | 42 | 8 | 9 | 213.2 |
-| 2026-11-26T20:07 | reel | POLITICS | Musk rejects Dark MAGA label he used | 2483 | 18 | 1 | 0 | 535.6 |
-| 2026-11-26T05:07 | photo | AI | Elon Musk gets FCC clearance for 1 million AI satellites | 1487 | 96 | 37 | 19 | 606.4 |
-| 2026-11-26T04:08 | reel | BUSINESS | Elon Musk leads new agency DOGE | 1092 | 73 | 16 | 0 | 412.4 |
-| 2026-11-26T02:07 | reel | VIRAL | Elon Musk sold a video game for $500 at age 12 | 620 | 32 | 9 | 0 | 215.0 |
-| 2026-11-26T00:06 | photo | POLITICS | Elon Musk’s SpaceX matches Trump contributions, sparking debate | 586 | 46 | 20 | 6 | 275.2 |
-| 2026-11-25T23:07 | reel | TECH | Elon Musk gives free Starlink hardware, cuts $738M grants | 723 | 41 | 11 | 0 | 259.6 |
-| 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 837 | 42 | 13 | 0 | 290.4 |
-| 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1114 | 48 | 9 | 0 | 345.8 |
-| 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2296 | 119 | 35 | 11 | 808.2 |
-| 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1524 | 141 | 35 | 0 | 691.8 |
-| 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1753 | 144 | 28 | 0 | 722.6 |
-| 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 943 | 57 | 18 | 12 | 362.6 |
-| 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 754 | 35 | 8 | 0 | 244.8 |
+| 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 529 | 23 | 6 | 0 | 169.8 |
+| 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 452 | 22 | 14 | 0 | 176.4 |
+| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 554 | 54 | 21 | 10 | 287.8 |
+| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 685 | 33 | 11 | 0 | 236.0 |
+| 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 1117 | 18 | 12 | 0 | 295.4 |
+| 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 1068 | 22 | 5 | 0 | 272.6 |
+| 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 447 | 20 | 4 | 0 | 141.4 |
+| 2026-11-28T00:08 | photo | VIRAL | Elon Musk's Tesla sparks massive geyser at Livermore outlet | 648 | 58 | 17 | 6 | 302.6 |
+| 2026-11-27T23:11 | reel | TECH | Elon Musk’s X could sell user data when sold | 361 | 18 | 5 | 0 | 123.2 |
+| 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1591 | 41 | 8 | 0 | 424.2 |
+| 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1639 | 23 | 8 | 0 | 397.8 |
+| 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 505 | 43 | 9 | 9 | 220.0 |
+| 2026-11-26T20:07 | reel | POLITICS | Musk rejects Dark MAGA label he used | 2488 | 18 | 1 | 0 | 536.6 |
+| 2026-11-26T05:07 | photo | AI | Elon Musk gets FCC clearance for 1 million AI satellites | 1492 | 96 | 37 | 19 | 607.4 |
+| 2026-11-26T04:08 | reel | BUSINESS | Elon Musk leads new agency DOGE | 1094 | 73 | 16 | 0 | 412.8 |
+| 2026-11-26T02:07 | reel | VIRAL | Elon Musk sold a video game for $500 at age 12 | 621 | 32 | 9 | 0 | 215.2 |
+| 2026-11-26T00:06 | photo | POLITICS | Elon Musk’s SpaceX matches Trump contributions, sparking debate | 589 | 46 | 19 | 6 | 272.8 |
+| 2026-11-25T23:07 | reel | TECH | Elon Musk gives free Starlink hardware, cuts $738M grants | 726 | 41 | 11 | 0 | 260.2 |
+| 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 842 | 42 | 13 | 0 | 291.4 |
+| 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1115 | 48 | 9 | 0 | 346.0 |
+| 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2299 | 119 | 35 | 11 | 808.8 |
+| 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1527 | 141 | 35 | 0 | 692.4 |
+| 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1760 | 146 | 28 | 0 | 728.0 |
+| 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 946 | 57 | 18 | 12 | 363.2 |
+| 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 755 | 35 | 8 | 0 | 245.0 |
 | 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 771 | 52 | 6 | 0 | 276.2 |
 | 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2406 | 84 | 15 | 0 | 694.2 |
 | 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 952 | 80 | 28 | 15 | 440.4 |
