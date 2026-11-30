@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-11-30 20:06 UTC_
+_Updated 2026-11-30 22:05 UTC_
 
 ```
-Based on the last 284 posts on this page:
-Best categories: TECH (1032.2), CELEBRITY (981.1), BUSINESS (952.6)
+Based on the last 283 posts on this page:
+Best categories: TECH (1039.0), CELEBRITY (981.1), BUSINESS (952.6)
 Weakest categories: VIRAL (405.5), SPORTS (74.8)
-Format: reel (1015.9, 203 posts), photo (557.6, 81 posts)
-Best posting slots (UTC): 21:00 (1837.6), 02:00 (1220.2), 19:00 (1124.7)
-Best faces on this page (avg views per post): Elon Musk 2815 (264 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (1019.6, 202 posts), photo (557.6, 81 posts)
+Best posting slots (UTC): 21:00 (1837.6), 02:00 (1220.2), 19:00 (1177.7)
+Best faces on this page (avg views per post): Elon Musk 2824 (263 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
@@ -39,8 +39,8 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1779 | 148 | 28 | 0 | 735.8 |
 | 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 958 | 57 | 18 | 12 | 365.6 |
 | 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 761 | 35 | 8 | 0 | 246.2 |
-| 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 772 | 52 | 6 | 0 | 276.4 |
-| 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2407 | 85 | 15 | 0 | 696.4 |
+| 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 774 | 52 | 6 | 0 | 276.8 |
+| 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2438 | 85 | 15 | 0 | 702.6 |
 | 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 954 | 80 | 28 | 15 | 440.8 |
 | 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2885 | 115 | 43 | 17 | 942.0 |
 | 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2163 | 180 | 27 | 0 | 873.6 |

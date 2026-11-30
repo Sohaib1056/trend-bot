@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-facts-2026101721",
-      "topic": "Elon Musk facts",
-      "headline": "Elon Musk *global journey* from South Africa to trillion\u2011dollar empire",
-      "badge": "CELEBRITY",
-      "slot": "21",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Tech founder fans",
-        "Entrepreneur community",
-        "Billionaire news followers"
-      ],
-      "time": "2026-10-17T21:06+00:00",
-      "format": "reel",
-      "facebook_reel": "898207929926872",
-      "facebook": "898207929926872",
-      "instagram": "17911901121490520",
-      "stats": {
-        "views": 1380,
-        "reactions": 68,
-        "comments": 10,
-        "shares": 0,
-        "checked": "2026-10-24T19:06+00:00",
-        "score": 442.0
-      }
-    },
-    {
       "key": "optimus-prime-tease",
       "topic": "China Unveils 13-Foot Robot, Elon Musk Teases Real-Life Optimus Prime",
       "headline": "Elon Musk *teases* Optimus Prime after China unveils 13\u2011foot robot",
@@ -7661,6 +7635,26 @@
       "facebook_error": "Facebook paused (posting limit cooldown)",
       "instagram": "18112087094306244",
       "youtube": "2mo6sDJqbPw"
+    },
+    {
+      "key": "elon-musk-royal-society-fellowship-20261-2026113022",
+      "topic": "Elon Musk facts",
+      "headline": "Elon Musk just *earned* a Royal Society fellowship",
+      "badge": "TECH",
+      "slot": "22",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Tech enthusiasts",
+        "SpaceX fans",
+        "AI community"
+      ],
+      "time": "2026-11-30T22:07+00:00",
+      "hook": "question",
+      "first_comment": "Genius or overachiever? \ud83e\udd14",
+      "format": "reel",
+      "facebook_error": "Facebook paused (posting limit cooldown)",
+      "instagram": "18137757955751342",
+      "youtube": "hmnyJj84h8c"
     }
   ],
   "replied": [
