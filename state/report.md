@@ -1,6 +1,6 @@
 # Hype Atlas performance report
 
-_Updated 2026-11-29 23:06 UTC_
+_Updated 2026-11-30 00:06 UTC_
 
 ```
 Based on the last 284 posts on this page:
