@@ -1,10 +1,10 @@
 # Hype Atlas performance report
 
-_Updated 2026-11-30 02:06 UTC_
+_Updated 2026-11-30 04:05 UTC_
 
 ```
 Based on the last 284 posts on this page:
-Best categories: TECH (1031.6), CELEBRITY (981.1), BUSINESS (951.3)
+Best categories: TECH (1031.6), CELEBRITY (981.1), BUSINESS (951.4)
 Weakest categories: VIRAL (402.7), SPORTS (74.8)
 Format: reel (1015.2, 203 posts), photo (556.7, 81 posts)
 Best posting slots (UTC): 21:00 (1837.6), 02:00 (1219.2), 19:00 (1124.7)
@@ -39,11 +39,11 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1764 | 147 | 28 | 0 | 730.8 |
 | 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 948 | 57 | 18 | 12 | 363.6 |
 | 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 757 | 35 | 8 | 0 | 245.4 |
-| 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 771 | 52 | 6 | 0 | 276.2 |
-| 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2406 | 84 | 15 | 0 | 694.2 |
+| 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 772 | 52 | 6 | 0 | 276.4 |
+| 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2407 | 85 | 15 | 0 | 696.4 |
 | 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 954 | 80 | 28 | 15 | 440.8 |
-| 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2882 | 115 | 43 | 17 | 941.4 |
-| 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2159 | 179 | 27 | 0 | 870.8 |
+| 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2885 | 115 | 43 | 17 | 942.0 |
+| 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2163 | 180 | 27 | 0 | 873.6 |
 | 2026-11-23T02:11 | reel | BUSINESS | Elon Musk’s Starbase creates 5,000 jobs in poor Texas town | 1980 | 152 | 28 | 0 | 784.0 |
 | 2026-11-23T00:07 | photo | TECH | Tesla robotaxi embeds Starlink directly in roof | 608 | 56 | 9 | 7 | 266.6 |
 | 2026-11-22T23:08 | reel | TECH | Elon Musk launches secret NROL-136 spy satellites | 2110 | 195 | 23 | 0 | 881.0 |
