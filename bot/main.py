@@ -198,6 +198,40 @@ def facts_for(p, cands):
     return "\n".join(f"- {n['title']}: {n.get('snippet', '')[:1200]}" for n in items)
 
 
+FB_LIMIT = ("We limit how often", "'code': 368")
+
+
+def note_fb_limit(state):
+    """Facebook's posting limit (code 368, 'We limit how often you can post'): every refused attempt makes it last
+    longer, and on 11-29/30 the hourly retries kept it going for a day. When the last live post was refused that
+    way, Facebook gets a 24 h break (48 h if it happened again within 3 days of a break): no posts, retries or
+    comment replies there; Instagram and YouTube go on as usual."""
+    last = next((r for r in reversed(state["posted"]) if not r.get("dry_run")), None)
+    if not last or not any(k in (last.get("facebook_error") or "") for k in FB_LIMIT):
+        return
+    now = datetime.now(timezone.utc)
+    try:
+        since = now - datetime.fromisoformat(state.get("fb_pause_until", ""))
+    except ValueError:
+        since = None
+    if since is not None and since < timedelta(0):
+        return  # already paused
+    if since is not None and since < timedelta(minutes=90) and last.get("fb_pause_noted"):
+        return  # this refusal already started the last break
+    hours = 48 if since is not None and since < timedelta(days=3) else 24
+    state["fb_pause_until"] = (now + timedelta(hours=hours)).isoformat(timespec="minutes")
+    last["fb_pause_noted"] = True
+    print(f"[main] Facebook posting limit hit -> Facebook break for {hours} h")
+    save_state(state)
+
+
+def fb_paused(state):
+    try:
+        return datetime.now(timezone.utc) < datetime.fromisoformat(state.get("fb_pause_until", ""))
+    except ValueError:
+        return False
+
+
 def retry_facebook(state):
     """Owner, 11-29: a post must not be lost when Facebook refuses it for a while (spam limit, server error).
     Posts of the last 6 hours that reached Instagram but not Facebook are posted to Facebook again from the
@@ -286,7 +320,10 @@ def engage(state):
     if config.DRY_RUN:
         return
     try:
-        insights.reply_comments(state)
+        if fb_paused(state):  # quiet on Facebook while the posting limit cools down
+            print("[insights] Facebook cooldown: no comment replies this run")
+        else:
+            insights.reply_comments(state)
         growth.daily_todo(state)
     except Exception as e:
         print(f"[insights] skipped: {e}")
@@ -300,6 +337,11 @@ def main():
         insights.update_stats(state)
     except Exception as e:
         print(f"[insights] stats skipped: {e}")
+    note_fb_limit(state)
+    if fb_paused(state):  # Facebook cooldown: Instagram and YouTube still get every post
+        config.POST_TO_FACEBOOK = False
+        print(f"[main] Facebook posting limit: Facebook paused until {state['fb_pause_until']} UTC, "
+              "posting to Instagram and YouTube only")
     for step in (retry_facebook, health_check):  # never let a safety step stop the posting
         try:
             step(state)
@@ -677,6 +719,8 @@ def main():
             # each platform on its own: 11-23 Facebook blocked the Page (identity check, code 368) and the Instagram
             # Reels were lost too, because a Facebook failure turned the whole post into a photo
             try:
+                if not config.POST_TO_FACEBOOK:
+                    raise RuntimeError("Facebook paused (posting limit cooldown)")
                 record["facebook_reel"] = record["facebook"] = res["facebook"] = meta.publish_reel(video, caption)
             except Exception as e:
                 print(f"[main] Facebook Reel failed: {e}")
