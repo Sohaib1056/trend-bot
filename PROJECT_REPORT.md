@@ -104,7 +104,8 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   - `main.retry_facebook`: a post that reached Instagram but not Facebook (spam limit, server error) is posted to
     Facebook again from the Instagram copy (`meta.ig_media`), at most twice, an hour apart, within 6 h.
   - `main.note_fb_limit` / `fb_paused` (11-30): after a Facebook posting-limit refusal (code 368) Facebook gets a
-    24 h break (48 h if refused again within 3 days): no Facebook posts, retries or comment replies; Instagram and
+    24 h break (48 h if refused again within 3 days; then exactly one test post, owner 11-30): no
+    Facebook posts, retries of limit-refused posts or comment replies; Instagram and
     YouTube go on. On 11-29/30 the hourly retries kept the limit going for a day.
   - `main.health_check`: once per New York day, the posts 24-48 h old vs the 7 days before; if the typical post got
     less than half the views -> `state['recovery_until']` = 24 h of recovery mode: only star topics with

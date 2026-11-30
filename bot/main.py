@@ -218,6 +218,7 @@ def note_fb_limit(state):
         return  # already paused
     if since is not None and since < timedelta(minutes=90) and last.get("fb_pause_noted"):
         return  # this refusal already started the last break
+    # owner, 11-30: let the full 24 hours pass, then ONE post; refused again -> another full break (48 h)
     hours = 48 if since is not None and since < timedelta(days=3) else 24
     state["fb_pause_until"] = (now + timedelta(hours=hours)).isoformat(timespec="minutes")
     last["fb_pause_noted"] = True
@@ -226,6 +227,7 @@ def note_fb_limit(state):
 
 
 def fb_paused(state):
+    """True during the Facebook break: the full break must pass before the one test post."""
     try:
         return datetime.now(timezone.utc) < datetime.fromisoformat(state.get("fb_pause_until", ""))
     except ValueError:
@@ -243,6 +245,8 @@ def retry_facebook(state):
         if (rec.get("dry_run") or rec.get("facebook") or not rec.get("instagram") or not rec.get("caption")
                 or rec.get("fb_retries", 0) >= 2):
             continue
+        if any(k in (rec.get("facebook_error") or "") for k in FB_LIMIT + ("Facebook paused",)):
+            continue  # refused by the posting limit or skipped in the break: retrying only makes the limit longer
         try:
             age = now - datetime.fromisoformat(rec["time"])
             last = datetime.fromisoformat(rec.get("fb_retry_at", rec["time"]))
@@ -775,6 +779,7 @@ def main():
         if not config.DRY_RUN and not res.get("facebook") and config.POST_TO_FACEBOOK:
             record["caption"] = caption  # Facebook refused it: retry_facebook posts it again next hour
         state["posted"].append(record)
+        note_fb_limit(state)  # refused by the posting limit: the break starts now, before any comment replies
         done_keys.add(p["key"])
         made += 1
 
