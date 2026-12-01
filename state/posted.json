@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-innovations",
-      "topic": "From online maps to flying cars: Elon Musk\u2019s biggest innovations",
-      "headline": "Elon Musk's *wildest* innovations: maps to flying cars",
-      "badge": "TECH",
-      "slot": "02",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Tesla fans",
-        "SpaceX enthusiasts",
-        "Tech innovators"
-      ],
-      "time": "2026-10-18T02:06+00:00",
-      "format": "photo",
-      "facebook": "1397517856769204_122113371189493621",
-      "facebook_photo_id": "122113371165493621",
-      "instagram": "18113037962520571",
-      "stats": {
-        "views": 644,
-        "reactions": 46,
-        "comments": 23,
-        "shares": 12,
-        "checked": "2026-10-24T23:05+00:00",
-        "score": 295.8
-      }
-    },
-    {
       "key": "starlink-restriction-ukraine",
       "topic": "Zelensky says Musk-owned satellite system still restricted in Ukraine",
       "headline": "Elon Musk's Starlink *restricted* in Ukraine, Zelensky warns clash",
@@ -7649,6 +7623,24 @@
       "facebook_error": "Facebook paused (posting limit cooldown)",
       "instagram": "18110946254632949",
       "youtube": "c2WWTMS0Sh4"
+    },
+    {
+      "key": "bloom-energy-spacex-deal",
+      "topic": "Bloom Energy Stock Soars. SpaceX Could Be Its Next Big Customer.",
+      "headline": "Bloom Energy stock *soars* as SpaceX interest emerges",
+      "badge": "BUSINESS",
+      "slot": "00",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Stock Market Investors",
+        "SpaceX Community",
+        "Clean Tech Revolution"
+      ],
+      "time": "2026-12-01T00:08+00:00",
+      "hook": "number",
+      "first_comment": "How would this affect your investment outlook? \ud83d\ude80",
+      "format": "photo",
+      "instagram": "18142904671756719"
     }
   ],
   "replied": [
