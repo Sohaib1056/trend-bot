@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-01 02:06 UTC_
+_Updated 2026-12-01 04:12 UTC_
 
 ```
-Based on the last 280 posts on this page:
+Based on the last 279 posts on this page:
 Best categories: TECH (1053.9), CELEBRITY (1041.0), BUSINESS (952.8)
 Weakest categories: VIRAL (405.9), SPORTS (74.8)
-Format: reel (1027.0, 200 posts), photo (561.1, 80 posts)
+Format: reel (1005.0, 199 posts), photo (561.1, 80 posts)
 Best posting slots (UTC): 21:00 (1924.9), 02:00 (1257.4), 19:00 (1177.7)
-Best faces on this page (avg views per post): Elon Musk 2847 (260 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2797 (259 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
@@ -41,7 +41,7 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 761 | 35 | 8 | 0 | 246.2 |
 | 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 774 | 52 | 6 | 0 | 276.8 |
 | 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2439 | 85 | 15 | 0 | 702.8 |
-| 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 954 | 80 | 28 | 15 | 440.8 |
+| 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 957 | 79 | 28 | 15 | 439.4 |
 | 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2885 | 115 | 43 | 17 | 942.0 |
 | 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2163 | 180 | 27 | 0 | 873.6 |
 | 2026-11-23T02:11 | reel | BUSINESS | Elon Musk’s Starbase creates 5,000 jobs in poor Texas town | 1980 | 152 | 28 | 0 | 784.0 |
