@@ -1,19 +1,20 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-01 20:06 UTC_
+_Updated 2026-12-01 22:05 UTC_
 
 ```
 Based on the last 278 posts on this page:
-Best categories: TECH (1046.6), CELEBRITY (1041.0), BUSINESS (973.8)
+Best categories: TECH (1046.6), CELEBRITY (1041.0), BUSINESS (983.8)
 Weakest categories: VIRAL (406.1), SPORTS (74.8)
-Format: reel (1009.5, 198 posts), photo (561.0, 80 posts)
-Best posting slots (UTC): 21:00 (1924.9), 02:00 (1257.9), 19:00 (1244.8)
+Format: reel (1009.0, 198 posts), photo (561.0, 80 posts)
+Best posting slots (UTC): 21:00 (2037.2), 02:00 (1257.9), 19:00 (1244.8)
 Best faces on this page (avg views per post): Elon Musk 2806 (258 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 610 | 5 | 3 | 0 | 141.0 |
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 438 | 37 | 15 | 11 | 212.6 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 879 | 27 | 7 | 0 | 250.8 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 801 | 25 | 14 | 0 | 252.2 |
@@ -39,8 +40,8 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1541 | 143 | 35 | 0 | 699.2 |
 | 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1801 | 150 | 28 | 0 | 744.2 |
 | 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 959 | 57 | 18 | 12 | 365.8 |
-| 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 761 | 35 | 8 | 0 | 246.2 |
-| 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 774 | 52 | 6 | 0 | 276.8 |
+| 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 765 | 35 | 8 | 0 | 247.0 |
+| 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 776 | 52 | 6 | 0 | 277.2 |
 | 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2440 | 85 | 15 | 0 | 703.0 |
 | 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 957 | 79 | 28 | 15 | 439.4 |
 | 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2885 | 115 | 43 | 17 | 942.0 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-22T05:07 | photo | BUSINESS | Elon Musk's Cybertruck becomes America's fastest-selling used truck | 594 | 42 | 9 | 11 | 235.8 |
 | 2026-11-22T04:07 | reel | SCIENCE | SpaceX delivers 6,300‑pound cancer research cargo | 1277 | 94 | 10 | 0 | 473.4 |
 | 2026-11-22T02:07 | reel | POLITICS | FAA delays Starship license, adds 60‑day setback | 1527 | 88 | 12 | 0 | 517.4 |
-| 2026-11-22T00:06 | photo | TECH | Elon Musk announces wide release of FSD v15 | 1163 | 68 | 18 | 8 | 428.6 |
