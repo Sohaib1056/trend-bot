@@ -1,19 +1,20 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-01 23:06 UTC_
+_Updated 2026-12-02 00:05 UTC_
 
 ```
 Based on the last 278 posts on this page:
-Best categories: CELEBRITY (1041.0), TECH (1037.8), BUSINESS (995.2)
+Best categories: TECH (1043.3), CELEBRITY (1041.0), BUSINESS (995.2)
 Weakest categories: VIRAL (406.1), SPORTS (74.8)
-Format: reel (1008.3, 198 posts), photo (561.4, 80 posts)
-Best posting slots (UTC): 21:00 (2037.2), 02:00 (1257.9), 19:00 (1244.8)
-Best faces on this page (avg views per post): Elon Musk 2805 (258 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (1003.3, 199 posts), photo (563.2, 79 posts)
+Best posting slots (UTC): 21:00 (2037.2), 02:00 (1292.8), 19:00 (1244.8)
+Best faces on this page (avg views per post): Elon Musk 2802 (258 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 39 | 0 | 1 | 0 | 10.8 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 85 | 1 | 1 | 0 | 22.0 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 610 | 5 | 3 | 0 | 141.0 |
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 505 | 41 | 16 | 11 | 237.0 |
@@ -34,12 +35,12 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-26T04:08 | reel | BUSINESS | Elon Musk leads new agency DOGE | 1101 | 73 | 16 | 0 | 414.2 |
 | 2026-11-26T02:07 | reel | VIRAL | Elon Musk sold a video game for $500 at age 12 | 625 | 32 | 9 | 0 | 216.0 |
 | 2026-11-26T00:06 | photo | POLITICS | Elon Musk’s SpaceX matches Trump contributions, sparking debate | 596 | 46 | 20 | 6 | 277.2 |
-| 2026-11-25T23:07 | reel | TECH | Elon Musk gives free Starlink hardware, cuts $738M grants | 740 | 40 | 11 | 0 | 261.0 |
-| 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 850 | 43 | 14 | 0 | 298.0 |
-| 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1120 | 48 | 9 | 0 | 347.0 |
-| 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2316 | 119 | 35 | 11 | 812.2 |
+| 2026-11-25T23:07 | reel | TECH | Elon Musk gives free Starlink hardware, cuts $738M grants | 742 | 40 | 11 | 0 | 261.4 |
+| 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 853 | 43 | 14 | 0 | 298.6 |
+| 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1121 | 48 | 9 | 0 | 347.2 |
+| 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2317 | 119 | 35 | 11 | 812.4 |
 | 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1541 | 143 | 35 | 0 | 699.2 |
-| 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1801 | 150 | 28 | 0 | 744.2 |
+| 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1804 | 150 | 28 | 0 | 744.8 |
 | 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 959 | 57 | 18 | 12 | 365.8 |
 | 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 765 | 35 | 8 | 0 | 247.0 |
 | 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 776 | 52 | 6 | 0 | 277.2 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-22T22:07 | reel | TECH | Elon Musk: Tesla AI chips drive 10x annual growth | 1341 | 96 | 11 | 0 | 493.2 |
 | 2026-11-22T20:07 | reel | TECH | Musk gives AI5 to robots, not cars | 1270 | 46 | 13 | 0 | 385.0 |
 | 2026-11-22T05:07 | photo | BUSINESS | Elon Musk's Cybertruck becomes America's fastest-selling used truck | 594 | 42 | 9 | 11 | 235.8 |
-| 2026-11-22T04:07 | reel | SCIENCE | SpaceX delivers 6,300‑pound cancer research cargo | 1277 | 94 | 10 | 0 | 473.4 |
