@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-spacex-share",
-      "topic": "Elon Musk gives SpaceX share to every child in America",
-      "headline": "Elon Musk To Give *Every Child In America* A SpaceX Share",
-      "badge": "BUSINESS",
-      "slot": "19",
-      "face": "Elon Musk",
-      "share_groups": [
-        "SpaceX fans",
-        "Investing news",
-        "Tech enthusiasts"
-      ],
-      "time": "2026-10-19T19:07+00:00",
-      "format": "reel",
-      "facebook_reel": "1812137086482672",
-      "facebook": "1812137086482672",
-      "instagram": "17921001363448737",
-      "stats": {
-        "views": 358,
-        "reactions": 35,
-        "comments": 13,
-        "shares": 0,
-        "checked": "2026-10-26T04:05+00:00",
-        "score": 180.6
-      }
-    },
-    {
       "key": "elon-musk-spacex-stock",
       "topic": "Elon Musk\u2019s partner Shivon Zilis confirms sudden split",
       "headline": "Elon Musk *sudden split* confirmed by partner",
@@ -6616,7 +6590,7 @@
         "reactions": 143,
         "comments": 35,
         "shares": 0,
-        "checked": "2026-12-02T00:05+00:00",
+        "checked": "2026-12-02T04:05+00:00",
         "score": 699.2
       }
     },
@@ -6642,7 +6616,7 @@
         "reactions": 119,
         "comments": 35,
         "shares": 11,
-        "checked": "2026-12-02T00:05+00:00",
+        "checked": "2026-12-02T04:05+00:00",
         "score": 812.4
       }
     },
@@ -6668,7 +6642,7 @@
         "reactions": 48,
         "comments": 9,
         "shares": 0,
-        "checked": "2026-12-02T00:05+00:00",
+        "checked": "2026-12-02T04:05+00:00",
         "score": 347.2
       }
     },
@@ -6690,11 +6664,11 @@
       "instagram": "17945091813099244",
       "stats": {
         "views": 853,
-        "reactions": 43,
+        "reactions": 42,
         "comments": 14,
         "shares": 0,
-        "checked": "2026-12-02T00:05+00:00",
-        "score": 298.6
+        "checked": "2026-12-02T04:05+00:00",
+        "score": 296.6
       }
     },
     {
@@ -6715,12 +6689,12 @@
       "facebook": "1797347378166730",
       "instagram": "18618502855066731",
       "stats": {
-        "views": 742,
+        "views": 746,
         "reactions": 40,
         "comments": 11,
         "shares": 0,
-        "checked": "2026-12-02T00:05+00:00",
-        "score": 261.4
+        "checked": "2026-12-02T04:05+00:00",
+        "score": 262.2
       }
     },
     {
@@ -6745,7 +6719,7 @@
         "reactions": 46,
         "comments": 20,
         "shares": 6,
-        "checked": "2026-12-02T00:05+00:00",
+        "checked": "2026-12-02T04:05+00:00",
         "score": 277.2
       }
     },
@@ -7583,12 +7557,12 @@
       "instagram": "18476897623140977",
       "youtube": "wDDYGg1iyJs",
       "stats": {
-        "views": 39,
-        "reactions": 0,
-        "comments": 1,
+        "views": 193,
+        "reactions": 5,
+        "comments": 2,
         "shares": 0,
-        "checked": "2026-12-02T00:05+00:00",
-        "score": 10.8
+        "checked": "2026-12-02T04:05+00:00",
+        "score": 54.6
       }
     },
     {
@@ -7640,7 +7614,37 @@
       "facebook_reel": "1852358009196122",
       "facebook": "1852358009196122",
       "instagram": "18121055036090123",
-      "youtube": "1xJ-8Tx25Pg"
+      "youtube": "1xJ-8Tx25Pg",
+      "stats": {
+        "views": 100,
+        "reactions": 4,
+        "comments": 0,
+        "shares": 0,
+        "checked": "2026-12-02T04:05+00:00",
+        "score": 28.0
+      }
+    },
+    {
+      "key": "groktimus-ai",
+      "topic": "Tesla and SpaceX Unveil Groktimus, an AI That Plays Games Like a Human",
+      "headline": "Musk's *Groktimus* plays games *like a human*",
+      "badge": "AI",
+      "slot": "04",
+      "face": "Elon Musk",
+      "share_groups": [
+        "AI enthusiasts",
+        "Tesla fans",
+        "Gaming community"
+      ],
+      "time": "2026-12-02T04:06+00:00",
+      "hook": "question",
+      "first_comment": "Do you trust AI to play your games? \ud83c\udfae",
+      "format": "reel",
+      "facebook_error": "Reel publish failed (HTTP 400): {'error': {'message': 'We limit how often you can post, comment or do other things in a given amount of time in order to help protect the community from spam. You can try again later. Learn More', 'type': 'OAuthException', 'code': 368, 'error_data': {'sentry_block_dat",
+      "instagram": "17903187117611238",
+      "youtube": "jY5vh0m7Fxc",
+      "caption": "\ud83e\udd16\ud83d\udca5 Musk\u2019s new AI, Groktimus, plays Diablo IV like a human. Tesla and SpaceX built this model to drive a computer by watching the screen. It uses no game memory or API hacks. It only sees pixels and moves the mouse. This tech comes from Tesla Autopilot and Optimus. Ashok Elluswamy confirmed the details on December 1. It shows how self-driving AI can control any software. Would you let an AI play your favorite game?\n\n\ud83d\udc49 Follow Hype Atlas for daily Elon Musk news: SpaceX, Tesla, X & more \ud83d\ude80 #HypeAtlas\n\ud83c\udf81 10K FOLLOWER GIVEAWAY: if we hit 10,000 followers by Dec 26, 10 followers win $100 each! Free to join, see the pinned event on our Page\n\u2b50 Like what we do? Support Hype Atlas with Stars!\n\n#ElonMusk #Tesla #SpaceX #AI #Groktimus #GamingAI #TechNews #FutureTech #Robotics #Innovation\n\n\ud83d\udcf7 Photo: Gage Skidmore, CC BY-SA 4.0, via Wikimedia Commons\n\ud83d\udcf7 Also: Almonroth, CC BY-SA 3.0, via Wikimedia",
+      "fb_pause_noted": true
     }
   ],
   "replied": [
@@ -14876,8 +14880,8 @@
     "122119556061493621_1001951165600260",
     "122111846901493621_1635532947955203"
   ],
-  "todo_date": "2026-12-01",
+  "todo_date": "2026-12-02",
   "health_date": "2026-12-01",
   "recovery_until": "2026-11-30T17:46+00:00",
-  "fb_pause_until": "2026-12-01T05:05+00:00"
+  "fb_pause_until": "2026-12-04T04:12+00:00"
 }

@@ -1,21 +1,22 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-02 02:06 UTC_
+_Updated 2026-12-02 04:05 UTC_
 
 ```
 Based on the last 278 posts on this page:
-Best categories: CELEBRITY (1041.0), TECH (1038.6), BUSINESS (995.2)
-Weakest categories: VIRAL (406.1), SPORTS (74.8)
-Format: reel (1005.9, 198 posts), photo (556.4, 80 posts)
-Best posting slots (UTC): 21:00 (2037.2), 02:00 (1292.8), 19:00 (1244.8)
-Best faces on this page (avg views per post): Elon Musk 2800 (258 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best categories: TECH (1045.6), CELEBRITY (1041.0), BUSINESS (995.2)
+Weakest categories: VIRAL (371.7), SPORTS (74.8)
+Format: reel (1001.2, 199 posts), photo (560.2, 79 posts)
+Best posting slots (UTC): 21:00 (2037.2), 19:00 (1244.8), 02:00 (1242.2)
+Best faces on this page (avg views per post): Elon Musk 2799 (258 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 100 | 4 | 0 | 0 | 28.0 |
 | 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 42 | 4 | 0 | 1 | 19.4 |
-| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 39 | 0 | 1 | 0 | 10.8 |
+| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 193 | 5 | 2 | 0 | 54.6 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 235 | 3 | 2 | 0 | 59.0 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 968 | 5 | 3 | 0 | 212.6 |
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 527 | 41 | 16 | 12 | 241.4 |
@@ -36,8 +37,8 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-26T04:08 | reel | BUSINESS | Elon Musk leads new agency DOGE | 1101 | 72 | 16 | 0 | 412.2 |
 | 2026-11-26T02:07 | reel | VIRAL | Elon Musk sold a video game for $500 at age 12 | 625 | 32 | 9 | 0 | 216.0 |
 | 2026-11-26T00:06 | photo | POLITICS | Elon Musk’s SpaceX matches Trump contributions, sparking debate | 596 | 46 | 20 | 6 | 277.2 |
-| 2026-11-25T23:07 | reel | TECH | Elon Musk gives free Starlink hardware, cuts $738M grants | 742 | 40 | 11 | 0 | 261.4 |
-| 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 853 | 43 | 14 | 0 | 298.6 |
+| 2026-11-25T23:07 | reel | TECH | Elon Musk gives free Starlink hardware, cuts $738M grants | 746 | 40 | 11 | 0 | 262.2 |
+| 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 853 | 42 | 14 | 0 | 296.6 |
 | 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1121 | 48 | 9 | 0 | 347.2 |
 | 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2317 | 119 | 35 | 11 | 812.4 |
 | 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1541 | 143 | 35 | 0 | 699.2 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-23T00:07 | photo | TECH | Tesla robotaxi embeds Starlink directly in roof | 608 | 56 | 9 | 7 | 266.6 |
 | 2026-11-22T23:08 | reel | TECH | Elon Musk launches secret NROL-136 spy satellites | 2110 | 195 | 23 | 0 | 881.0 |
 | 2026-11-22T22:07 | reel | TECH | Elon Musk: Tesla AI chips drive 10x annual growth | 1341 | 96 | 11 | 0 | 493.2 |
-| 2026-11-22T20:07 | reel | TECH | Musk gives AI5 to robots, not cars | 1270 | 46 | 13 | 0 | 385.0 |
