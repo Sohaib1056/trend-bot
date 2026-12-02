@@ -19,6 +19,39 @@ from . import config
 FOLLOW_PROMISE = os.getenv("FOLLOW_PROMISE", "").strip() or "daily Elon Musk news"
 FOLLOW_LINE = f"👉 Follow Hype Atlas for {FOLLOW_PROMISE}: SpaceX, Tesla, X & more 🚀 #HypeAtlas"
 
+# Owner, 12-01: the same lines in every caption and comment look like spam to Facebook (posting limit of 11-29),
+# so each post takes a different wording, and the giveaway / Stars lines go only into a few posts a day.
+FOLLOW_LINES = [
+    FOLLOW_LINE,
+    "🔔 Don't miss a single Elon Musk move: follow Hype Atlas 🚀 #HypeAtlas",
+    "👉 Want Elon's next big move first? Follow Hype Atlas, new posts every day 🔥 #HypeAtlas",
+    "🚀 Tesla, SpaceX, X and more, every day: follow Hype Atlas so you never miss it #HypeAtlas",
+    "📲 Follow Hype Atlas for the Elon Musk news everyone is talking about ⚡ #HypeAtlas",
+]
+GIVEAWAY_LINES = [
+    "🎁 10K FOLLOWER GIVEAWAY: if we hit 10,000 followers by Dec 26, 10 followers win $100 each! Free to join, {link}",
+    "🎁 Help us reach 10,000 followers by Dec 26 and 10 of you win $100 each! Free to join, {link}",
+    "🎁 Our 10K giveaway is on: 10 followers can win $100 each if we hit 10,000 by Dec 26. Free to join, {link}",
+]
+STARS_LINES = [
+    "⭐ Like what we do? Support Hype Atlas with Stars!",
+    "⭐ Enjoying the daily Elon news? A few Stars help us keep going!",
+    "⭐ Want more posts like this? You can support us with Stars.",
+]
+COMMENT_GIVEAWAY = [
+    "🎁 10K Follower Giveaway: 10 followers win $100! Free to join: see the pinned event on our Page",
+    "🎁 We're giving away $100 to 10 followers when we hit 10K! Details in the pinned event on our Page",
+]
+# which slots (UTC) carry the extra lines: giveaway in 3 of 7 posts (incl. the 3:05 PM ET one with the link),
+# Stars in 2, the giveaway comment in 2; the rest stay plain
+GIVEAWAY_SLOTS, STARS_SLOTS, COMMENT_SLOTS = {20, 23, 2}, {22, 4}, {0, 5}
+
+
+def pick(lines, slot_hour):
+    """A different wording each post: by day and slot, so no two posts in a row or on a day repeat a line."""
+    now = datetime.now(timezone.utc)
+    return lines[(now.timetuple().tm_yday * 7 + (slot_hour or 0)) % len(lines)]
+
 
 def post_url(rec):
     oid = rec.get("facebook", "")
@@ -128,6 +161,45 @@ def daily_todo(state):
         print(f"[growth] daily to-do issue created: {r.json().get('html_url')}")
     except Exception as e:
         print(f"[growth] could not create to-do issue: {e}")
+
+
+ALARM_HELP = {  # what the owner should do, in his words, per kind of problem
+    "token": "Facebook ne bot ka login band kar diya (password change ya security). Naya page token banana hoga: "
+             "Graph API Explorer -> Generate -> Extend -> 1397517856769204?fields=access_token -> GitHub Secret "
+             "FB_PAGE_TOKEN update karein.",
+    "limit": "Facebook ki posting limit (spam rok). Bot khud 24 ghante ka aaram le raha hai aur phir sirf 1 post "
+             "try karega. Aap kuch na karein, aur page par khud jaldi jaldi post na karein.",
+    "identity": "Facebook pehchan ki tasdeeq maang raha hai. Facebook app kholein aur jo kahe (ID / selfie) woh karein.",
+    "other": "Upar wala error dekhein; agle run mein bot dobara koshish karega. Masla rahe to Claude ko batayein.",
+}
+
+
+def alarm(state, platform, error):
+    """Owner, 12-01: know about a problem the moment it happens, not two days later. Opens a GitHub issue (GitHub
+    e-mails it to the owner) the first time a platform fails, then at most once a day per platform."""
+    token, repo = os.getenv("GITHUB_TOKEN", ""), os.getenv("GITHUB_REPOSITORY", "")
+    if not token or not repo or config.DRY_RUN:
+        return
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sent = state.setdefault("alarms", {})
+    if sent.get(platform) == today:
+        return
+    e = str(error)
+    kind = ("token" if "session has been invalidated" in e or "Error validating access token" in e
+            else "limit" if "We limit how often" in e or "'code': 368" in e
+            else "identity" if "Confirm your identity" in e else "other")
+    body = (f"**{platform}** par post nahi gayi.\n\n**Kya karna hai:** {ALARM_HELP[kind]}\n\n"
+            f"**Error:**\n```\n{e[:600]}\n```\n\n@{repo.split('/')[0]}")
+    try:
+        r = requests.post(f"https://api.github.com/repos/{repo}/issues", timeout=30,
+                          headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                          json={"title": f"⚠️ {platform} post fail hui ({today})", "body": body,
+                                "assignees": [repo.split("/")[0]]})
+        r.raise_for_status()
+        sent[platform] = today
+        print(f"[alarm] {platform} problem e-mailed to the owner: {r.json().get('html_url')}")
+    except Exception as ex:
+        print(f"[alarm] could not open the alarm issue: {ex}")
 
 
 # ------------------------------------------------------------------ Threads

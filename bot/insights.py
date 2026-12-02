@@ -385,14 +385,28 @@ def _all_comments(obj_id, cap=2000):
     return out
 
 
-def reply_comments(state, max_replies=150, batch=20, gap=2.0, budget=9 * 60):
-    """Answers EVERY new comment on posts from the last 7 days (a short, positive, different reply each), up to
-    max_replies per run (the bot runs every hour; owner, 10-29: 150). Stops after `budget` seconds so a posting run
-    stays inside the workflow's time limit. AUTO_REPLY=preview only prints the replies; on = actually reply."""
+REPLIES_PER_DAY = 150  # owner, 12-01: Facebook's posting limit counts replies too; at most 150 a day, 30 a run
+
+
+def reply_comments(state, max_replies=30, batch=20, gap=7.0, budget=6 * 60):
+    """Answers new comments on posts from the last 7 days (a short, positive, different reply each): at most 30 a
+    run and REPLIES_PER_DAY a day, 7 s apart, so the Page never looks like a spam burst to Facebook (the posting
+    limit of 11-29 counted every Page action). Stops after `budget` seconds so a posting run stays inside the
+    workflow's time limit. AUTO_REPLY=preview only prints the replies; on = actually reply."""
+    import random
     import time
     start = time.monotonic()
     mode = config.AUTO_REPLY
     if mode == "off" or not (config.FB_PAGE_ID and config.FB_PAGE_TOKEN):
+        return
+    today = (datetime.now(timezone.utc) - timedelta(hours=5)).date().isoformat()  # the New York day
+    count = state.setdefault("replies_today", {})
+    if count.get("date") != today:
+        count.clear()
+        count.update(date=today, n=0)
+    max_replies = min(max_replies, REPLIES_PER_DAY - count["n"])
+    if max_replies <= 0:
+        print(f"[reply] daily limit of {REPLIES_PER_DAY} replies reached -> next replies tomorrow")
         return
     replied = set(state.setdefault("replied", []))
     sent = 0
@@ -426,8 +440,9 @@ def reply_comments(state, max_replies=150, batch=20, gap=2.0, budget=9 * 60):
                         _post(f"{cid}/comments", message=reply)
                         replied.add(cid)
                         sent += 1
+                        count["n"] += 1
                         print(f"[reply] '{text[:50]}' -> '{reply}'")
-                        time.sleep(gap)  # gentle pace, so Facebook doesn't see a burst
+                        time.sleep(gap + random.uniform(0, 3))  # a human-like, uneven pace: no burst for Facebook
                     except Exception as e:
                         print(f"[reply] failed: {e}")
                         if "limit" in str(e).lower() or "spam" in str(e).lower():

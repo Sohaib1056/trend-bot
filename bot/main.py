@@ -669,7 +669,9 @@ def main():
                 faceless.append(p)
                 continue
         tags = [h for h in p["hashtags"] if h.lower() != "hypeatlas"]
-        follow_line, part = growth.FOLLOW_LINE, 0
+        now_slot = current_slot(datetime.now(timezone.utc))
+        hour = now_slot.hour if now_slot else None
+        follow_line, part = growth.pick(growth.FOLLOW_LINES, hour), 0
         if life_key and facts_topic and norm(p.get("topic", "")) == facts_topic:
             # a numbered series: people follow so they don't miss the next part (owner, 11-11: 10k followers)
             part = 1 + sum(1 for r in state["posted"] if r.get("life") and not r.get("dry_run"))
@@ -678,17 +680,17 @@ def main():
             if not p["caption"].startswith("📖"):
                 p["caption"] = f"📖 Elon Musk's Life, Part {part}\n\n" + p["caption"].strip()
             follow_line = f"👉 Follow Hype Atlas so you don't miss Part {part + 1} tomorrow 🚀 #HypeAtlas"
-        if config.GIVEAWAY_ON and not recovering(state):  # the 10K giveaway event (rules are in the event)
-            # the link once a day only, in the first star Reel (3:05 PM ET): the same link in every caption and
-            # comment got the Page spam-limited (code 368, 11-29); the other posts point to the pinned event
-            now_slot = current_slot(datetime.now(timezone.utc))
-            link = (f"rules here: {config.GIVEAWAY_URL}" if now_slot and now_slot.hour == min(config.STAR_SLOTS_UTC)
+        if config.GIVEAWAY_ON and not recovering(state) and (hour in growth.GIVEAWAY_SLOTS or hour is None):
+            # the 10K giveaway in 3 posts a day, worded differently each time; the link once a day only, in the
+            # first star Reel (3:05 PM ET): the same link in every caption and comment got the Page
+            # spam-limited (code 368, 11-29); the other posts point to the pinned event
+            link = (f"rules here: {config.GIVEAWAY_URL}" if hour == min(config.STAR_SLOTS_UTC)
                     else "see the pinned event on our Page")
-            follow_line += ("\n🎁 10K FOLLOWER GIVEAWAY: if we hit 10,000 followers by Dec 26, 10 followers win $100 "
-                            f"each! Free to join, {link}")
-        if config.STARS_ON and not recovering(state):  # Stars are real money: a friendly ask, never bait
+            follow_line += "\n" + growth.pick(growth.GIVEAWAY_LINES, hour).format(link=link)
+        if config.STARS_ON and not recovering(state) and (part or hour in growth.STARS_SLOTS):
+            # Stars are real money: a friendly ask in 2 posts a day (and the life series), never the same words
             follow_line += ("\n⭐ Enjoying Elon's Life series? Send Stars to support the next part!" if part
-                            else "\n⭐ Like what we do? Support Hype Atlas with Stars!")
+                            else "\n" + growth.pick(growth.STARS_LINES, hour))
         caption = p["caption"].strip() + "\n\n" + follow_line + "\n\n" + " ".join("#" + h for h in tags)
         if p.get("_credit"):  # photo licence requires attribution; kept off the poster, in the caption
             caption += "\n\n" + p["_credit"]
@@ -740,6 +742,7 @@ def main():
                     record["youtube"] = youtube.upload_short(video, p, caption)
                 except Exception as e:
                     print(f"[youtube] Short failed: {e}")
+                    record["youtube_error"] = str(e)[:300]
             if not res:  # the Reel went nowhere -> fall back to the photo post
                 print("[main] Reel failed on every platform -> posting the photo instead")
                 record["format"] = "photo"
@@ -766,11 +769,10 @@ def main():
                 print(f"[threads] skipped: {e}")
         if config.FIRST_COMMENT and res.get("facebook"):
             comment = p.get("first_comment", "")
-            if config.GIVEAWAY_ON and not recovering(state):  # the giveaway in every comment section.
-                # No link here: the same link in every caption AND comment got the Page spam-limited (code 368,
-                # 11-29); the caption carries the link once
-                comment = (comment + "\n\n" if comment else "") + ("🎁 10K Follower Giveaway: 10 followers win $100! "
-                                                                   "Free to join: see the pinned event on our Page")
+            if config.GIVEAWAY_ON and not recovering(state) and hour in growth.COMMENT_SLOTS:
+                # the giveaway in the comments of 2 posts a day (the photos), worded differently, never a link:
+                # the same text and link everywhere got the Page spam-limited (code 368, 11-29)
+                comment = (comment + "\n\n" if comment else "") + growth.pick(growth.COMMENT_GIVEAWAY, hour)
             insights.first_comment(res["facebook"], comment)
         if not config.DRY_RUN and not any(k in res for k in ("facebook", "instagram")):
             print("[main] Upload failed on both platforms.")
@@ -780,6 +782,14 @@ def main():
             record["caption"] = caption  # Facebook refused it: retry_facebook posts it again next hour
         state["posted"].append(record)
         note_fb_limit(state)  # refused by the posting limit: the break starts now, before any comment replies
+        if not config.DRY_RUN:  # e-mail the owner the moment a platform fails (not the planned Facebook break)
+            fb_err = record.get("facebook_error") or res.get("facebook_error") or ""
+            if fb_err and "Facebook paused" not in fb_err:
+                growth.alarm(state, "Facebook", fb_err)
+            if config.POST_TO_INSTAGRAM and config.IG_USER_ID and not record.get("instagram"):
+                growth.alarm(state, "Instagram", res.get("instagram_error") or "Instagram post failed (see the run log)")
+            if record.get("youtube_error"):
+                growth.alarm(state, "YouTube", record["youtube_error"])
         done_keys.add(p["key"])
         made += 1
 
