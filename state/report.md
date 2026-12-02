@@ -1,36 +1,36 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-02 22:05 UTC_
+_Updated 2026-12-02 23:06 UTC_
 
 ```
-Based on the last 275 posts on this page:
-Best categories: TECH (1047.2), CELEBRITY (1041.0), BUSINESS (966.6)
-Weakest categories: VIRAL (384.2), SPORTS (74.8)
-Format: reel (997.4, 196 posts), photo (561.4, 79 posts)
-Best posting slots (UTC): 21:00 (1908.6), 19:00 (1320.8), 02:00 (1247.7)
-Best faces on this page (avg views per post): Elon Musk 2772 (256 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Based on the last 274 posts on this page:
+Best categories: TECH (1047.5), CELEBRITY (1041.0), BUSINESS (973.2)
+Weakest categories: VIRAL (385.7), SPORTS (74.8)
+Format: reel (997.7, 196 posts), photo (562.1, 78 posts)
+Best posting slots (UTC): 21:00 (1908.6), 19:00 (1320.8), 02:00 (1248.4)
+Best faces on this page (avg views per post): Elon Musk 2779 (255 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 510 | 24 | 5 | 0 | 165.0 |
-| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 205 | 13 | 1 | 1 | 73.0 |
-| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 359 | 12 | 4 | 0 | 107.8 |
-| 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 489 | 10 | 6 | 0 | 135.8 |
-| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1647 | 12 | 7 | 0 | 374.4 |
-| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 631 | 46 | 18 | 12 | 278.2 |
-| 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 888 | 28 | 7 | 0 | 254.6 |
-| 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 805 | 25 | 14 | 0 | 253.0 |
-| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 736 | 59 | 22 | 11 | 337.2 |
-| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 980 | 58 | 14 | 0 | 354.0 |
+| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 564 | 27 | 5 | 0 | 181.8 |
+| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 233 | 15 | 1 | 1 | 82.6 |
+| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 388 | 13 | 4 | 0 | 115.6 |
+| 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 607 | 10 | 6 | 0 | 159.4 |
+| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1657 | 12 | 7 | 0 | 376.4 |
+| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 641 | 46 | 17 | 12 | 277.2 |
+| 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 890 | 28 | 7 | 0 | 255.0 |
+| 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 806 | 25 | 14 | 0 | 253.2 |
+| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 741 | 59 | 22 | 11 | 338.2 |
+| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 981 | 58 | 14 | 0 | 354.2 |
 | 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 1205 | 25 | 14 | 0 | 333.0 |
-| 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 1111 | 22 | 6 | 0 | 284.2 |
+| 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 1113 | 23 | 6 | 0 | 286.6 |
 | 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 477 | 23 | 4 | 0 | 153.4 |
 | 2026-11-28T00:08 | photo | VIRAL | Elon Musk's Tesla sparks massive geyser at Livermore outlet | 776 | 65 | 17 | 6 | 342.2 |
 | 2026-11-27T23:11 | reel | TECH | Elon Musk’s X could sell user data when sold | 386 | 18 | 5 | 0 | 128.2 |
 | 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1627 | 44 | 9 | 0 | 440.4 |
-| 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1665 | 24 | 9 | 0 | 408.0 |
+| 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1666 | 24 | 9 | 0 | 408.2 |
 | 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 559 | 47 | 10 | 9 | 241.8 |
 | 2026-11-26T20:07 | reel | POLITICS | Musk rejects Dark MAGA label he used | 2490 | 18 | 1 | 0 | 537.0 |
 | 2026-11-26T05:07 | photo | AI | Elon Musk gets FCC clearance for 1 million AI satellites | 1507 | 96 | 37 | 19 | 610.4 |
