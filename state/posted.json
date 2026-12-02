@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-merger-challenge",
-      "topic": "Elon Musk faces tough Tesla\u2011SpaceX merger challenge",
-      "headline": "Elon Musk *faces* tough Tesla\u2011SpaceX merger challenge",
-      "badge": "BUSINESS",
-      "slot": "23",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Tesla investors",
-        "SpaceX fans",
-        "Wall Street discussion"
-      ],
-      "time": "2026-10-19T23:07+00:00",
-      "format": "photo",
-      "facebook": "1397517856769204_122113969281493621",
-      "facebook_photo_id": "122113969257493621",
-      "instagram": "17977453383132834",
-      "stats": {
-        "views": 1198,
-        "reactions": 87,
-        "comments": 33,
-        "shares": 19,
-        "checked": "2026-10-26T19:17+00:00",
-        "score": 518.6
-      }
-    },
-    {
       "key": "jensen-huang-digital-brains-rant",
       "topic": "Jensen Huang\u2019s \u2018Digital Brains\u2019 Rant Is\u2026 Concerning",
       "headline": "Jensen Huang *warns* over Nvidia's 'Digital Brains' concept",
@@ -7633,6 +7607,26 @@
       "facebook_error": "Facebook paused (posting limit cooldown)",
       "instagram": "18133629709851008",
       "youtube": "1U5-fC1xbzI"
+    },
+    {
+      "key": "elon-musk-terafab-merger-2026120222-2026120222",
+      "topic": "Elon Musk facts",
+      "headline": "Elon Musk *launches* $1.6B SpaceX\u2011Tesla joint venture",
+      "badge": "TECH",
+      "slot": "22",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Tesla Owners Club",
+        "SpaceX Fans",
+        "Elon Musk News"
+      ],
+      "time": "2026-12-02T22:08+00:00",
+      "hook": "number",
+      "first_comment": "Do you see a future for rocket\u2011powered cars? \ud83d\ude97",
+      "format": "reel",
+      "facebook_error": "Facebook paused (posting limit cooldown)",
+      "instagram": "17986991325126758",
+      "youtube": "KIVzVltbVfk"
     }
   ],
   "replied": [

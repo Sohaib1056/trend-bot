@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-02 20:06 UTC_
+_Updated 2026-12-02 22:05 UTC_
 
 ```
-Based on the last 276 posts on this page:
+Based on the last 275 posts on this page:
 Best categories: TECH (1047.2), CELEBRITY (1041.0), BUSINESS (966.6)
 Weakest categories: VIRAL (384.2), SPORTS (74.8)
-Format: reel (993.3, 197 posts), photo (561.4, 79 posts)
+Format: reel (997.4, 196 posts), photo (561.4, 79 posts)
 Best posting slots (UTC): 21:00 (1908.6), 19:00 (1320.8), 02:00 (1247.7)
-Best faces on this page (avg views per post): Elon Musk 2772 (256 posts), Donald Trump 670 (3 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2772 (256 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Satya Nadella 662 (2 posts), Jensen Huang 556 (6 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
