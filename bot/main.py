@@ -218,20 +218,52 @@ def note_fb_limit(state):
         return  # already paused
     if since is not None and since < timedelta(minutes=90) and last.get("fb_pause_noted"):
         return  # this refusal already started the last break
-    # owner, 11-30: let the full 24 hours pass, then ONE post; refused again -> another full break (48 h)
-    hours = 48 if since is not None and since < timedelta(days=3) else 24
-    state["fb_pause_until"] = (now + timedelta(hours=hours)).isoformat(timespec="minutes")
+    # owner, 11-30: let the full 24 hours pass, then ONE post; 12-02: every break is 24 h (no 48 h), followed by
+    # the warm-up (fb_warmup_allows)
+    state["fb_pause_until"] = (now + timedelta(hours=24)).isoformat(timespec="minutes")
     last["fb_pause_noted"] = True
-    print(f"[main] Facebook posting limit hit -> Facebook break for {hours} h")
+    print("[main] Facebook posting limit hit -> Facebook break for 24 h, then the warm-up")
     save_state(state)
+
+
+def _fb_pause_end(state):
+    """End of the Facebook break, never more than 24 h after the refusal that started it (owner, 12-02: the
+    48 h break set the night before is cut to 24 h)."""
+    try:
+        until = datetime.fromisoformat(state.get("fb_pause_until", ""))
+    except ValueError:
+        return None
+    refused = [r for r in state["posted"] if r.get("fb_pause_noted")]
+    if refused:
+        try:
+            until = min(until, datetime.fromisoformat(refused[-1]["time"]) + timedelta(hours=24))
+        except Exception:
+            pass
+    return until
 
 
 def fb_paused(state):
     """True during the Facebook break: the full break must pass before the one test post."""
-    try:
-        return datetime.now(timezone.utc) < datetime.fromisoformat(state.get("fb_pause_until", ""))
-    except ValueError:
-        return False
+    until = _fb_pause_end(state)
+    return until is not None and datetime.now(timezone.utc) < until
+
+
+def fb_warmup_day(state):
+    """0, 1, 2... days since the last Facebook break ended; None when there was no break or the warm-up is over."""
+    until = _fb_pause_end(state)
+    if until is None:
+        return None
+    day = int((datetime.now(timezone.utc) - until).total_seconds() // 86400)
+    return day if 0 <= day < len(config.FB_WARMUP_ORDER) - 3 else None
+
+
+def fb_warmup_allows(state, hour):
+    """Warm-up after a break (owner, 12-02): Facebook gets the 3 best slots on the first day and one more slot
+    each day until all 7 are back; the other posts go to Instagram and YouTube only."""
+    day = fb_warmup_day(state)
+    if day is None:
+        return True
+    return hour in config.FB_WARMUP_ORDER[:3 + day]
 
 
 def retry_facebook(state):
@@ -245,7 +277,7 @@ def retry_facebook(state):
         if (rec.get("dry_run") or rec.get("facebook") or not rec.get("instagram") or not rec.get("caption")
                 or rec.get("fb_retries", 0) >= 2):
             continue
-        if any(k in (rec.get("facebook_error") or "") for k in FB_LIMIT + ("Facebook paused",)):
+        if any(k in (rec.get("facebook_error") or "") for k in FB_LIMIT + ("Facebook paused", "Facebook warm-up")):
             continue  # refused by the posting limit or skipped in the break: retrying only makes the limit longer
         try:
             age = now - datetime.fromisoformat(rec["time"])
@@ -326,6 +358,8 @@ def engage(state):
     try:
         if fb_paused(state):  # quiet on Facebook while the posting limit cools down
             print("[insights] Facebook cooldown: no comment replies this run")
+        elif fb_warmup_day(state) is not None:  # warm-up: a few replies a day only
+            insights.reply_comments(state, max_replies=10, per_day=config.WARMUP_REPLIES)
         else:
             insights.reply_comments(state)
         growth.daily_todo(state)
@@ -342,10 +376,18 @@ def main():
     except Exception as e:
         print(f"[insights] stats skipped: {e}")
     note_fb_limit(state)
-    if fb_paused(state):  # Facebook cooldown: Instagram and YouTube still get every post
+    slot_start = current_slot(datetime.now(timezone.utc))
+    slot_hour = (slot_start or datetime.now(timezone.utc)).hour
+    if slot_start and f"{slot_start:%Y-%m-%dT%H}" == config.FB_FORCE_SLOT:  # owner asked: try Facebook this slot
+        print(f"[main] owner's request: Facebook is tried in this slot ({config.FB_FORCE_SLOT} UTC)")
+    elif fb_paused(state):  # Facebook cooldown: Instagram and YouTube still get every post
         config.POST_TO_FACEBOOK = False
-        print(f"[main] Facebook posting limit: Facebook paused until {state['fb_pause_until']} UTC, "
+        print(f"[main] Facebook posting limit: Facebook paused until {_fb_pause_end(state):%Y-%m-%d %H:%M} UTC, "
               "posting to Instagram and YouTube only")
+    elif not fb_warmup_allows(state, slot_hour):  # warm-up: not this slot on Facebook yet
+        config.POST_TO_FACEBOOK = False
+        print(f"[main] Facebook warm-up day {fb_warmup_day(state) + 1}: slot {slot_hour:02d} UTC goes to Instagram "
+              "and YouTube only")
     for step in (retry_facebook, health_check):  # never let a safety step stop the posting
         try:
             step(state)
@@ -726,7 +768,8 @@ def main():
             # Reels were lost too, because a Facebook failure turned the whole post into a photo
             try:
                 if not config.POST_TO_FACEBOOK:
-                    raise RuntimeError("Facebook paused (posting limit cooldown)")
+                    raise RuntimeError("Facebook paused (posting limit cooldown)" if fb_paused(state)
+                                       else "Facebook warm-up (fewer Facebook posts for a few days)")
                 record["facebook_reel"] = record["facebook"] = res["facebook"] = meta.publish_reel(video, caption)
             except Exception as e:
                 print(f"[main] Facebook Reel failed: {e}")
@@ -767,7 +810,7 @@ def main():
                     record["threads"] = tid
             except Exception as e:
                 print(f"[threads] skipped: {e}")
-        if config.FIRST_COMMENT and res.get("facebook"):
+        if config.FIRST_COMMENT and res.get("facebook") and fb_warmup_day(state) is None:  # no comment in warm-up
             comment = p.get("first_comment", "")
             if config.GIVEAWAY_ON and not recovering(state) and hour in growth.COMMENT_SLOTS:
                 # the giveaway in the comments of 2 posts a day (the photos), worded differently, never a link:

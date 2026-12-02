@@ -107,6 +107,10 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     24 h break (48 h if refused again within 3 days; then exactly one test post, owner 11-30): no
     Facebook posts, retries of limit-refused posts or comment replies; Instagram and
     YouTube go on. On 11-29/30 the hourly retries kept the limit going for a day.
+  - Since 12-02 (owner): every Facebook break is 24 h (`_fb_pause_end` also cuts older 48 h breaks to 24 h after the
+    refusal), then a warm-up (`fb_warmup_allows`): 3 Facebook posts a day (`config.FB_WARMUP_ORDER`, best slots
+    first), one more each day until all 7; no first comment and at most `WARMUP_REPLIES` (40) replies a day.
+    Instagram and YouTube always get all 7. Giveaway mentions are off (`GIVEAWAY_PROMO`, default false).
   - `main.health_check`: once per New York day, the posts 24-48 h old vs the 7 days before; if the typical post got
     less than half the views -> `state['recovery_until']` = 24 h of recovery mode: only star topics with
     `star_appeal >= 1`, and no Stars/giveaway lines in captions or first comments.

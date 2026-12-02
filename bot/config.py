@@ -70,7 +70,17 @@ STARS_ON = _bool("STARS_ON", True)
 # the owner gives the event link (GIVEAWAY_URL); ends by itself after GIVEAWAY_UNTIL.
 GIVEAWAY_URL = os.getenv("GIVEAWAY_URL", "").strip() or "https://www.facebook.com/events/1657575395838001/"
 GIVEAWAY_UNTIL = datetime.fromisoformat(os.getenv("GIVEAWAY_UNTIL", "") or "2026-12-27T05:00+00:00")
-GIVEAWAY_ON = bool(GIVEAWAY_URL) and datetime.now(GIVEAWAY_UNTIL.tzinfo) < GIVEAWAY_UNTIL
+# owner, 12-02: no giveaway mentions in posts any more ("follow & win" asks look like engagement bait to Facebook,
+# and the Page kept hitting the posting limit). Set GIVEAWAY_PROMO=true to bring them back.
+GIVEAWAY_ON = (_bool("GIVEAWAY_PROMO", False) and bool(GIVEAWAY_URL)
+               and datetime.now(GIVEAWAY_UNTIL.tzinfo) < GIVEAWAY_UNTIL)
+# Facebook warm-up after a posting-limit break (owner, 12-02): 3 Facebook posts a day, one more each day up to 7;
+# no first comment and at most WARMUP_REPLIES replies a day meanwhile. Instagram and YouTube always get all 7.
+FB_WARMUP_ORDER = [20, 22, 2, 23, 4, 0, 5]  # UTC slots, best first: 3:05, 5:05, 9:05, 6:05, 11:05, 7:05, 12:05 ET
+WARMUP_REPLIES = 40
+# owner, 12-02: "today's last post must go to Facebook too": the slot (UTC start, YYYY-MM-DDTHH) that tries
+# Facebook even during a break or the warm-up; a refusal there simply starts a new 24 h break
+FB_FORCE_SLOT = os.getenv("FB_FORCE_SLOT", "").strip() or "2026-12-02T05"
 AVOID_POLITICS = _bool("AVOID_POLITICS", True)
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip() or "gemini-flash-latest"

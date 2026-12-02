@@ -388,7 +388,7 @@ def _all_comments(obj_id, cap=2000):
 REPLIES_PER_DAY = 150  # owner, 12-01: Facebook's posting limit counts replies too; at most 150 a day, 30 a run
 
 
-def reply_comments(state, max_replies=30, batch=20, gap=7.0, budget=6 * 60):
+def reply_comments(state, max_replies=30, batch=20, gap=7.0, budget=6 * 60, per_day=None):
     """Answers new comments on posts from the last 7 days (a short, positive, different reply each): at most 30 a
     run and REPLIES_PER_DAY a day, 7 s apart, so the Page never looks like a spam burst to Facebook (the posting
     limit of 11-29 counted every Page action). Stops after `budget` seconds so a posting run stays inside the
@@ -404,9 +404,10 @@ def reply_comments(state, max_replies=30, batch=20, gap=7.0, budget=6 * 60):
     if count.get("date") != today:
         count.clear()
         count.update(date=today, n=0)
-    max_replies = min(max_replies, REPLIES_PER_DAY - count["n"])
+    per_day = per_day or REPLIES_PER_DAY
+    max_replies = min(max_replies, per_day - count["n"])
     if max_replies <= 0:
-        print(f"[reply] daily limit of {REPLIES_PER_DAY} replies reached -> next replies tomorrow")
+        print(f"[reply] daily limit of {per_day} replies reached -> next replies tomorrow")
         return
     replied = set(state.setdefault("replied", []))
     sent = 0
