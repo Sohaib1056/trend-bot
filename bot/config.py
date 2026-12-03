@@ -76,7 +76,12 @@ GIVEAWAY_ON = (_bool("GIVEAWAY_PROMO", False) and bool(GIVEAWAY_URL)
                and datetime.now(GIVEAWAY_UNTIL.tzinfo) < GIVEAWAY_UNTIL)
 # Facebook warm-up after a posting-limit break (owner, 12-02): 3 Facebook posts a day, one more each day up to 7;
 # no first comment and at most WARMUP_REPLIES replies a day meanwhile. Instagram and YouTube always get all 7.
-FB_WARMUP_ORDER = [20, 22, 2, 23, 4, 0, 5]  # UTC slots, best first: 3:05, 5:05, 9:05, 6:05, 11:05, 7:05, 12:05 ET
+# UTC slots, best first (12-03, median views of the last 30 days: 3:05 1673, 5:05 1629, 6:05 1277, 9:05 1197,
+# 12:05 AM 1150, 7:05 959, 11:05 PM 856)
+FB_WARMUP_ORDER = [20, 22, 2, 23, 5, 0, 4]
+# owner, 12-03: "today 4 Facebook posts, at the times with the most views": New York dates whose warm-up gets
+# at least this many Facebook posts (the best ones of FB_WARMUP_ORDER, never more than fb_cap)
+FB_WARMUP_MIN = {"2026-12-03": 4}
 WARMUP_REPLIES = 40
 # Facebook's posting allowance (12-03): since the 11-28 security reset Facebook refused the 7th post in 24 h both
 # times (6 were fine), while 7 a day had worked for weeks before. So Facebook gets at most fb_cap posts in any

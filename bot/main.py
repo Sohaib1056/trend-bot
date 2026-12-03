@@ -266,6 +266,8 @@ def fb_warmup_allows(state, hour):
     each day until all 7 are back; the other posts go to Instagram and YouTube only."""
     day = fb_warmup_day(state)
     n = len(config.FB_WARMUP_ORDER) if day is None else 3 + day
+    ny_day = (datetime.now(timezone.utc) - timedelta(hours=5)).date().isoformat()  # New York date (EST)
+    n = max(n, config.FB_WARMUP_MIN.get(ny_day, 0))
     # the same best slots every day, as many as the cap allows: any 24 hours then hold at most `cap` posts and the
     # best times (3:05, 5:05, 9:05 PM ET first) are never the ones left out
     return hour in config.FB_WARMUP_ORDER[:min(n, fb_cap(state))]

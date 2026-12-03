@@ -111,6 +111,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     refusal), then a warm-up (`fb_warmup_allows`): 3 Facebook posts a day (`config.FB_WARMUP_ORDER`, best slots
     first), one more each day until all 7; no first comment and at most `WARMUP_REPLIES` (40) replies a day.
     Instagram and YouTube always get all 7. Giveaway mentions are off (`GIVEAWAY_PROMO`, default false).
+    12-03: `FB_WARMUP_ORDER` re-sorted by 30-day median views (3:05, 5:05, 9:05, 6:05, 12:05 AM, 7:05, 11:05 PM ET;
+    6:05 and 9:05 are close) and `config.FB_WARMUP_MIN` gives a New York date a minimum (owner: 4 Facebook posts
+    on 12-03 at the best times: 3:05, 5:05, 6:05, 9:05 PM ET).
   - **Root cause of the 11-29 and 12-02 limits (12-03):** after the 11-28 token/security reset Facebook refused the
     7th post in 24 h both times (6 were fine; 7 a day had worked for weeks before; replies/comments were few).
     Fix: `fb_cap` (start 5, +1 after 7 days without a refusal up to 7, cut to posts-at-refusal - 1 on a refusal):
