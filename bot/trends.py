@@ -248,8 +248,80 @@ def star_sources(star):
             items += reddit_top(8, f"https://www.reddit.com/r/{STAR_SUBS[star]}/top/.rss?t=day&limit=15")
         except Exception as e:
             print(f"[trends] Reddit fan communities for {star} failed: {e}")
+    if star == "Elon Musk":  # owner, 12-03: timely data posts (public-apis list): launches and Tesla's stock
+        for fn in (spacex_launches, tesla_stock_move):
+            try:
+                items += fn()
+            except Exception as e:
+                print(f"[trends] {fn.__name__} failed: {e}")
     print(f"[trends] {len(items)} fresh items about {star} and their world")
     return items
+
+
+def _data_topic(topic, title, text, buzz):
+    return {"topic": topic, "traffic": "", "country": "US", "source": "focus", "focus": True, "power": 1,
+            "news": [{"title": title, "snippet": text[:1200], "source": "data", "url": ""}],
+            "trends": [buzz], "countries": ["US"]}
+
+
+MILITARY = re.compile(r"\b(NROL|NRO|USSF|classified|reconnaissance|spy|military|defense|Space Force)\b", re.I)
+
+
+def spacex_launches(hours=36):
+    """SpaceX launches due in the next `hours` (Launch Library 2, free, no key): 'launching tonight' posts that
+    land while people care. Classified military missions are left out (war/military topics are blocked)."""
+    from datetime import timedelta
+    r = requests.get("https://ll.thespacedevs.com/2.3.0/launches/upcoming/", timeout=20,
+                     params={"search": "SpaceX", "limit": 10, "mode": "normal"})
+    r.raise_for_status()
+    now, out = datetime.now(timezone.utc), []
+    for l in r.json().get("results", []):
+        try:
+            net = datetime.fromisoformat(l["net"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        mission = l.get("mission") or {}
+        text = f"{l.get('name', '')} {mission.get('name', '')} {mission.get('description', '')}"
+        if not (now <= net <= now + timedelta(hours=hours)) or MILITARY.search(text):
+            continue
+        status = (l.get("status") or {}).get("name", "")
+        rocket = ((l.get("rocket") or {}).get("configuration") or {}).get("full_name") or l.get("name", "").split("|")[0]
+        pad = (l.get("pad") or {}).get("name", "")
+        et = (net - timedelta(hours=5)).strftime("%B %d at %I:%M %p ET").replace(" 0", " ")
+        facts = (f"SpaceX, Elon Musk's rocket company, is scheduled to launch {mission.get('name') or l.get('name')} on a "
+                 f"{rocket} from {pad} on {et} (status: {status}; launch times can still change). "
+                 f"Mission: {mission.get('description', '')}")
+        out.append(_data_topic(f"SpaceX launch: {mission.get('name') or l.get('name')}",
+                               f"SpaceX launches {mission.get('name') or ''} {et}", facts, "SpaceX launch schedule"))
+    print(f"[trends] {len(out)} SpaceX launch(es) in the next {hours} h")
+    return out
+
+
+def tesla_stock_move(day=4.0, week=10.0):
+    """Tesla's share price (Yahoo Finance chart, free): a topic only when it moved a lot: >= `day` % since the last
+    close or >= `week` % over 5 trading days. Money stories about Elon are the page's biggest hits."""
+    r = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/TSLA", headers=BROWSER_UA, timeout=20,
+                     params={"range": "5d", "interval": "1d"})
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    closes = [c for c in res["indicators"]["quote"][0]["close"] if c]
+    price = res["meta"].get("regularMarketPrice") or closes[-1]
+    prev = closes[-2] if len(closes) >= 2 else None
+    first = res["meta"].get("chartPreviousClose") or closes[0]
+    d1 = (price / prev - 1) * 100 if prev else 0.0
+    d5 = (price / first - 1) * 100 if first else 0.0
+    print(f"[trends] Tesla stock ${price:.2f}: {d1:+.1f}% on the day, {d5:+.1f}% over 5 days")
+    if abs(d1) < day and abs(d5) < week:
+        return []
+    one_day = abs(d1) >= day
+    big, pct, span = (d1, abs(d1), "in one day") if one_day else (d5, abs(d5), "in five trading days")
+    move, verb = ("jumped", "rose") if big > 0 else ("fell", "fell")
+    before = prev if one_day else first
+    facts = (f"Tesla (TSLA), Elon Musk's car company: its share price {verb} {pct:.1f}% {span}, from about "
+             f"${before:.0f} to about ${price:.0f} a share (Yahoo Finance market data). "
+             f"Change on the latest day: {d1:+.1f}%; over the last five trading days: {d5:+.1f}%.")
+    return [_data_topic(f"Tesla stock {move} {pct:.0f}% {span}", f"Tesla stock {move} {pct:.1f}% {span}", facts,
+                        "Tesla stock move")]
 
 
 def wiki_people(limit=20):

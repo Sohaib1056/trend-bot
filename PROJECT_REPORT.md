@@ -117,6 +117,10 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     Facebook posts only in the best `fb_cap` slots of `config.FB_WARMUP_ORDER` every day, so no 24 h ever holds
     more; the other slots go to Instagram and YouTube only. Also: a slot is never empty any more: if every story
     was rejected only as 'like an older one', the first of them is posted (12-02 7:05 PM ET went empty).
+  - Timely data topics for Elon (12-03, from the public-apis list): `trends.spacex_launches` (Launch Library 2, free,
+    launches in the next 36 h, classified/military missions left out) and `trends.tesla_stock_move` (Yahoo Finance
+    chart, only when TSLA moved >= 4 % in a day or >= 10 % in 5 days), added to `star_sources`; both rank high
+    (`star_appeal` +1). Facts say 'scheduled' so the AI never claims a launch already happened.
   - `main.health_check`: once per New York day, the posts 24-48 h old vs the 7 days before; if the typical post got
     less than half the views -> `state['recovery_until']` = 24 h of recovery mode: only star topics with
     `star_appeal >= 1`, and no Stars/giveaway lines in captions or first comments.
