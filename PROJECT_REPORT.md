@@ -121,6 +121,12 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     launches in the next 36 h, classified/military missions left out) and `trends.tesla_stock_move` (Yahoo Finance
     chart, only when TSLA moved >= 4 % in a day or >= 10 % in 5 days), added to `star_sources`; both rank high
     (`star_appeal` +1). Facts say 'scheduled' so the AI never claims a launch already happened.
+  - Reel scenes (12-03, owner: "every scene attractive, realistic, liked"; 2 real reels showed a rooftop man, a
+    refinery, a vintage car, a wrong rocket, a repeated Elon face and a 6 s end banner): the AI's video `query`
+    must name the real thing ('Starship rocket launch', never 'car'/'factory'/'city'); the clip judges are stricter
+    (line clips need 7/10 fit with context, 6/10 quality); when a line names a thing its Wikipedia photo goes before
+    stock video; a scene with nothing fitting reuses an earlier fitting scene instead of a generic story clip or a
+    second Elon face; the end banner is a small low strip (`_follow_banner`) only in the last `BANNER_LEN` 1.5 s.
   - `main.health_check`: once per New York day, the posts 24-48 h old vs the 7 days before; if the typical post got
     less than half the views -> `state['recovery_until']` = 24 h of recovery mode: only star topics with
     `star_appeal >= 1`, and no Stars/giveaway lines in captions or first comments.

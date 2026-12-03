@@ -114,7 +114,9 @@ def _pixabay_videos(post, want=3, queries=None, context=None, seen=None, max_jud
             try:
                 judged += 1
                 score = judge_image(_download(v["thumbnail"]), headline, broll=True) if v.get("thumbnail") else None
-                if score is not None and (score[0] < (6 if context else 5) or score[1] < 6):  # a line's clip must fit it
+                # a line's clip must clearly show what the line says (12-03: 5-6 let a vintage car into a Tesla chip
+                # Reel and a stranger on a rooftop into a Starship one)
+                if score is not None and (score[0] < (7 if context else 6) or score[1] < 6):
                     print(f"[reel] clip {h['id']} for '{q}' rejected by the judge")
                     continue
                 path = os.path.join(CLIP_DIR, f"{h['id']}.mp4")
@@ -143,7 +145,7 @@ def _judge_clip(thumb_url, context, headers=None):
         score = judge_image(_download(thumb_url, headers), context, broll=True)
     except Exception:
         return True  # no thumbnail to check: accept
-    return score is None or (score[0] >= 5 and score[1] >= 6)
+    return score is None or (score[0] >= 6 and score[1] >= 6)
 
 
 def _nasa_videos(q, want, context, seen):
@@ -552,8 +554,11 @@ def _planned_scenes(post, photo, words, duration):
         if q:  # a real photo (Openverse) of the thing the line names
             tries.append(("photo", lambda: new_photo(lambda: _real_photo(q, line, seen))))
         # owner, 11-11: moving footage like a professional Reel, not a slideshow of photos: a clip that fits the
-        # line (the judge checks it) comes first, a photo only when there is none
-        tries.sort(key=lambda t: t[0] != "video")
+        # line (the judge checks it) comes first, a photo only when there is none. 12-03: but when the line names
+        # a real thing (wiki: 'SpaceX Starship', 'Tesla Cybertruck'), its own real photo comes first: a generic
+        # stock clip showed a different rocket in a Starship Reel
+        if not (wiki and wiki.lower() != main.lower()):
+            tries.sort(key=lambda t: t[0] != "video")
         kind = item = None
         if k == 0 and people:  # owner's rule: the person's face once, at the start; then real scenes
             kind, item = "face", people[0]
@@ -570,14 +575,15 @@ def _planned_scenes(post, photo, words, duration):
                     kind = "photo"
                     shown[w] += 1
                     break
-        if kind is None:  # footage for the story in general (never a clip already shown)
-            item = new_clip("_story", lambda: _pixabay_videos(post, want=4, seen=seen, max_judge=5))
-            kind = "video" if item is not None else None
-        if kind is None and len(people) > 1:  # last resort: another photo of the person
-            kind, item = "face", people[1]
+        if kind is None:  # 12-03: no generic 'story' stock clips any more (rooftops, deserts, strangers): show a
+            # scene of this Reel that fitted its line again, never right after itself and never the face
+            again = [x for x in out[1:] if x[0] != "face" and (not out or x[1] is not out[-1][1])]
+            if again:
+                kind, item = again[(k - 1) % len(again)][0], again[(k - 1) % len(again)][1]
         if kind is None:
             kind, item = "photo", (others[len(out) % len(others)] if others else photo)
-        used.add(key(item))
+        if kind != "face":
+            used.add(key(item))
         out.append([kind, item, int(round((b - a) * FPS))])
         print(f"[reel] {a:4.1f}-{b:4.1f}s {kind:5} for: {line[:60]}")
     if credits:  # real photos used need attribution in the caption
@@ -793,18 +799,25 @@ def _stars_label(post):
     return layer
 
 
+BANNER_LEN = 1.5  # 12-03: the end banner covered the last ~6 s of footage; now only the last 1.5 s, low and small
+
+
 def _follow_banner():
+    """Small 'Follow HYPE ATLAS' strip low on the screen (above Facebook's caption area), so the footage stays
+    visible behind and above it."""
     layer = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    d.rounded_rectangle([90, 900, RW - 90, 1230], radius=40, fill=(8, 8, 12, 225))
-    lg = _logo(150)
+    f1, f2 = _font("bold", 54), _font("medium", 30)
+    t1, t2 = "FOLLOW HYPE ATLAS", f"for {FOLLOW_PROMISE}"
+    w = int(max(d.textlength(t1, font=f1), d.textlength(t2, font=f2))) + 170
+    x, y, h = (RW - w) // 2, 1095, 130
+    d.rounded_rectangle([x, y, x + w, y + h], radius=34, fill=(8, 8, 12, 215), outline=YELLOW + (255,), width=3)
+    lg = _logo(88)
     if lg:
-        d.ellipse([RW // 2 - 80, 820, RW // 2 + 80, 980], fill=WHITE)
-        layer.alpha_composite(lg, (RW // 2 - 75, 825))
-    for text, font, fill, yy in (("FOLLOW", _font("bold", 56), WHITE, 1000),
-                                 ("HYPE ATLAS", _font("bold", 96), YELLOW, 1062),
-                                 (f"for {FOLLOW_PROMISE}", _font("medium", 38), (225, 225, 232), 1172)):
-        d.text(((RW - d.textlength(text, font=font)) / 2, yy), text, font=font, fill=fill)
+        d.ellipse([x + 22, y + 19, x + 114, y + 111], fill=WHITE)
+        layer.alpha_composite(lg, (x + 24, y + 21))
+    d.text((x + 136, y + 18), t1, font=f1, fill=YELLOW)
+    d.text((x + 138, y + 80), t2, font=f2, fill=(225, 225, 232))
     return layer
 
 
@@ -834,6 +847,7 @@ def _frames(post, scenes, exe, duration, chunks, follow_at):
                 continue
             yield from _photo_frames(item, n, MOVES[k % len(MOVES)])
 
+    follow_at = max(follow_at, duration - BANNER_LEN)  # the subtitles (incl. the spoken follow line) run till then
     for i, base in enumerate(source()):
         t = i / FPS
         # clean hard cuts like a news channel (owner, 11-11: the white flash + zoom punch looked like a template)
