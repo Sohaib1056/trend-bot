@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-03 02:06 UTC_
+_Updated 2026-12-03 04:06 UTC_
 
 ```
-Based on the last 273 posts on this page:
+Based on the last 272 posts on this page:
 Best categories: TECH (1055.9), CELEBRITY (1041.0), BUSINESS (973.2)
 Weakest categories: VIRAL (396.4), SPORTS (74.8)
-Format: reel (1002.8, 195 posts), photo (562.3, 78 posts)
+Format: reel (1006.8, 194 posts), photo (562.3, 78 posts)
 Best posting slots (UTC): 21:00 (1908.6), 19:00 (1320.8), 02:00 (1253.1)
-Best faces on this page (avg views per post): Elon Musk 2782 (255 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2790 (254 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
@@ -33,7 +33,7 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1668 | 24 | 9 | 0 | 408.6 |
 | 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 560 | 47 | 10 | 9 | 242.0 |
 | 2026-11-26T20:07 | reel | POLITICS | Musk rejects Dark MAGA label he used | 2490 | 18 | 1 | 0 | 537.0 |
-| 2026-11-26T05:07 | photo | AI | Elon Musk gets FCC clearance for 1 million AI satellites | 1507 | 96 | 37 | 19 | 610.4 |
+| 2026-11-26T05:07 | photo | AI | Elon Musk gets FCC clearance for 1 million AI satellites | 1507 | 96 | 37 | 17 | 610.4 |
 | 2026-11-26T04:08 | reel | BUSINESS | Elon Musk leads new agency DOGE | 1101 | 73 | 16 | 0 | 414.2 |
 | 2026-11-26T02:07 | reel | VIRAL | Elon Musk sold a video game for $500 at age 12 | 626 | 32 | 9 | 0 | 216.2 |
 | 2026-11-26T00:06 | photo | POLITICS | Elon Musk’s SpaceX matches Trump contributions, sparking debate | 596 | 46 | 20 | 6 | 277.2 |
