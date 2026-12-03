@@ -111,6 +111,12 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     refusal), then a warm-up (`fb_warmup_allows`): 3 Facebook posts a day (`config.FB_WARMUP_ORDER`, best slots
     first), one more each day until all 7; no first comment and at most `WARMUP_REPLIES` (40) replies a day.
     Instagram and YouTube always get all 7. Giveaway mentions are off (`GIVEAWAY_PROMO`, default false).
+  - **Root cause of the 11-29 and 12-02 limits (12-03):** after the 11-28 token/security reset Facebook refused the
+    7th post in 24 h both times (6 were fine; 7 a day had worked for weeks before; replies/comments were few).
+    Fix: `fb_cap` (start 5, +1 after 7 days without a refusal up to 7, cut to posts-at-refusal - 1 on a refusal):
+    Facebook posts only in the best `fb_cap` slots of `config.FB_WARMUP_ORDER` every day, so no 24 h ever holds
+    more; the other slots go to Instagram and YouTube only. Also: a slot is never empty any more: if every story
+    was rejected only as 'like an older one', the first of them is posted (12-02 7:05 PM ET went empty).
   - `main.health_check`: once per New York day, the posts 24-48 h old vs the 7 days before; if the typical post got
     less than half the views -> `state['recovery_until']` = 24 h of recovery mode: only star topics with
     `star_appeal >= 1`, and no Stars/giveaway lines in captions or first comments.

@@ -78,6 +78,11 @@ GIVEAWAY_ON = (_bool("GIVEAWAY_PROMO", False) and bool(GIVEAWAY_URL)
 # no first comment and at most WARMUP_REPLIES replies a day meanwhile. Instagram and YouTube always get all 7.
 FB_WARMUP_ORDER = [20, 22, 2, 23, 4, 0, 5]  # UTC slots, best first: 3:05, 5:05, 9:05, 6:05, 11:05, 7:05, 12:05 ET
 WARMUP_REPLIES = 40
+# Facebook's posting allowance (12-03): since the 11-28 security reset Facebook refused the 7th post in 24 h both
+# times (6 were fine), while 7 a day had worked for weeks before. So Facebook gets at most fb_cap posts in any
+# 24 hours: it starts at FB_CAP_START, goes up by one after 7 days without a refusal (to FB_CAP_MAX) and down to
+# (posts at the refusal - 1) when Facebook refuses. Instagram and YouTube always get all 7.
+FB_CAP_START, FB_CAP_MIN, FB_CAP_MAX = 5, 3, 7
 # owner, 12-02: "today's last post must go to Facebook too": the slot (UTC start, YYYY-MM-DDTHH) that tries
 # Facebook even during a break or the warm-up; a refusal there simply starts a new 24 h break
 FB_FORCE_SLOT = os.getenv("FB_FORCE_SLOT", "").strip() or "2026-12-02T05"

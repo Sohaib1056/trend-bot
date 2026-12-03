@@ -221,6 +221,10 @@ def note_fb_limit(state):
     # owner, 11-30: let the full 24 hours pass, then ONE post; 12-02: every break is 24 h (no 48 h), followed by
     # the warm-up (fb_warmup_allows)
     state["fb_pause_until"] = (now + timedelta(hours=24)).isoformat(timespec="minutes")
+    before = fb_posts_24h(state, datetime.fromisoformat(last["time"]))
+    state["fb_cap"] = max(config.FB_CAP_MIN, min(fb_cap(state), before - 1 if before else config.FB_CAP_MIN))
+    state["fb_cap_changed"] = now.isoformat(timespec="minutes")
+    print(f"[main] Facebook refused after {before} posts in 24 h -> Facebook cap now {state['fb_cap']} a day")
     last["fb_pause_noted"] = True
     print("[main] Facebook posting limit hit -> Facebook break for 24 h, then the warm-up")
     save_state(state)
@@ -261,9 +265,43 @@ def fb_warmup_allows(state, hour):
     """Warm-up after a break (owner, 12-02): Facebook gets the 3 best slots on the first day and one more slot
     each day until all 7 are back; the other posts go to Instagram and YouTube only."""
     day = fb_warmup_day(state)
-    if day is None:
-        return True
-    return hour in config.FB_WARMUP_ORDER[:3 + day]
+    n = len(config.FB_WARMUP_ORDER) if day is None else 3 + day
+    # the same best slots every day, as many as the cap allows: any 24 hours then hold at most `cap` posts and the
+    # best times (3:05, 5:05, 9:05 PM ET first) are never the ones left out
+    return hour in config.FB_WARMUP_ORDER[:min(n, fb_cap(state))]
+
+
+def fb_posts_24h(state, at=None):
+    """Facebook posts made in the 24 hours before `at` (now by default)."""
+    at = at or datetime.now(timezone.utc)
+    n = 0
+    for r in state["posted"]:
+        if r.get("dry_run") or not r.get("facebook"):
+            continue
+        try:
+            t = datetime.fromisoformat(r["time"])
+        except Exception:
+            continue
+        if at - timedelta(hours=24) <= t < at:
+            n += 1
+    return n
+
+
+def fb_cap(state):
+    """How many Facebook posts any 24 hours may hold (see config.FB_CAP_START): one more after 7 quiet days."""
+    cap = state.get("fb_cap") or config.FB_CAP_START
+    try:
+        changed = datetime.fromisoformat(state.get("fb_cap_changed", ""))
+    except ValueError:
+        changed = None
+    now = datetime.now(timezone.utc)
+    if cap < config.FB_CAP_MAX and changed and now - changed >= timedelta(days=7) and not fb_paused(state):
+        cap += 1
+        state["fb_cap"], state["fb_cap_changed"] = cap, now.isoformat(timespec="minutes")
+        print(f"[main] 7 days without a Facebook refusal -> Facebook cap raised to {cap} a day")
+    elif not changed:
+        state["fb_cap"], state["fb_cap_changed"] = cap, now.isoformat(timespec="minutes")
+    return cap
 
 
 def retry_facebook(state):
@@ -384,10 +422,11 @@ def main():
         config.POST_TO_FACEBOOK = False
         print(f"[main] Facebook posting limit: Facebook paused until {_fb_pause_end(state):%Y-%m-%d %H:%M} UTC, "
               "posting to Instagram and YouTube only")
-    elif not fb_warmup_allows(state, slot_hour):  # warm-up: not this slot on Facebook yet
+    elif not fb_warmup_allows(state, slot_hour):  # Facebook's daily allowance / warm-up: not this slot
         config.POST_TO_FACEBOOK = False
-        print(f"[main] Facebook warm-up day {fb_warmup_day(state) + 1}: slot {slot_hour:02d} UTC goes to Instagram "
-              "and YouTube only")
+        day = fb_warmup_day(state)
+        print(f"[main] Facebook cap {fb_cap(state)} a day" + (f", warm-up day {day + 1}" if day is not None else "")
+              + f": slot {slot_hour:02d} UTC goes to Instagram and YouTube only")
     for step in (retry_facebook, health_check):  # never let a safety step stop the posting
         try:
             step(state)
@@ -572,6 +611,7 @@ def main():
 
     posts.sort(key=lambda p: not p.get("wiki_title"))  # stories about a famous person first
     made, i, faceless, repeats, retries = 0, 0, [], [], 0
+    similar = []  # stories skipped only as 'like an older one': the last resort before an empty slot
     weak, edits, fact_tries = [], 0, 0  # scripts scored under 8, scripts checked, extra star facts asked for
     max_facts, world_tries = (5 if all_star else 3), 0
     while made < config.POSTS_PER_RUN:
@@ -657,6 +697,10 @@ def main():
         elif faceless:  # no story had a real photo of its person: post the best one anyway (never skip a slot)
             p = faceless.pop(0)
             print(f"[main] no story with a real face photo -> posting '{p['headline'][:60]}' with its best image")
+        elif similar and not made:  # 12-02 7:05 PM ET slot went empty: every story was 'like an old one' and the
+            p = similar.pop(0)      # AI quota was out. Never skip a slot: the first 'similar' (not identical) one
+            p["_similar_ok"] = True
+            print(f"[main] every story was close to an older one -> posting the first: '{p['headline'][:60]}'")
         else:
             break
         if p.get("_img"):
@@ -680,9 +724,11 @@ def main():
                 told = [r["headline"].replace("*", "") for r in live if r.get("face") == face
                         and datetime.fromisoformat(r["time"]) > since][-20:]
                 dup = ai.same_story(p["headline"].replace("*", ""), told)
-            if dup:
+            if dup and not p.get("_similar_ok"):
                 print(f"[main] skipping {p['key']}: same story as '{dup[:60]}'")
                 repeats.append(p["headline"].replace("*", ""))
+                if not any(q is p for q in similar):
+                    similar.append(p)  # kept as the very last resort, so the slot is never empty
                 continue
             if not p.get("_edited") and edits < 3:
                 # a strict AI editor scores the post (Reels: hook, clarity, sense, facts; photos: facts - the
