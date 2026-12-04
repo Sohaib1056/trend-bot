@@ -1,15 +1,15 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-04 20:06 UTC_
+_Updated 2026-12-04 22:05 UTC_
 
 ```
-Based on the last 267 posts on this page:
-Best categories: CELEBRITY (1141.8), TECH (1057.8), BUSINESS (989.0)
+Based on the last 266 posts on this page:
+Best categories: CELEBRITY (1141.8), BUSINESS (989.0), TECH (986.8)
 Weakest categories: VIRAL (383.7), SPORTS (74.8)
-Format: reel (1002.3, 192 posts), photo (574.6, 75 posts)
-Best posting slots (UTC): 21:00 (1986.6), 19:00 (1470.7), 02:00 (1214.7)
-Best faces on this page (avg views per post): Elon Musk 2814 (249 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
+Format: reel (961.4, 191 posts), photo (574.6, 75 posts)
+Best posting slots (UTC): 19:00 (1470.7), 21:00 (1418.5), 02:00 (1214.7)
+Best faces on this page (avg views per post): Elon Musk 2706 (248 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
