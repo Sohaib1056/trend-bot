@@ -1,38 +1,38 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-04 00:05 UTC_
+_Updated 2026-12-04 02:06 UTC_
 
 ```
-Based on the last 270 posts on this page:
-Best categories: CELEBRITY (1041.0), TECH (1038.1), BUSINESS (982.1)
+Based on the last 269 posts on this page:
+Best categories: TECH (1044.6), CELEBRITY (1041.0), BUSINESS (983.9)
 Weakest categories: VIRAL (399.2), SPORTS (74.8)
-Format: reel (1001.2, 194 posts), photo (569.9, 76 posts)
+Format: reel (1005.4, 193 posts), photo (569.9, 76 posts)
 Best posting slots (UTC): 21:00 (1986.6), 19:00 (1406.9), 02:00 (1254.2)
-Best faces on this page (avg views per post): Elon Musk 2798 (252 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2810 (251 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 55 | 2 | 3 | 0 | 24.0 |
-| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 128 | 3 | 1 | 0 | 34.6 |
-| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 571 | 4 | 2 | 0 | 128.2 |
+| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 379 | 8 | 3 | 0 | 100.8 |
+| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 1105 | 10 | 3 | 0 | 250.0 |
 | 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1211 | 34 | 5 | 0 | 325.2 |
-| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 347 | 19 | 2 | 1 | 116.4 |
+| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 352 | 19 | 2 | 1 | 117.4 |
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 427 | 21 | 4 | 0 | 139.4 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 647 | 12 | 6 | 0 | 171.4 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1671 | 14 | 7 | 0 | 383.2 |
-| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 688 | 53 | 17 | 12 | 300.6 |
+| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 693 | 53 | 17 | 12 | 301.6 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 894 | 28 | 7 | 0 | 255.8 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 810 | 26 | 14 | 0 | 256.0 |
-| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 764 | 60 | 23 | 12 | 347.8 |
-| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 1003 | 59 | 14 | 0 | 360.6 |
+| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 765 | 60 | 23 | 12 | 348.0 |
+| 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 1004 | 59 | 14 | 0 | 360.8 |
 | 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 1207 | 26 | 14 | 0 | 335.4 |
 | 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 1115 | 23 | 6 | 0 | 287.0 |
 | 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 479 | 23 | 4 | 0 | 153.8 |
-| 2026-11-28T00:08 | photo | VIRAL | Elon Musk's Tesla sparks massive geyser at Livermore outlet | 785 | 65 | 18 | 6 | 347.0 |
+| 2026-11-28T00:08 | photo | VIRAL | Elon Musk's Tesla sparks massive geyser at Livermore outlet | 786 | 65 | 18 | 6 | 347.2 |
 | 2026-11-27T23:11 | reel | TECH | Elon Musk’s X could sell user data when sold | 390 | 18 | 5 | 0 | 129.0 |
-| 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1641 | 44 | 9 | 0 | 443.2 |
+| 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1642 | 45 | 9 | 0 | 445.4 |
 | 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1674 | 24 | 9 | 0 | 409.8 |
 | 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 560 | 48 | 10 | 9 | 244.0 |
 | 2026-11-26T20:07 | reel | POLITICS | Musk rejects Dark MAGA label he used | 2491 | 18 | 1 | 0 | 537.2 |
