@@ -1,19 +1,20 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-03 23:06 UTC_
+_Updated 2026-12-04 00:05 UTC_
 
 ```
 Based on the last 270 posts on this page:
-Best categories: TECH (1047.3), CELEBRITY (1041.0), BUSINESS (970.7)
+Best categories: CELEBRITY (1041.0), TECH (1038.1), BUSINESS (982.1)
 Weakest categories: VIRAL (399.2), SPORTS (74.8)
-Format: reel (1006.3, 193 posts), photo (565.2, 77 posts)
+Format: reel (1001.2, 194 posts), photo (569.9, 76 posts)
 Best posting slots (UTC): 21:00 (1986.6), 19:00 (1406.9), 02:00 (1254.2)
-Best faces on this page (avg views per post): Elon Musk 2800 (252 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2798 (252 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk launches Optimus robot production, profit falls 43% (8804.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 55 | 2 | 3 | 0 | 24.0 |
 | 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 128 | 3 | 1 | 0 | 34.6 |
 | 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 571 | 4 | 2 | 0 | 128.2 |
 | 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1211 | 34 | 5 | 0 | 325.2 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2885 | 115 | 43 | 17 | 942.0 |
 | 2026-11-23T04:07 | reel | AI | Elon Musk says singularity has begun, sparking debate | 2163 | 180 | 27 | 0 | 873.6 |
 | 2026-11-23T02:11 | reel | BUSINESS | Elon Musk’s Starbase creates 5,000 jobs in poor Texas town | 1980 | 152 | 28 | 0 | 784.0 |
-| 2026-11-23T00:07 | photo | TECH | Tesla robotaxi embeds Starlink directly in roof | 608 | 56 | 9 | 7 | 266.6 |
