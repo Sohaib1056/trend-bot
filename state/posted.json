@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "cybertruck-police-test",
-      "topic": "Texas City Explores Tesla Cybertruck Test for Police and City Departments",
-      "headline": "Elon Musk\u2019s Tesla *Cybertruck* eyed for police fleets, city sparks safety debate",
-      "badge": "TECH",
-      "slot": "01",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Police equipment fans",
-        "Tesla enthusiasts",
-        "City officials"
-      ],
-      "time": "2026-10-22T01:07+00:00",
-      "format": "reel",
-      "facebook_reel": "3004581043235702",
-      "facebook": "3004581043235702",
-      "instagram": "17981030337130910",
-      "stats": {
-        "views": 461,
-        "reactions": 30,
-        "comments": 5,
-        "shares": 0,
-        "checked": "2026-10-28T23:05+00:00",
-        "score": 167.2
-      }
-    },
-    {
       "key": "mark-zuckerberg-shields-wealth",
       "topic": "Mark Zuckerberg shields his wealth from California's proposed wealth tax",
       "headline": "Mark Zuckerberg *forces* Meta to dodge California wealth tax",
@@ -7577,6 +7551,24 @@
       "facebook_error": "Facebook paused (posting limit cooldown)",
       "instagram": "17932628478431984",
       "youtube": "F0bgWhQzutQ"
+    },
+    {
+      "key": "elon-musk-tesla-annual-meeting",
+      "topic": "Tesla\u2019s Annual Meeting Proved It Needs a SpaceX Bailout",
+      "headline": "Elon Musk\u2019s Tesla *Needs* SpaceX *Bailout* After Annual Meeting",
+      "badge": "BUSINESS",
+      "slot": "00",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Tesla investors",
+        "SpaceX enthusiasts",
+        "Business news"
+      ],
+      "time": "2026-12-05T00:07+00:00",
+      "hook": "question",
+      "first_comment": "Did you expect a SpaceX rescue? \ud83e\udd14",
+      "format": "photo",
+      "instagram": "18182910388436164"
     }
   ],
   "replied": [
