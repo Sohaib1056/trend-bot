@@ -240,7 +240,9 @@ def _fb_pause_end(state):
     refused = [r for r in state["posted"] if r.get("fb_pause_noted")]
     if refused:
         try:
-            until = min(until, datetime.fromisoformat(refused[-1]["time"]) + timedelta(hours=24))
+            until = min(until, datetime.fromisoformat(refused[-1]["time"]) + timedelta(hours=24)
+                        - timedelta(minutes=10))  # 12-05: the same slot a day later counts as 24 h (the record time is
+            # written ~2 min after the slot starts, so the 24 h mark fell just after the next day's run)
         except Exception:
             pass
     return until
@@ -270,7 +272,9 @@ def fb_warmup_allows(state, hour):
     n = max(n, config.FB_WARMUP_MIN.get(ny_day, 0))
     # the same best slots every day, as many as the cap allows: any 24 hours then hold at most `cap` posts and the
     # best times (3:05, 5:05, 9:05 PM ET first) are never the ones left out
-    return hour in config.FB_WARMUP_ORDER[:min(n, fb_cap(state))]
+    # owner's minimum for a New York date (FB_WARMUP_MIN) wins over the cap too (owner, 12-05: "minimum 4")
+    k = max(min(n, fb_cap(state)), config.FB_WARMUP_MIN.get(ny_day, 0))
+    return hour in config.FB_WARMUP_ORDER[:k]
 
 
 def fb_posts_24h(state, at=None):

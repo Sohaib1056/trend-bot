@@ -81,7 +81,7 @@ GIVEAWAY_ON = (_bool("GIVEAWAY_PROMO", False) and bool(GIVEAWAY_URL)
 FB_WARMUP_ORDER = [20, 22, 2, 23, 5, 0, 4]
 # owner, 12-03: "today 4 Facebook posts, at the times with the most views": New York dates whose warm-up gets
 # at least this many Facebook posts (the best ones of FB_WARMUP_ORDER, never more than fb_cap)
-FB_WARMUP_MIN = {"2026-12-03": 4}
+FB_WARMUP_MIN = {"2026-12-03": 4, "2026-12-05": 4}  # 12-05 owner: "minimum 4, at the top times"
 WARMUP_REPLIES = 40
 # Facebook's posting allowance (12-03): since the 11-28 security reset Facebook refused the 7th post in 24 h both
 # times (6 were fine), while 7 a day had worked for weeks before. So Facebook gets at most fb_cap posts in any
