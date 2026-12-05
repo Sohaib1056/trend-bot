@@ -1,19 +1,20 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-05 22:06 UTC_
+_Updated 2026-12-05 23:05 UTC_
 
 ```
 Based on the last 260 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (1008.3), TECH (990.2)
+Best categories: CELEBRITY (1289.2), BUSINESS (1008.3), TECH (981.2)
 Weakest categories: VIRAL (403.5), SPORTS (74.8)
-Format: reel (966.6, 187 posts), photo (586.2, 73 posts)
+Format: reel (966.1, 187 posts), photo (586.2, 73 posts)
 Best posting slots (UTC): 21:00 (1494.2), 19:00 (1355.9), 01:00 (1297.0)
-Best faces on this page (avg views per post): Elon Musk 2722 (244 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2711 (245 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 103 | 1 | 0 | 0 | 22.6 |
 | 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 605 | 3 | 0 | 0 | 127.0 |
 | 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1387 | 44 | 11 | 0 | 398.4 |
 | 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2188 | 205 | 31 | 0 | 940.6 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 776 | 52 | 6 | 0 | 277.2 |
 | 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2440 | 85 | 15 | 0 | 703.0 |
 | 2026-11-24T05:07 | photo | TECH | Elon Musk’s Tesla raises financing rates to 2.99% | 957 | 79 | 28 | 15 | 439.4 |
-| 2026-11-23T05:08 | photo | BUSINESS | Elon Musk dodged military service with a Canadian passport | 2885 | 115 | 43 | 17 | 942.0 |
