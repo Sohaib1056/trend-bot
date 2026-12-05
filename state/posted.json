@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "tesla-cybercabs",
-      "topic": "Tesla says it will start selling Cybercabs by end of year",
-      "headline": "Tesla to start selling *Cybercabs* by year\u2011end",
-      "badge": "TECH",
-      "slot": "04",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Tesla owners",
-        "Autonomous vehicle fans",
-        "Future transport"
-      ],
-      "time": "2026-10-22T04:07+00:00",
-      "format": "photo",
-      "facebook": "1397517856769204_122114684127493621",
-      "facebook_photo_id": "122114684103493621",
-      "instagram": "18398958874167192",
-      "stats": {
-        "views": 301,
-        "reactions": 32,
-        "comments": 8,
-        "shares": 19,
-        "checked": "2026-10-29T03:05+00:00",
-        "score": 154.2
-      }
-    },
-    {
       "key": "tesla-fsd-subscriber-record",
       "topic": "Tesla FSD subscriber record",
       "headline": "Elon Musk *record* 260,000 FSD subscribers in Q3",
@@ -7564,6 +7538,26 @@
       "facebook_error": "Facebook paused (posting limit cooldown)",
       "instagram": "18037466306885273",
       "youtube": "qeTXoaDSXqM"
+    },
+    {
+      "key": "tesla-cybercab-software",
+      "topic": "Tesla Cybercab Deliveries Will Start Later This Month, but There\u2019s Just One Thing Not Yet Done",
+      "headline": "Musk admits Cybercab *software* delay",
+      "badge": "TECH",
+      "slot": "04",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Tesla owners",
+        "Electric vehicle enthusiasts",
+        "Self-driving car fans"
+      ],
+      "time": "2026-12-05T04:06+00:00",
+      "hook": "question",
+      "first_comment": "Would you trust a driverless taxi? \ud83d\ude97",
+      "format": "reel",
+      "facebook_error": "Facebook paused (posting limit cooldown)",
+      "instagram": "17981832792169570",
+      "youtube": "Ew-s9yZWJ98"
     }
   ],
   "replied": [
@@ -14845,7 +14839,7 @@
     "122122801119493621_1785068876084331",
     "122115766641493621_1361664085916519"
   ],
-  "todo_date": "2026-12-04",
+  "todo_date": "2026-12-05",
   "health_date": "2026-12-04",
   "recovery_until": "2026-11-30T17:46+00:00",
   "fb_pause_until": "2026-12-05T20:09+00:00",
