@@ -1,12 +1,12 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-05 15:30 UTC_
+_Updated 2026-12-05 20:05 UTC_
 
 ```
 Based on the last 260 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (1015.1), TECH (989.6)
-Weakest categories: VIRAL (402.1), SPORTS (74.8)
-Format: reel (968.5, 187 posts), photo (586.2, 73 posts)
+Best categories: CELEBRITY (1289.2), BUSINESS (1015.2), TECH (989.9)
+Weakest categories: VIRAL (402.2), SPORTS (74.8)
+Format: reel (968.7, 187 posts), photo (586.2, 73 posts)
 Best posting slots (UTC): 21:00 (1418.5), 19:00 (1355.9), 01:00 (1297.0)
 Best faces on this page (avg views per post): Elon Musk 2725 (244 posts), Donald Trump 657 (2 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
@@ -14,19 +14,19 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1361 | 41 | 10 | 0 | 384.2 |
-| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2137 | 196 | 29 | 0 | 906.4 |
-| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1367 | 102 | 7 | 0 | 498.4 |
-| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2150 | 63 | 21 | 0 | 619.0 |
+| 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1367 | 41 | 10 | 0 | 385.4 |
+| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2156 | 200 | 31 | 0 | 924.2 |
+| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1388 | 104 | 7 | 0 | 506.6 |
+| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2166 | 64 | 21 | 0 | 624.2 |
 | 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1235 | 38 | 16 | 0 | 371.0 |
-| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 391 | 21 | 3 | 1 | 132.2 |
+| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 392 | 21 | 3 | 1 | 132.4 |
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 440 | 22 | 5 | 0 | 147.0 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 662 | 13 | 7 | 0 | 179.4 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1698 | 15 | 8 | 0 | 393.6 |
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 727 | 54 | 31 | 12 | 352.4 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 914 | 29 | 16 | 0 | 288.8 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 821 | 26 | 24 | 0 | 288.2 |
-| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 780 | 61 | 31 | 12 | 377.0 |
+| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 781 | 61 | 31 | 12 | 377.2 |
 | 2026-11-28T23:07 | reel | BUSINESS | Elon Musk's Tesla $245 million loss fuels antitrust lawsuit | 1027 | 60 | 14 | 0 | 367.4 |
 | 2026-11-28T22:08 | reel | BUSINESS | Elon Musk's Tesla Stock Could Rally 30% in 2027 | 1220 | 27 | 14 | 0 | 340.0 |
 | 2026-11-28T20:08 | reel | BUSINESS | Tesla's 236x P/E vs Stellantis loss | 1128 | 24 | 15 | 0 | 318.6 |
