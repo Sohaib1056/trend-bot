@@ -879,7 +879,8 @@ def main():
         note_fb_limit(state)  # refused by the posting limit: the break starts now, before any comment replies
         if not config.DRY_RUN:  # e-mail the owner the moment a platform fails (not the planned Facebook break)
             fb_err = record.get("facebook_error") or res.get("facebook_error") or ""
-            if fb_err and "Facebook paused" not in fb_err:
+            # 12-06: a planned warm-up skip is not a failure either (it sent a false alarm e-mail)
+            if fb_err and "Facebook paused" not in fb_err and "Facebook warm-up" not in fb_err:
                 growth.alarm(state, "Facebook", fb_err)
             if config.POST_TO_INSTAGRAM and config.IG_USER_ID and not record.get("instagram"):
                 growth.alarm(state, "Instagram", res.get("instagram_error") or "Instagram post failed (see the run log)")
