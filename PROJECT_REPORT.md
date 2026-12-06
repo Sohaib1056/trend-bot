@@ -124,6 +124,14 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     launches in the next 36 h, classified/military missions left out) and `trends.tesla_stock_move` (Yahoo Finance
     chart, only when TSLA moved >= 4 % in a day or >= 10 % in 5 days), added to `star_sources`; both rank high
     (`star_appeal` +1). Facts say 'scheduled' so the AI never claims a launch already happened.
+  - 12-06 reel-interest check: typical reel views stayed ~1.1-1.5k, but the viral hits (8k-82k) stopped after
+    11-22 (account identity block, on-screen Stars/giveaway asks, then posting limits) and reactions fell ~5x.
+    Added: `insights.update_other_stats` (Instagram likes/comments + views/reach/shares/saves where the token allows;
+    YouTube views from the public channel feed, `config.YT_CHANNEL_ID`), Facebook Reel average watch time
+    (`stats.watch_s`), all in `state/report.md`; the life-story slot never retells a chapter told in the last 30
+    days (also as a normal post, `main.LIFE_OWN_WORDS`), otherwise the slot posts news; the opinion question is now
+    also the first comment on Instagram. Facebook posts grow by one a day while Facebook refuses nothing
+    (`FB_CAP_STEP_DAYS` = 1, up to 7). Bot token since 12-05: system user HypeAtlasBot.
   - Reel scenes (12-03, owner: "every scene attractive, realistic, liked"; 2 real reels showed a rooftop man, a
     refinery, a vintage car, a wrong rocket, a repeated Elon face and a 6 s end banner): the AI's video `query`
     must name the real thing ('Starship rocket launch', never 'car'/'factory'/'city'); the clip judges are stricter

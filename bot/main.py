@@ -139,6 +139,10 @@ def same_name_today(headline, face, state, hours=24):
     return ""
 
 
+# words that name only one life chapter, so a normal post with that word means the chapter was told (12-06)
+LIFE_OWN_WORDS = {"blastar", "stanford", "zip2", "x.com", "falcon 1", "flamethrower", "chopsticks"}
+
+
 def recent_duplicate(text, face, state, hours=48, min_common=2, must=""):
     """Same person + same story posted in the last 2 days (wording may differ), e.g. 'Nicolas Cage refuses AI
     waiver' vs 'Nicolas Cage rejects Amazon AI waiver'. Returns the old headline or ''."""
@@ -423,6 +427,10 @@ def main():
         insights.update_stats(state)
     except Exception as e:
         print(f"[insights] stats skipped: {e}")
+    try:  # Instagram + YouTube numbers (owner, 12-06)
+        insights.update_other_stats(state)
+    except Exception as e:
+        print(f"[insights] Instagram/YouTube stats skipped: {e}")
     note_fb_limit(state)
     slot_start = current_slot(datetime.now(timezone.utc))
     slot_hour = (slot_start or datetime.now(timezone.utc)).hour
@@ -576,7 +584,14 @@ def main():
             recent = [r["headline"].replace("*", "") for r in live if star.lower() in r.get("headline", "").lower()][-30:]
             day = datetime.now(timezone.utc).timetuple().tm_yday
             order = sorted(range(len(chapters)), key=lambda i: (last.get(chapters[i][0], ""), (i - day) % len(chapters)))
+            month_ago = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+            told = " ".join(r.get("headline", "").replace("*", "").lower() for r in live if r["time"] >= month_ago)
             for ch in (chapters[i] for i in order):
+                # 12-06: never a story the page told in the last 30 days, in the series or as a normal post
+                # (Zip2 $305M went out on 11-29 and again on 12-06; the repeat got 121 views)
+                own = ch[3][0].lower()  # the chapter's own word, when it names only this story (not 'optimus')
+                if last.get(ch[0], "") >= month_ago or (own in LIFE_OWN_WORDS and own in told):
+                    continue
                 try:
                     ft = trends.life_facts(star, ch)
                 except Exception as e:
@@ -873,6 +888,8 @@ def main():
                 # the same text and link everywhere got the Page spam-limited (code 368, 11-29)
                 comment = (comment + "\n\n" if comment else "") + growth.pick(growth.COMMENT_GIVEAWAY, hour)
             insights.first_comment(res["facebook"], comment)
+        if config.FIRST_COMMENT and record.get("instagram"):  # 12-06: the same opinion question opens the
+            insights.first_comment(record["instagram"], p.get("first_comment", ""))  # Instagram comments too
         if not config.DRY_RUN and not any(k in res for k in ("facebook", "instagram")):
             print("[main] Upload failed on both platforms.")
             save_state(state)

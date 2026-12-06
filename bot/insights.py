@@ -111,12 +111,75 @@ def update_stats(state, max_posts=25):
                     except Exception:
                         pass
                 print(f"[insights] {rec['key']} {name}: {e}")
+        if is_reel:  # 12-06: how long people watch (do they leave in the first seconds?)
+            try:
+                d = _get(f"{oid}/video_insights", metric="post_video_avg_time_watched").get("data")
+                if d:
+                    st["watch_s"] = round(int(d[0]["values"][0]["value"] or 0) / 1000, 1)
+            except Exception as e:
+                print(f"[insights] {rec['key']} watch time: {e}")
         st["checked"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
         st["score"] = round(score(st), 1)
         rec["stats"] = st
         done += 1
     if done:
         print(f"[insights] refreshed stats for {done} post(s)")
+
+
+def _ig_stats(media_id):
+    """Instagram numbers of one post: likes, comments, and (when the token allows) views, reach, shares, saves."""
+    st = {}
+    d = _get(media_id, fields="like_count,comments_count")
+    st["likes"], st["comments"] = d.get("like_count", 0), d.get("comments_count", 0)
+    for metric in ("views", "reach", "shares", "saved"):  # one per call: an unknown metric fails the request
+        try:
+            data = _get(f"{media_id}/insights", metric=metric).get("data")
+            if data:
+                st[metric] = int(data[0]["values"][0]["value"] or 0)
+        except Exception:
+            continue
+    return st
+
+
+def _yt_views():
+    """{video id: views} of the channel's latest Shorts, from the public feed (no extra key or scope needed)."""
+    import re
+    r = requests.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": config.YT_CHANNEL_ID}, timeout=30)
+    r.raise_for_status()
+    out = {}
+    for e in re.findall(r"<entry>(.*?)</entry>", r.text, re.S):
+        vid, views = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e), re.search(r'views="(\d+)"', e)
+        if vid and views:
+            out[vid.group(1)] = int(views.group(1))
+    return out
+
+
+def update_other_stats(state, max_posts=25):
+    """Owner, 12-06: Instagram and YouTube numbers too, not only Facebook (each post at most every 3 hours)."""
+    yt, done = None, 0
+    for rec in reversed(state["posted"]):
+        if rec.get("dry_run") or _age_hours(rec) > 24 * 7 or done >= max_posts:
+            continue
+        last = rec.get("other_checked")
+        if last and (datetime.now(timezone.utc) - datetime.fromisoformat(last)) < timedelta(hours=3):
+            continue
+        if rec.get("instagram") and config.FB_PAGE_TOKEN:
+            try:
+                rec["ig_stats"] = _ig_stats(rec["instagram"])
+            except Exception as e:
+                print(f"[insights] Instagram {rec['key']}: {e}")
+        if rec.get("youtube") and config.YT_CHANNEL_ID:
+            try:
+                yt = _yt_views() if yt is None else yt
+                if rec["youtube"] in yt:
+                    rec["yt_stats"] = {"views": yt[rec["youtube"]]}
+            except Exception as e:
+                yt = {}
+                print(f"[insights] YouTube views: {e}")
+        rec["other_checked"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        done += 1
+    if done:
+        print(f"[insights] Instagram/YouTube stats refreshed for {done} post(s)")
 
 
 def _group(recs, key):
@@ -151,6 +214,17 @@ def summary(state):
         lines.append("Best faces on this page (avg views per post): "
                      + ", ".join(f"{f} {v:.0f} ({n} posts)" for f, _, v, n in faces[:6])
                      + ". Prefer the top faces; faces with low numbers only for very big news.")
+    week = [r for r in recs if _age_hours(r) <= 24 * 7]
+    watch = [r["stats"]["watch_s"] for r in week if r["stats"].get("watch_s")]
+    ig = [r["ig_stats"] for r in week if r.get("ig_stats")]
+    yt = [r["yt_stats"]["views"] for r in week if r.get("yt_stats")]
+    if watch:
+        lines.append(f"Facebook Reels last 7 days: people watch {sum(watch) / len(watch):.1f} s on average")
+    if ig:
+        lines.append("Instagram last 7 days, per post: " + ", ".join(
+            f"{k} {sum(x.get(k, 0) for x in ig) / len(ig):.0f}" for k in ("views", "likes", "comments", "shares", "saved")))
+    if yt:
+        lines.append(f"YouTube Shorts last 7 days: {sum(yt) / len(yt):.0f} views per Short ({len(yt)} Shorts)")
     lines.append("Top posts: " + " | ".join(f"{r['headline'].replace('*', '')} ({r['stats']['score']})" for r in top))
     text = "\n".join(lines)
     _write_report(recs, text)
@@ -323,13 +397,21 @@ def _write_report(recs, text):
         f"| {r['time'][:16]} | {r.get('format', 'photo')} | {(r.get('badge') or '').upper()} | "
         f"{r['headline'].replace('*', '').replace('|', '/')} | {r['stats'].get('views', 0)} | "
         f"{r['stats'].get('reactions', 0)} | {r['stats'].get('comments', 0)} | {r['stats'].get('shares', 0)} | "
+        f"{r['stats'].get('watch_s', '')} | {_ig_cell(r)} | {(r.get('yt_stats') or {}).get('views', '')} | "
         f"{r['stats']['score']} |"
         for r in sorted(recs, key=lambda r: r["time"], reverse=True)[:40])
     os.makedirs(os.path.dirname(REPORT_FILE), exist_ok=True)
     with open(REPORT_FILE, "w", encoding="utf-8") as f:
         f.write(f"# Hype Atlas performance report\n\n_Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC_\n\n"
-                f"```\n{text}\n```\n\n| Time (UTC) | Format | Category | Headline | Views | Reactions | "
-                f"Comments | Shares | Score |\n|---|---|---|---|---|---|---|---|---|\n{rows}\n")
+                f"```\n{text}\n```\n\nFB = Facebook, watch = average seconds watched (Reels), IG = Instagram "
+                f"views / likes / comments / shares / saves, YT = YouTube views.\n\n"
+                f"| Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | "
+                f"IG v/l/c/s/sv | YT views | Score |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n{rows}\n")
+
+
+def _ig_cell(r):
+    st = r.get("ig_stats") or {}
+    return "/".join(str(st.get(k, "-")) for k in ("views", "likes", "comments", "shares", "saved")) if st else ""
 
 
 # --------------------------------------------------------------- comments

@@ -22,6 +22,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()          # optional backup AI
 FB_PAGE_ID = os.getenv("FB_PAGE_ID", "").strip()
 FB_PAGE_TOKEN = os.getenv("FB_PAGE_TOKEN", "").strip()
+YT_CHANNEL_ID = os.getenv("YT_CHANNEL_ID", "").strip() or "UCadKE2TAMzEY4rXYLqrZ1Vw"  # @HypeAtlasNew, for its public view counts
 IG_USER_ID = os.getenv("IG_USER_ID", "").strip()
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()      # optional background photos
 
