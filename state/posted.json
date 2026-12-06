@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "musk-spacex-cell-sites",
-      "topic": "SpaceX seeks access to 80,000 US cell sites for wireless network",
-      "headline": "Elon Musk seeks *80,000* US cell sites, sparking telecom clash",
-      "badge": "TECH",
-      "slot": "01",
-      "face": "Elon Musk",
-      "share_groups": [
-        "5G enthusiasts",
-        "Telecom news",
-        "Tech investors"
-      ],
-      "time": "2026-10-23T01:07+00:00",
-      "format": "reel",
-      "facebook_reel": "3607338369433933",
-      "facebook": "3607338369433933",
-      "instagram": "18057009230572690",
-      "stats": {
-        "views": 15162,
-        "reactions": 737,
-        "comments": 56,
-        "shares": 0,
-        "checked": "2026-10-29T22:05+00:00",
-        "score": 4674.4
-      }
-    },
-    {
       "key": "tesla-boring-co-stock-gain",
       "topic": "SpaceX records $561 million investment gain from stake in Elon Musk's Boring Co.",
       "headline": "SpaceX *records* $561 million gain from Boring Co.",
@@ -7557,6 +7531,23 @@
         "checked": "2026-12-05T23:14+00:00",
         "score": 0.4
       }
+    },
+    {
+      "key": "spacex-tradespay",
+      "topic": "SpaceX president says the company's skilled tradespeople earn more money than starting engineers",
+      "headline": "SpaceX president: *tradespeople* out-earn new engineers",
+      "badge": "BUSINESS",
+      "slot": "00",
+      "face": "Elon Musk",
+      "share_groups": [
+        "SpaceX workers",
+        "Trade school community"
+      ],
+      "time": "2026-12-06T00:06+00:00",
+      "hook": "question",
+      "first_comment": "Trade school or college? Which path wins? \ud83d\udee0\ufe0f",
+      "format": "photo",
+      "instagram": "18006923400012605"
     }
   ],
   "replied": [
