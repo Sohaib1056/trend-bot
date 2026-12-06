@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-06 04:05 UTC_
+_Updated 2026-12-06 05:06 UTC_
 
 ```
-Based on the last 259 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (1024.1), TECH (947.1)
-Weakest categories: VIRAL (375.4), SPORTS (74.8)
-Format: reel (942.5, 187 posts), photo (592.4, 72 posts)
-Best posting slots (UTC): 21:00 (1494.2), 19:00 (1355.9), 02:00 (1180.8)
-Best faces on this page (avg views per post): Elon Musk 2664 (244 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Based on the last 258 posts on this page:
+Best categories: CELEBRITY (1289.2), BUSINESS (1024.9), TECH (950.5)
+Weakest categories: VIRAL (375.6), SPORTS (74.8)
+Format: reel (943.0, 187 posts), photo (591.9, 71 posts)
+Best posting slots (UTC): 21:00 (1494.2), 19:00 (1355.9), 02:00 (1180.9)
+Best faces on this page (avg views per post): Elon Musk 2670 (243 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -16,14 +16,14 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 121 | 3 | 0 | 0 | 30.2 |
 | 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 394 | 5 | 1 | 0 | 91.8 |
-| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 404 | 2 | 0 | 0 | 84.8 |
-| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 1163 | 10 | 0 | 0 | 252.6 |
-| 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1395 | 45 | 12 | 0 | 405.0 |
-| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2199 | 205 | 31 | 0 | 942.8 |
-| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1445 | 110 | 8 | 0 | 533.0 |
-| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2197 | 67 | 21 | 0 | 636.4 |
-| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1240 | 39 | 16 | 0 | 374.0 |
-| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 401 | 22 | 3 | 1 | 136.2 |
+| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 524 | 6 | 0 | 0 | 116.8 |
+| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 1400 | 12 | 0 | 0 | 304.0 |
+| 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1398 | 46 | 12 | 0 | 407.6 |
+| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2209 | 206 | 31 | 0 | 946.8 |
+| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1463 | 110 | 8 | 0 | 536.6 |
+| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2201 | 67 | 21 | 0 | 637.2 |
+| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1241 | 39 | 16 | 0 | 374.2 |
+| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 403 | 22 | 3 | 1 | 136.6 |
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 444 | 23 | 5 | 0 | 149.8 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 664 | 14 | 7 | 0 | 181.8 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1700 | 15 | 8 | 0 | 394.0 |
