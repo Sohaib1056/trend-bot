@@ -294,17 +294,21 @@ def fb_posts_24h(state, at=None):
 
 
 def fb_cap(state):
-    """How many Facebook posts any 24 hours may hold (see config.FB_CAP_START): one more after 7 quiet days."""
+    """How many Facebook posts a day (see config.FB_CAP_START): one more for every FB_CAP_STEP_DAYS quiet days
+    (owner, 12-06: "if today's 4 go without an issue, one more each day up to 7"); a refusal resets it."""
     cap = state.get("fb_cap") or config.FB_CAP_START
     try:
         changed = datetime.fromisoformat(state.get("fb_cap_changed", ""))
     except ValueError:
         changed = None
     now = datetime.now(timezone.utc)
-    if cap < config.FB_CAP_MAX and changed and now - changed >= timedelta(days=7) and not fb_paused(state):
-        cap += 1
-        state["fb_cap"], state["fb_cap_changed"] = cap, now.isoformat(timespec="minutes")
-        print(f"[main] 7 days without a Facebook refusal -> Facebook cap raised to {cap} a day")
+    step = timedelta(days=config.FB_CAP_STEP_DAYS)
+    if cap < config.FB_CAP_MAX and changed and now - changed >= step and not fb_paused(state):
+        steps = int((now - changed) / step)
+        cap = min(config.FB_CAP_MAX, cap + steps)
+        state["fb_cap"] = cap
+        state["fb_cap_changed"] = (changed + steps * step).isoformat(timespec="minutes")  # keeps the daily rhythm
+        print(f"[main] no Facebook refusal -> Facebook cap raised to {cap} a day")
     elif not changed:
         state["fb_cap"], state["fb_cap_changed"] = cap, now.isoformat(timespec="minutes")
     return cap
