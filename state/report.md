@@ -1,20 +1,21 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-06 02:06 UTC_
+_Updated 2026-12-06 04:05 UTC_
 
 ```
 Based on the last 259 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (1008.0), TECH (947.1)
-Weakest categories: VIRAL (404.1), SPORTS (74.8)
-Format: reel (942.2, 187 posts), photo (592.4, 72 posts)
-Best posting slots (UTC): 21:00 (1494.2), 19:00 (1355.9), 02:00 (1225.1)
-Best faces on this page (avg views per post): Elon Musk 2663 (244 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best categories: CELEBRITY (1289.2), BUSINESS (1024.1), TECH (947.1)
+Weakest categories: VIRAL (375.4), SPORTS (74.8)
+Format: reel (942.5, 187 posts), photo (592.4, 72 posts)
+Best posting slots (UTC): 21:00 (1494.2), 19:00 (1355.9), 02:00 (1180.8)
+Best faces on this page (avg views per post): Elon Musk 2664 (244 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
 | Time (UTC) | Format | Category | Headline | Views | Reactions | Comments | Shares | Score |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 2 | 0 | 0 | 0 | 0.4 |
+| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 121 | 3 | 0 | 0 | 30.2 |
+| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 394 | 5 | 1 | 0 | 91.8 |
 | 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 404 | 2 | 0 | 0 | 84.8 |
 | 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 1163 | 10 | 0 | 0 | 252.6 |
 | 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1395 | 45 | 12 | 0 | 405.0 |
@@ -53,4 +54,3 @@ Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | E
 | 2026-11-25T00:07 | photo | TECH | Elon Musk's AI5 chip skips self-driving cars | 959 | 57 | 18 | 12 | 365.8 |
 | 2026-11-24T23:10 | reel | BUSINESS | Elon Musk banned the tracker following his private jets | 765 | 35 | 8 | 0 | 247.0 |
 | 2026-11-24T22:10 | reel | TECH | Elon Musk pledged $1B to OpenAI, gave only $50M | 776 | 52 | 6 | 0 | 277.2 |
-| 2026-11-24T20:10 | reel | TECH | Amazon Kuiper Falls Behind Starlink in Satellite Race | 2440 | 85 | 15 | 0 | 703.0 |

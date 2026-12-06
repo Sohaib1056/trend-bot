@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-facts-neuralink-2026102304",
-      "topic": "Elon Musk facts",
-      "headline": "Elon Musk *invested* $100\u202fmillion in Neuralink, now *FDA\u2011approved*",
-      "badge": "TECH",
-      "slot": "04",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Neurotech enthusiasts",
-        "AI fans",
-        "Tech investors"
-      ],
-      "time": "2026-10-23T04:07+00:00",
-      "format": "photo",
-      "facebook": "1397517856769204_122115000441493621",
-      "facebook_photo_id": "122115000417493621",
-      "instagram": "18133350583739086",
-      "stats": {
-        "views": 1644,
-        "reactions": 118,
-        "comments": 19,
-        "shares": 24,
-        "checked": "2026-10-30T01:57+00:00",
-        "score": 627.8
-      }
-    },
-    {
       "key": "spacex-fourth-phone-carrier",
       "topic": "SpaceX wants to be America's fourth phone carrier \u2014 tower owners are cashing in",
       "headline": "SpaceX wants to be America's *fourth* phone *carrier*",
@@ -7553,6 +7527,26 @@
         "checked": "2026-12-06T03:56+00:00",
         "score": 30.2
       }
+    },
+    {
+      "key": "starlink-subscribers-revenue-drop",
+      "topic": "Elon Musk\u2019s Starlink doubles users as revenue falls 17%",
+      "headline": "Starlink *doubles* users but revenue *drops* 17%",
+      "badge": "TECH",
+      "slot": "04",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Starlink users",
+        "Satellite internet fans",
+        "Tech enthusiasts"
+      ],
+      "time": "2026-12-06T04:08+00:00",
+      "hook": "question",
+      "first_comment": "Would you pay for this? \ud83d\udc47",
+      "format": "reel",
+      "facebook_error": "Facebook warm-up (fewer Facebook posts for a few days)",
+      "instagram": "18149778841579922",
+      "youtube": "urroeSsDMoE"
     }
   ],
   "replied": [
@@ -14888,7 +14882,7 @@
   "recovery_until": "2026-11-30T17:46+00:00",
   "fb_pause_until": "2026-12-05T20:09+00:00",
   "alarms": {
-    "Facebook": "2026-12-04"
+    "Facebook": "2026-12-06"
   },
   "replies_today": {
     "date": "2026-12-05",
