@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "ilhan-omar-search",
-      "topic": "Ilhan Omar\u2019s residence searched",
-      "headline": "Ilhan Omar's home *searched* in federal probe",
-      "badge": "POLITICS",
-      "slot": "22",
-      "face": "Ilhan Omar",
-      "share_groups": [
-        "Ilhan Omar supporters",
-        "Progressive politics",
-        "US politics discussion"
-      ],
-      "time": "2026-10-24T22:07+00:00",
-      "format": "reel",
-      "facebook_reel": "2175619883829929",
-      "facebook": "2175619883829929",
-      "instagram": "17914873014502122",
-      "stats": {
-        "views": 552,
-        "reactions": 12,
-        "comments": 3,
-        "shares": 0,
-        "checked": "2026-10-31T19:05+00:00",
-        "score": 143.4
-      }
-    },
-    {
       "key": "elon-musk-openai-fact-2026102423",
       "topic": "Elon Musk facts",
       "headline": "Elon Musk *co\u2011founded* OpenAI, then *walked away* in 2018",
@@ -6472,12 +6446,12 @@
       "ig_stats": {
         "likes": 26,
         "comments": 5,
-        "views": 212,
-        "reach": 159,
+        "views": 213,
+        "reach": 160,
         "shares": 2,
         "saved": 1
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-royal-society-fellowship-20261-2026113022",
@@ -6501,12 +6475,12 @@
       "ig_stats": {
         "likes": 20,
         "comments": 3,
-        "views": 209,
-        "reach": 141,
+        "views": 212,
+        "reach": 142,
         "shares": 1,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-slashes-cybertruck-price",
@@ -6528,14 +6502,14 @@
       "instagram": "18110946254632949",
       "youtube": "c2WWTMS0Sh4",
       "ig_stats": {
-        "likes": 55,
+        "likes": 56,
         "comments": 6,
-        "views": 506,
+        "views": 508,
         "reach": 349,
         "shares": 12,
         "saved": 10
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "bloom-energy-spacex-deal",
@@ -6562,7 +6536,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elons-musk-life-first-private-rocket-202-2026120102",
@@ -6593,7 +6567,7 @@
         "shares": 3,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "starlink-gaza-debate-2026120104-2026120104",
@@ -6622,7 +6596,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "spacex-grok",
@@ -6659,7 +6633,7 @@
         "shares": 5,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "optimus-human-image",
@@ -6698,7 +6672,7 @@
         "shares": 3,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "neuralink-brain-implant-facts-2026120122",
@@ -6737,7 +6711,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "spacex-chip-backed-loans",
@@ -6775,7 +6749,7 @@
         "shares": 4,
         "saved": 1
       },
-      "other_checked": "2026-12-07T10:19+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "tesla-acquires-german-robot-company",
@@ -6812,7 +6786,7 @@
         "shares": 1,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-boring-company-flamethrowers-2-2026120202",
@@ -6846,14 +6820,14 @@
         "score": 376.0
       },
       "ig_stats": {
-        "likes": 9,
+        "likes": 10,
         "comments": 4,
-        "views": 139,
-        "reach": 120,
+        "views": 142,
+        "reach": 121,
         "shares": 1,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "groktimus-ai",
@@ -6884,7 +6858,7 @@
         "shares": 5,
         "saved": 1
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "used-ev-market-cybertruck-sales",
@@ -6913,7 +6887,7 @@
         "shares": 0,
         "saved": 1
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "florida-dad-cybertruck-tow",
@@ -6941,7 +6915,7 @@
         "shares": 1,
         "saved": 8
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-terafab-merger-2026120222-2026120222",
@@ -6970,7 +6944,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-tesla-owner-survey",
@@ -6999,7 +6973,7 @@
         "shares": 2,
         "saved": 2
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-chopsticks-catch-2026120302-2026120302",
@@ -7030,7 +7004,7 @@
         "shares": 0,
         "saved": 1
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "tesla-scraps-ai45-chip",
@@ -7059,7 +7033,7 @@
         "shares": 1,
         "saved": 2
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-citizenship-facts-2026120305",
@@ -7085,7 +7059,7 @@
         "shares": 0,
         "saved": 3
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "tesla-stock-jump-11pct",
@@ -7127,7 +7101,7 @@
       "yt_stats": {
         "views": 82
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "musk-cybertruck-cybercab-profit",
@@ -7169,7 +7143,7 @@
       "yt_stats": {
         "views": 449
       },
-      "other_checked": "2026-12-07T10:18+00:00"
+      "other_checked": "2026-12-07T15:20+00:00"
     },
     {
       "key": "elon-musk-robotaxis-no-injuries-20261203-2026120323",
@@ -8057,6 +8031,24 @@
       "time": "2026-12-07T10:22+00:00",
       "hook": "number",
       "first_comment": "Would you trust a billionaire shaping government policy? \ud83e\udd14",
+      "dry_run": true,
+      "format": "reel"
+    },
+    {
+      "key": "tesla-spacex-merger-calls-off",
+      "topic": "Tesla, SpaceX suddenly end mega-merger talks over valuation deadlock",
+      "headline": "Elon Musk *ends* Tesla\u2011SpaceX merger talks",
+      "badge": "BUSINESS",
+      "slot": "",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Tesla Owners United",
+        "SpaceX News & Updates",
+        "Billionaire Business News"
+      ],
+      "time": "2026-12-07T15:22+00:00",
+      "hook": "number",
+      "first_comment": "Did you expect this split? \ud83e\udd14",
       "dry_run": true,
       "format": "reel"
     }
