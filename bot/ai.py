@@ -298,8 +298,11 @@ def write_posts(candidates, already_posted, n, performance="", special=""):
         if attempt:  # every engine busy (per-minute limits): wait for the limits to reset, then once more
             print("[ai] all AI engines busy -> waiting 65 s and trying again")
             time.sleep(65)
-        for size in dict.fromkeys((n, 1)):  # if a long answer fails, ask for a single post
-            prompt = build_prompt(candidates, already_posted, size, performance, special)
+        # if a long answer fails, ask for a single post; then a SHORTER prompt (fewer topics), because Groq
+        # refuses big requests with HTTP 413 (runs #710/#713 on 12-06 crashed that way when Cloudflare was used up)
+        tries = {(n, len(candidates)): candidates, (1, len(candidates)): candidates, (1, min(4, len(candidates))): candidates[:4]}
+        for (size, _), cands in tries.items():  # (a dict: no try is made twice)
+            prompt = build_prompt(cands, already_posted, size, performance, special)
             for engine in engines:
                 try:
                     posts = _parse(engine(prompt))

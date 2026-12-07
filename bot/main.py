@@ -627,12 +627,21 @@ def main():
                 print(f"[main] star slot: dropping '{q['headline'][:60]}' (not about {star})")
         return keep
 
+    def write_posts(*a):
+        """ai.write_posts, but an AI failure (all engines busy/out of quota) never crashes the run: the slot
+        goes on to the next fallback (star facts, world-famous face...) instead. Runs #710/#713 (12-06) died here."""
+        try:
+            return ai.write_posts(*a)
+        except RuntimeError as e:
+            print(f"[main] AI failed ({e}) -> trying the next fallback")
+            return []
+
     hook = insights.pick_hook(state)  # the A/B-tested hook style for this post
     special += insights.learning_notes(state, hook)
     print(f"[main] hook style: {hook}")
     add_facts(candidates)
     known = candidates + all_candidates  # what the AI editor checks the scripts against
-    posts = star_only(ai.write_posts(candidates, already, config.POSTS_PER_RUN + 2, performance, special))
+    posts = star_only(write_posts(candidates, already, config.POSTS_PER_RUN + 2, performance, special))
 
     posts.sort(key=lambda p: not p.get("wiki_title"))  # stories about a famous person first
     made, i, faceless, repeats, retries = 0, 0, [], [], 0
@@ -646,10 +655,13 @@ def main():
         elif star and retries < 2 and not weak:  # no usable star post yet: ask the AI again (the facts topic always works)
             retries += 1
             print(f"[main] no new {star} post yet -> asking the AI again ({retries}/2)")
-            posts += star_only(ai.write_posts(candidates, already, config.POSTS_PER_RUN + 2, performance, special +
+            got = write_posts(candidates, already, config.POSTS_PER_RUN + 2, performance, special +
                                               f"Every post MUST be about {star} (wiki_title '{star}'). " +
                                               ("REJECTED because the page already told these stories - do something "
-                                               "else: " + " | ".join(repeats) if repeats else "") + "\n\n"))
+                                               "else: " + " | ".join(repeats) if repeats else "") + "\n\n")
+            if not got:  # AI out of quota: no 2nd retry, go on to the smaller facts prompt
+                retries = 2
+            posts += star_only(got)
             repeats = []
             continue
         elif weak:  # no script scored 8+: post the best-scored one (never an empty slot)
@@ -665,7 +677,7 @@ def main():
                 print(f"[main] facts for {star} failed: {e}")
                 continue
             known.append(ft)
-            posts += star_only(ai.write_posts([ft], already, 1, performance, special +
+            posts += star_only(write_posts([ft], already, 1, performance, special +
                                               f"Write ONE FACTS & STATS post about {star} from the '{star} facts' topic "
                                               f"(topic exactly '{star} facts'), using ONLY facts from its first "
                                               "section - facts the page never posted before. " +
@@ -689,7 +701,7 @@ def main():
                 continue
             known.append(ft)
             facts_topic = norm(ft["topic"])
-            posts += star_only(ai.write_posts([ft], already, 1, performance, special +
+            posts += star_only(write_posts([ft], already, 1, performance, special +
                                               f"Write ONE FACTS & STATS post about {star}'s {article} from the "
                                               f"'{article} facts' topic (topic exactly '{article} facts'): the headline "
                                               f"starts with {star}'s name, wiki_title '{star}', ONLY facts from the "
@@ -712,7 +724,7 @@ def main():
             facts_topic = norm(f"{alt} facts")
             add_facts(big)
             known += big
-            new = ai.write_posts(big, already, config.POSTS_PER_RUN + 2, performance,
+            new = write_posts(big, already, config.POSTS_PER_RUN + 2, performance,
                                  f"This post MUST be about ONE of these world-famous people: {', '.join(BIG_FACES)}. "
                                  f"wiki_title must be exactly that person's name as written here. If no fresh news "
                                  f"topic about them is listed, write a FACTS & STATS post from the '{alt} facts' topic "
