@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-07 10:06 UTC_
+_Updated 2026-12-07 10:19 UTC_
 
 ```
-Based on the last 254 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (936.8), TECH (927.7)
+Based on the last 253 posts on this page:
+Best categories: CELEBRITY (1289.2), BUSINESS (936.8), TECH (910.8)
 Weakest categories: VIRAL (406.9), SPORTS (74.8)
-Format: reel (894.9, 185 posts), photo (600.9, 69 posts)
-Best posting slots (UTC): 19:00 (1336.5), 02:00 (1158.9), 21:00 (1130.4)
-Best faces on this page (avg views per post): Elon Musk 2580 (240 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (885.3, 184 posts), photo (600.9, 69 posts)
+Best posting slots (UTC): 19:00 (1190.3), 02:00 (1158.9), 21:00 (1130.4)
+Best faces on this page (avg views per post): Elon Musk 2562 (239 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 10.7 s on average
 Instagram last 7 days, per post: views 142, likes 16, comments 5, shares 3, saved 1
 YouTube Shorts last 7 days: 158 views per Short (11 Shorts)
@@ -35,7 +35,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 456 | 24 | 6 | 0 | 7.6 | 170/16/3/4/1 |  | 157.2 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 672 | 14 | 7 | 0 | 10.3 | 53/6/4/0/0 |  | 183.4 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1715 | 16 | 8 | 0 | 9.2 | 179/20/4/3/0 |  | 399.0 |
-| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 752 | 55 | 31 | 12 |  | 63/10/3/5/0 |  | 359.4 |
+| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 752 | 55 | 31 | 12 |  | 64/10/3/5/0 |  | 359.4 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 915 | 29 | 16 | 0 |  |  |  | 289.0 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 823 | 26 | 24 | 0 |  |  |  | 288.6 |
 | 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 783 | 61 | 31 | 12 |  |  |  | 377.6 |
