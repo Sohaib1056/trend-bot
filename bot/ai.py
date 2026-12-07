@@ -296,13 +296,20 @@ def _github_models(prompt):
     last = None
     for m in GITHUB_MODELS:
         r = requests.post("https://models.github.ai/inference/chat/completions", timeout=90,
-                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json",
+                                   "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
                           json={"model": m, "temperature": 0.7, "max_tokens": 4000,
                                 "messages": [{"role": "user", "content": prompt + "\nReply with the JSON only."}]})
         if r.status_code == 200:
-            print(f"[ai] GitHub model used: {m}")
-            return r.json()["choices"][0]["message"]["content"]
-        last = f"GitHub {m} HTTP {r.status_code}: {r.text[:160]}"
+            try:  # 12-07 test run: a 200 answer that was not JSON -> log what came back, try the next model
+                out = r.json()["choices"][0]["message"]["content"]
+                print(f"[ai] GitHub model used: {m}")
+                return out
+            except Exception:
+                last = (f"GitHub {m}: not a JSON answer ({r.headers.get('content-type')}, {len(r.content)} bytes, "
+                        f"{r.url}): {r.text[:160]!r}")
+        else:
+            last = f"GitHub {m} HTTP {r.status_code}: {r.text[:160]}"
         print(f"[ai] {last}")
     raise RuntimeError(last)
 
