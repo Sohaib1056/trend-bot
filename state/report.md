@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-07 05:05 UTC_
+_Updated 2026-12-07 10:06 UTC_
 
 ```
-Based on the last 255 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (926.8), TECH (925.3)
-Weakest categories: VIRAL (406.4), SPORTS (74.8)
-Format: reel (893.1, 185 posts), photo (597.8, 70 posts)
-Best posting slots (UTC): 19:00 (1336.5), 02:00 (1153.4), 21:00 (1130.4)
-Best faces on this page (avg views per post): Elon Musk 2569 (241 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.8 s on average
-Instagram last 7 days, per post: views 131, likes 14, comments 5, shares 3, saved 1
-YouTube Shorts last 7 days: 139 views per Short (11 Shorts)
+Based on the last 254 posts on this page:
+Best categories: CELEBRITY (1289.2), BUSINESS (936.8), TECH (927.7)
+Weakest categories: VIRAL (406.9), SPORTS (74.8)
+Format: reel (894.9, 185 posts), photo (600.9, 69 posts)
+Best posting slots (UTC): 19:00 (1336.5), 02:00 (1158.9), 21:00 (1130.4)
+Best faces on this page (avg views per post): Elon Musk 2580 (240 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.7 s on average
+Instagram last 7 days, per post: views 142, likes 16, comments 5, shares 3, saved 1
+YouTube Shorts last 7 days: 158 views per Short (11 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,23 +19,23 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 16 | 2 | 1 | 0 | 9.7 | 1/0/1/0/0 | 23 | 10.2 |
-| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 363 | 8 | 15 | 0 | 7.9 | 15/5/3/0/0 | 3 | 133.6 |
-| 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 518 | 29 | 11 | 0 | 9.7 | 151/13/4/0/1 | 143 | 194.6 |
-| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 990 | 61 | 33 | 0 | 11.5 | 171/23/13/0/2 | 4 | 419.0 |
-| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1096 | 50 | 20 | 0 | 9.9 | 157/14/6/1/0 | 225 | 379.2 |
-| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1146 | 59 | 33 | 0 | 10.9 | 169/24/8/1/2 | 268 | 446.2 |
-| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2150 | 49 | 20 | 0 | 18.3 | 237/29/6/0/1 | 7 | 588.0 |
-| 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1429 | 48 | 12 | 0 | 13.2 | 149/15/5/2/1 | 313 | 417.8 |
-| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2279 | 212 | 34 | 0 | 14.0 | 185/20/10/27/1 | 15 | 981.8 |
-| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1533 | 112 | 10 | 0 | 7.6 | 166/17/5/1/2 | 449 | 560.6 |
-| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2273 | 77 | 21 | 0 | 10.0 | 150/11/4/1/1 | 82 | 671.6 |
-| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1247 | 39 | 16 | 0 | 11.7 | 139/9/4/1/0 |  | 375.4 |
-| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 417 | 23 | 4 | 1 |  | 65/13/3/1/0 |  | 144.4 |
-| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 454 | 24 | 6 | 0 | 7.6 | 170/16/3/4/1 |  | 156.8 |
-| 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 669 | 14 | 7 | 0 | 10.3 | 53/6/4/0/0 |  | 182.8 |
-| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1712 | 16 | 8 | 0 | 9.2 | 179/20/4/3/0 |  | 398.4 |
-| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 749 | 55 | 31 | 12 |  | 63/10/3/5/0 |  | 358.8 |
+| 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 364 | 17 | 17 | 0 | 8.7 | 166/23/5/1/2 | 161 | 157.8 |
+| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 494 | 21 | 17 | 0 | 7.8 | 16/6/4/0/0 | 4 | 191.8 |
+| 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 739 | 42 | 13 | 0 | 9.5 | 172/14/4/0/1 | 197 | 270.8 |
+| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1010 | 62 | 33 | 0 | 11.4 | 171/23/13/0/2 | 5 | 425.0 |
+| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1114 | 52 | 20 | 0 | 9.9 | 157/14/6/1/0 | 234 | 386.8 |
+| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1173 | 63 | 33 | 0 | 10.8 | 169/24/8/1/2 | 274 | 459.6 |
+| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2177 | 52 | 20 | 0 | 18.2 | 237/29/6/0/1 | 7 | 599.4 |
+| 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1431 | 48 | 12 | 0 | 13.2 | 149/15/5/2/1 | 313 | 418.2 |
+| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2286 | 214 | 34 | 0 | 14.0 | 185/20/10/27/1 | 15 | 987.2 |
+| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1539 | 113 | 10 | 0 | 7.6 | 166/17/5/1/2 | 449 | 563.8 |
+| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2277 | 77 | 21 | 0 | 10.0 | 150/11/4/1/1 | 82 | 672.4 |
+| 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1248 | 39 | 16 | 0 | 11.7 | 139/9/4/1/0 |  | 375.6 |
+| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 422 | 23 | 4 | 1 |  | 65/13/3/1/0 |  | 145.4 |
+| 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 456 | 24 | 6 | 0 | 7.6 | 170/16/3/4/1 |  | 157.2 |
+| 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 672 | 14 | 7 | 0 | 10.3 | 53/6/4/0/0 |  | 183.4 |
+| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1715 | 16 | 8 | 0 | 9.2 | 179/20/4/3/0 |  | 399.0 |
+| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 752 | 55 | 31 | 12 |  | 63/10/3/5/0 |  | 359.4 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 915 | 29 | 16 | 0 |  |  |  | 289.0 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 823 | 26 | 24 | 0 |  |  |  | 288.6 |
 | 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 783 | 61 | 31 | 12 |  |  |  | 377.6 |
