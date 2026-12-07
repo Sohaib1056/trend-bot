@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-07 20:07 UTC_
+_Updated 2026-12-07 22:06 UTC_
 
 ```
 Based on the last 251 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (936.0), TECH (914.6)
+Best categories: CELEBRITY (1289.2), BUSINESS (921.6), TECH (914.6)
 Weakest categories: VIRAL (409.4), SPORTS (74.8)
-Format: reel (891.1, 182 posts), photo (601.0, 69 posts)
+Format: reel (886.5, 183 posts), photo (604.8, 68 posts)
 Best posting slots (UTC): 19:00 (1190.3), 02:00 (1165.3), 21:00 (1124.8)
-Best faces on this page (avg views per post): Elon Musk 2570 (238 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 11.2 s on average
-Instagram last 7 days, per post: views 145, likes 17, comments 5, shares 3, saved 1
-YouTube Shorts last 7 days: 173 views per Short (11 Shorts)
+Best faces on this page (avg views per post): Elon Musk 2566 (238 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.8 s on average
+Instagram last 7 days, per post: views 144, likes 16, comments 5, shares 3, saved 1
+YouTube Shorts last 7 days: 160 views per Short (12 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 167 | 6 | 0 | 0 | 4.9 | 123/13/3/0/0 | 24 | 45.4 |
 | 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 734 | 45 | 22 | 0 | 15.1 | 208/30/6/7/2 | 227 | 302.8 |
 | 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 887 | 51 | 22 | 0 | 7.9 | 26/8/5/0/0 | 13 | 345.4 |
 | 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1433 | 68 | 14 | 0 | 10.4 | 174/15/4/0/1 | 252 | 464.6 |
@@ -34,7 +35,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 434 | 23 | 4 | 1 |  | 65/13/3/1/0 |  | 147.8 |
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 458 | 24 | 6 | 0 | 7.5 | 170/16/3/4/1 |  | 157.6 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 674 | 14 | 7 | 0 | 10.3 | 53/6/4/0/0 |  | 183.8 |
-| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1716 | 16 | 8 | 0 | 9.2 | 179/20/4/3/0 |  | 399.2 |
+| 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1716 | 16 | 8 | 0 | 9.2 | 180/21/4/3/0 |  | 399.2 |
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 757 | 56 | 31 | 12 |  | 64/10/3/5/0 |  | 362.4 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 915 | 29 | 16 | 0 |  |  |  | 289.0 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 823 | 26 | 24 | 0 |  |  |  | 288.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1121 | 48 | 9 | 0 |  |  |  | 347.2 |
 | 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2317 | 119 | 35 | 11 |  |  |  | 812.4 |
 | 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1541 | 143 | 35 | 0 |  |  |  | 699.2 |
-| 2026-11-25T02:07 | reel | TECH | Elon Musk’s Falcon Heavy test rockets to 5 million lb‑force | 1804 | 150 | 28 | 0 |  |  |  | 744.8 |

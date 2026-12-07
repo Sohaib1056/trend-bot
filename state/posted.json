@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-launches-ai-encyclopedia",
-      "topic": "Elon Musk launches AI encyclopedia that crowdsources Wikipedia content",
-      "headline": "Elon Musk *froze* Grokipedia after AI controversy",
-      "badge": "AI",
-      "slot": "01",
-      "face": "Elon Musk",
-      "share_groups": [
-        "AI enthusiasts",
-        "Tech news lovers",
-        "Wikipedia fans"
-      ],
-      "time": "2026-10-25T01:08+00:00",
-      "format": "reel",
-      "facebook_reel": "1155550940321772",
-      "facebook": "1155550940321772",
-      "instagram": "17996617902019225",
-      "stats": {
-        "views": 1233,
-        "reactions": 114,
-        "comments": 22,
-        "shares": 0,
-        "checked": "2026-10-31T22:28+00:00",
-        "score": 540.6
-      }
-    },
-    {
       "key": "starshield-kyiv-violation",
       "topic": "Ukraine says Starshield back to normal, Musk says Kyiv violated terms",
       "headline": "Elon Musk says Kyiv *violated* Starshield terms as service resumes",
@@ -6455,7 +6429,7 @@
         "shares": 1,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:06+00:00"
     },
     {
       "key": "elon-musk-slashes-cybertruck-price",
@@ -6480,11 +6454,11 @@
         "likes": 56,
         "comments": 6,
         "views": 508,
-        "reach": 349,
+        "reach": 350,
         "shares": 12,
         "saved": 10
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:06+00:00"
     },
     {
       "key": "bloom-energy-spacex-deal",
@@ -6511,7 +6485,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:06+00:00"
     },
     {
       "key": "elons-musk-life-first-private-rocket-202-2026120102",
@@ -6542,7 +6516,7 @@
         "shares": 3,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:06+00:00"
     },
     {
       "key": "starlink-gaza-debate-2026120104-2026120104",
@@ -6571,7 +6545,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:06+00:00"
     },
     {
       "key": "spacex-grok",
@@ -6608,7 +6582,7 @@
         "shares": 5,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "optimus-human-image",
@@ -6640,14 +6614,14 @@
         "score": 399.2
       },
       "ig_stats": {
-        "likes": 20,
+        "likes": 21,
         "comments": 4,
-        "views": 179,
-        "reach": 139,
+        "views": 180,
+        "reach": 140,
         "shares": 3,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "neuralink-brain-implant-facts-2026120122",
@@ -6686,7 +6660,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "spacex-chip-backed-loans",
@@ -6724,7 +6698,7 @@
         "shares": 4,
         "saved": 1
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "tesla-acquires-german-robot-company",
@@ -6761,7 +6735,7 @@
         "shares": 1,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "elon-musk-boring-company-flamethrowers-2-2026120202",
@@ -6802,7 +6776,7 @@
         "shares": 1,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "groktimus-ai",
@@ -6833,7 +6807,7 @@
         "shares": 5,
         "saved": 1
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "used-ev-market-cybertruck-sales",
@@ -6862,7 +6836,7 @@
         "shares": 0,
         "saved": 1
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "florida-dad-cybertruck-tow",
@@ -6890,7 +6864,7 @@
         "shares": 1,
         "saved": 8
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "elon-musk-terafab-merger-2026120222-2026120222",
@@ -6912,14 +6886,14 @@
       "instagram": "17986991325126758",
       "youtube": "KIVzVltbVfk",
       "ig_stats": {
-        "likes": 11,
+        "likes": 12,
         "comments": 3,
-        "views": 271,
-        "reach": 227,
+        "views": 272,
+        "reach": 228,
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "elon-musk-tesla-owner-survey",
@@ -6948,7 +6922,7 @@
         "shares": 2,
         "saved": 2
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "elon-musk-chopsticks-catch-2026120302-2026120302",
@@ -6979,7 +6953,7 @@
         "shares": 0,
         "saved": 1
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "tesla-scraps-ai45-chip",
@@ -7004,11 +6978,11 @@
         "likes": 39,
         "comments": 7,
         "views": 275,
-        "reach": 191,
+        "reach": 192,
         "shares": 1,
         "saved": 2
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "elon-musk-citizenship-facts-2026120305",
@@ -7028,13 +7002,13 @@
       "instagram": "18119692567829921",
       "ig_stats": {
         "likes": 20,
-        "comments": 10,
-        "views": 96,
-        "reach": 66,
+        "comments": 12,
+        "views": 101,
+        "reach": 69,
         "shares": 0,
         "saved": 3
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "tesla-stock-jump-11pct",
@@ -7076,7 +7050,7 @@
       "yt_stats": {
         "views": 82
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "musk-cybertruck-cybercab-profit",
@@ -7118,7 +7092,7 @@
       "yt_stats": {
         "views": 449
       },
-      "other_checked": "2026-12-07T15:20+00:00"
+      "other_checked": "2026-12-07T22:05+00:00"
     },
     {
       "key": "elon-musk-robotaxis-no-injuries-20261203-2026120323",
@@ -8046,7 +8020,49 @@
       "facebook_reel": "1708357677319733",
       "facebook": "1708357677319733",
       "instagram": "18080368142581950",
-      "youtube": "s6GADAoOAh4"
+      "youtube": "s6GADAoOAh4",
+      "stats": {
+        "views": 167,
+        "reactions": 6,
+        "comments": 0,
+        "shares": 0,
+        "watch_s": 4.9,
+        "checked": "2026-12-07T22:05+00:00",
+        "score": 45.4
+      },
+      "ig_stats": {
+        "likes": 13,
+        "comments": 3,
+        "views": 123,
+        "reach": 76,
+        "shares": 0,
+        "saved": 0
+      },
+      "yt_stats": {
+        "views": 24
+      },
+      "other_checked": "2026-12-07T22:05+00:00"
+    },
+    {
+      "key": "neuralink-monkey-trials-controversy-2026-2026120722",
+      "topic": "Elon Musk facts",
+      "headline": "Congressional Democrats ramp up *scrutiny* of Elon Musk",
+      "badge": "TECH",
+      "slot": "22",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Tesla Owners Club",
+        "AI Technology News",
+        "Neuralink Updates"
+      ],
+      "time": "2026-12-07T22:10+00:00",
+      "hook": "question",
+      "first_comment": "Do you trust big tech with your data? \ud83e\udd14",
+      "format": "reel",
+      "facebook_reel": "1138019902437510",
+      "facebook": "1138019902437510",
+      "instagram": "18115970021244180",
+      "youtube": "CrEIZpnAjcI"
     }
   ],
   "replied": [
@@ -15478,7 +15494,7 @@
     "date": "2026-12-07",
     "n": 41
   },
-  "fb_cap": 5,
-  "fb_cap_changed": "2026-12-06T20:09+00:00",
+  "fb_cap": 6,
+  "fb_cap_changed": "2026-12-07T20:09+00:00",
   "spare_posts": []
 }
