@@ -15,7 +15,9 @@ BLOCK_WORDS = re.compile(
     r"suicide|attacks?|attacked|wars?|warfare|bombs?|bombing\w*|bombed|missiles?|military strikes?|terror\w*|rape|abuse|arrest\w*|overdose|missing|gunfire|molotov|execution|executed|execute|lethal|shooter|firing squad|death row|convicted|sentenced|prison|trial|protests?|protesters?|riots?|teargas|"
     # legal trouble (owner, 10-27: risky for the page and easy to get wrong)
     r"indict\w*|raid|raided|raids|subpoena\w*|fbi|(federal|criminal|justice department|doj) (probe|investigation)|"
-    r"under investigation|(home|house|office)s? (was |were )?searched)\b", re.I)
+    r"under investigation|(home|house|office)s? (was |were )?searched|"
+    # 12-07 review: an Elon-Epstein-Trump headline and a racism-case headline went out; both are risky claims
+    r"epstein|racis[mt]\w*|discriminat\w*|sexual (misconduct|harassment|assault)|harass\w*)\b", re.I)
 # what the trending test slot may be about (owner, 11-11): money and tech, the page's best-performing kinds of news
 MONEY_TECH = re.compile(
     r"\b(stocks?|shares|market|wall street|dow|nasdaq|s&p|ipo|earnings|profits?|revenue|billion\w*|trillion\w*|"
