@@ -889,6 +889,10 @@ def make_reel(post, photo, path):
         # Life-story series (owner, 11-11): 25s, up to 30s
         reel_len, max_len = (LIFE_LEN, LIFE_MAX) if post.get("_life_part") else (REEL_LEN, MAX_LEN)
         fit15, fit17, tempo = reel_len - VOICE_AT - 0.5, max_len - VOICE_AT - 0.5, 1.1
+        # 12-07: shorter versions are timed from the first recording (seconds per word), and only the final
+        # text is recorded again - one voice call less per Reel, saving the free Cloudflare quota the backup
+        # writer needs
+        per_word, shortened = (vsecs / max(1, len(text.split()))), False
         for _ in range(3):
             parts = re.split(r"(?<=[.!?])\s+", text.strip())
             if not vsecs or vsecs <= fit15 * tempo:
@@ -905,6 +909,8 @@ def make_reel(post, photo, path):
             post["scenes"] = [s for s in (post.get("scenes") or []) if isinstance(s, dict)
                               and str(s.get("line", "")).strip()[:25] in text]  # keep scenes in step with the voice
             print(f"[reel] voice {vsecs:.1f}s is too long -> shorter narration")
+            vsecs, shortened = per_word * len(text.split()), True
+        if shortened:
             vsecs = _audio_secs(exe, voice) if _tts(text, voice) else 0.0
         fit = fit15 if vsecs <= fit15 * tempo else fit17
         if vsecs > fit:  # a little long: speak a touch faster (max 1.1x, still clear)

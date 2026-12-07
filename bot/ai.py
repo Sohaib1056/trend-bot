@@ -11,16 +11,21 @@ from . import config
 THEMES = ["red", "blue", "purple", "orange", "green", "dark", "pink", "teal"]
 
 
-def build_prompt(candidates, already_posted, n, performance="", special=""):
+def build_prompt(candidates, already_posted, n, performance="", special="", compact=False):
+    """compact=True (12-07): the short version for when the AI refuses the full prompt as too large - fewer news
+    lines, shorter reports, a shorter 'already posted' list and page stats."""
+    news_n, snip, facts_n, fact_len = (2, 200, 2, 500) if compact else (3, 300, 99, 1200)
+    if compact:
+        already_posted, performance = already_posted[-30:], performance[:1500]
     lines = []
     for i, c in enumerate(candidates, 1):
         star = " | FAMOUS FACE" if c.get("focus") else ""
         where = (" | buzz: " + "; ".join(c["trends"][:2])) if c.get("trends") else ""
         lines.append(f"{i}. TOPIC: {c['topic']} | power: {c.get('power', 0):,} | trending in: {c['country']}{star}{where}")
-        for nw in c["news"][:3]:
-            lines.append(f"   - {nw['title']} ({nw['source']}): {nw['snippet'][:900 if nw.get('source') == 'Wikipedia' else 300]}")
-        for f in c.get("facts") or []:  # the real reporting: numbers, quotes, dates from several outlets
-            lines.append(f"   * REPORT ({f['source']}): {f['title']}: {f['snippet'][:1200]}")
+        for nw in c["news"][:news_n]:
+            lines.append(f"   - {nw['title']} ({nw['source']}): {nw['snippet'][:900 if nw.get('source') == 'Wikipedia' and not compact else snip]}")
+        for f in (c.get("facts") or [])[:facts_n]:  # the real reporting: numbers, quotes, dates from several outlets
+            lines.append(f"   * REPORT ({f['source']}): {f['title']}: {f['snippet'][:fact_len]}")
     politics = ("Skip campaign politics (polls, debates, fundraising, local races). World-famous US leaders such as "
                 "Donald Trump ARE allowed when the story is big news: report it neutrally and factually, no opinions, "
                 "no party attacks, no election claims." if config.AVOID_POLITICS else "")
@@ -207,11 +212,27 @@ def _groq_models():
     return list(dict.fromkeys(wanted))[:4]
 
 
+def _groq_fix(text, max_tokens):
+    """12-07: Groq's free tier counts the prompt PLUS the max_tokens asked for against its per-minute limit, so a
+    6000-token answer budget made big prompts fail with HTTP 413 ('Limit 8000, Requested 9500'; runs #710/#713).
+    Returns a smaller answer budget that fits, a short wait for a 429 ('try again in 7.5s'), or None."""
+    m = re.search(r"Limit (\d+), Requested (\d+)", text)
+    if m and "tokens" in text:
+        smaller = max_tokens - (int(m.group(2)) - int(m.group(1))) - 200
+        return ("tokens", smaller) if smaller >= 1500 else None  # under 1500: not even one post fits
+    m = re.search(r"try again in (?:(\d+)m)?([\d.]+)s", text)
+    if m:
+        wait = int(m.group(1) or 0) * 60 + float(m.group(2))
+        return ("wait", wait + 1) if wait <= 20 else None
+    return None
+
+
 def _groq(prompt):
     last = None
     for m in _groq_models():
-        for strict in (True, False):  # strict JSON mode sometimes rejects long answers: retry in plain mode
-            body = {"model": m, "temperature": 0.7, "max_tokens": 6000,
+        strict, max_tokens, fixes = True, 6000, 0
+        while True:
+            body = {"model": m, "temperature": 0.7, "max_tokens": max_tokens,
                     "messages": [{"role": "user", "content": prompt + ("" if strict else "\nReply with the JSON only.")}]}
             if strict:
                 body["response_format"] = {"type": "json_object"}
@@ -222,8 +243,19 @@ def _groq(prompt):
                 return r.json()["choices"][0]["message"]["content"]
             last = f"Groq {m} HTTP {r.status_code}: {r.text[:160]}"
             print(f"[ai] {last}")
-            if "json_validate_failed" not in r.text:
+            if strict and "json_validate_failed" in r.text:  # strict JSON mode rejected a long answer: plain mode
+                strict = False
+                continue
+            fix = _groq_fix(r.text, max_tokens) if r.status_code in (413, 429) and fixes < 2 else None
+            if not fix:
                 break
+            fixes += 1
+            if fix[0] == "tokens":
+                max_tokens = fix[1]
+                print(f"[ai] Groq {m}: asking for a shorter answer ({max_tokens} tokens) so the request fits")
+            else:
+                print(f"[ai] Groq {m}: per-minute limit, waiting {fix[1]:.0f} s")
+                time.sleep(fix[1])
     raise RuntimeError(last)
 
 
@@ -300,9 +332,11 @@ def write_posts(candidates, already_posted, n, performance="", special=""):
             time.sleep(65)
         # if a long answer fails, ask for a single post; then a SHORTER prompt (fewer topics), because Groq
         # refuses big requests with HTTP 413 (runs #710/#713 on 12-06 crashed that way when Cloudflare was used up)
-        tries = {(n, len(candidates)): candidates, (1, len(candidates)): candidates, (1, min(4, len(candidates))): candidates[:4]}
-        for (size, _), cands in tries.items():  # (a dict: no try is made twice)
-            prompt = build_prompt(cands, already_posted, size, performance, special)
+        # last try: the compact prompt (4 topics, short reports) - a dict, so no try is made twice
+        tries = {(n, len(candidates), False): candidates, (1, len(candidates), False): candidates,
+                 (1, min(4, len(candidates)), True): candidates[:4]}
+        for (size, _, compact), cands in tries.items():
+            prompt = build_prompt(cands, already_posted, size, performance, special, compact)
             for engine in engines:
                 try:
                     posts = _parse(engine(prompt))

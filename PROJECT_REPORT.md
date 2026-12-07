@@ -373,6 +373,13 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   - Follow growth: one promise everywhere (`growth.FOLLOW_PROMISE` = "daily Elon Musk news"): caption line, spoken
     line (kept when the Reel is 15-17 s; a story sentence is dropped first), end banner, and a small "+ Follow for
     daily Elon Musk news" label from 1 s (`reel._follow_label`, `FOLLOW_FROM`; owner, 11-24: from second 1).
+- **12-07** (runs #710/#713 crashed on 12-06: Gemini 503, Groq 413/429, Cloudflare daily quota used up):
+  - An AI failure never crashes a slot (`main.write_posts` wrapper); the next fallback runs.
+  - Spare scripts: unused AI posts are kept 30 h in `state["spare_posts"]` and used when every AI fails.
+  - Groq: on 413 the answer budget (max_tokens) is cut to fit, on a short 429 it waits; last try is a compact prompt.
+  - JSON parsed with `strict=False` (Cloudflare answers with raw line breaks were lost).
+  - Reel voice: shorter versions are timed from the first recording, so one Cloudflare voice call less per Reel.
+  - GitHub Models was tried and removed: retired 2026-07-30. Cerebras asks for a card: not used.
 
 ## 9. Known gotchas (for whoever edits the code)
 
