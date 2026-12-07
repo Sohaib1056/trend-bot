@@ -284,14 +284,38 @@ def _cloudflare_text(prompt):
     return out or ""
 
 
+GITHUB_MODELS = ["openai/gpt-4.1-mini", "openai/gpt-4o-mini", "meta/Llama-3.3-70B-Instruct"]
+
+
+def _github_models(prompt):
+    """4th backup writer (12-07): GitHub Models, free with the workflow's own GITHUB_TOKEN (permission
+    'models: read' in autopost.yml), no extra key. Its own daily allowance, apart from Gemini, Groq and Cloudflare."""
+    tok = os.getenv("GITHUB_TOKEN", "").strip()
+    if not tok:
+        raise RuntimeError("no GITHUB_TOKEN")
+    last = None
+    for m in GITHUB_MODELS:
+        r = requests.post("https://models.github.ai/inference/chat/completions", timeout=90,
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                          json={"model": m, "temperature": 0.7, "max_tokens": 4000,
+                                "messages": [{"role": "user", "content": prompt + "\nReply with the JSON only."}]})
+        if r.status_code == 200:
+            print(f"[ai] GitHub model used: {m}")
+            return r.json()["choices"][0]["message"]["content"]
+        last = f"GitHub {m} HTTP {r.status_code}: {r.text[:160]}"
+        print(f"[ai] {last}")
+    raise RuntimeError(last)
+
+
+def _writers():
+    """The big writers in order: Gemini -> Groq -> Cloudflare -> GitHub Models."""
+    return [e for e, ok in ((_gemini, config.GEMINI_API_KEY), (_groq, config.GROQ_API_KEY),
+                            (_cloudflare_text, os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN")),
+                            (_github_models, os.getenv("GITHUB_TOKEN"))) if ok]
+
+
 def write_posts(candidates, already_posted, n, performance="", special=""):
-    engines = []
-    if config.GEMINI_API_KEY:
-        engines.append(_gemini)
-    if config.GROQ_API_KEY:
-        engines.append(_groq)
-    if os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN"):
-        engines.append(_cloudflare_text)
+    engines = _writers()
     if not engines:
         raise RuntimeError("No AI key found. Add GEMINI_API_KEY (or GROQ_API_KEY) in GitHub Secrets.")
     for attempt in range(2):
@@ -448,9 +472,8 @@ def same_story(headline, recent):
 
 
 def _ask(prompt):
-    """One JSON answer from the big writers (Gemini -> Groq -> Cloudflare), or None when all are busy."""
-    engines = [e for e, ok in ((_gemini, config.GEMINI_API_KEY), (_groq, config.GROQ_API_KEY),
-                               (_cloudflare_text, os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN"))) if ok]
+    """One JSON answer from the big writers (Gemini -> Groq -> Cloudflare -> GitHub), or None when all are busy."""
+    engines = _writers()
     for engine in engines:
         try:
             data = _parse_json(engine(prompt))

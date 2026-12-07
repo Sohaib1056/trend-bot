@@ -28,6 +28,7 @@ on:
 permissions:
   contents: write
   issues: write   # daily growth to-do issue
+  models: read    # GitHub Models: free 4th AI writer (bot/ai.py _github_models)
 
 concurrency:
   group: trend-bot

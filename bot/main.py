@@ -422,6 +422,42 @@ def engage(state):
     save_state(state)
 
 
+SPARE_HOURS, SPARE_MAX = 30, 6
+
+
+def keep_spares(state, unused, done_keys):
+    """12-07 (owner: a post or Reel must never stop): the AI writes 3 scripts per slot and 1 is posted. The unused
+    ones about a famous face are kept for 30 h; when every AI engine is down (runs #710/#713, 12-06) the slot posts
+    one of them. They still pass all the repeat checks, so nothing the page already told goes out again."""
+    now = datetime.now(timezone.utc)
+    keep = [q for q in state.get("spare_posts", [])
+            if now - datetime.fromisoformat(q["saved"]) < timedelta(hours=SPARE_HOURS) and q["key"] not in done_keys]
+    have = {q["key"] for q in keep}
+    for q in unused:
+        if q.get("wiki_title") and q.get("key") and q["key"] not in done_keys and q["key"] not in have:
+            spare = {k: v for k, v in q.items() if not k.startswith("_")}
+            spare["saved"] = now.isoformat(timespec="minutes")
+            keep.append(spare)
+            have.add(q["key"])
+    state["spare_posts"] = keep[-SPARE_MAX:]
+    if unused:
+        print(f"[main] {len(state['spare_posts'])} spare script(s) kept for a slot when the AI is down")
+
+
+def take_spares(state):
+    """The saved spare scripts, newest first (taken out of the state, so each is tried once)."""
+    now = datetime.now(timezone.utc)
+    spares = [q for q in state.pop("spare_posts", [])
+              if now - datetime.fromisoformat(q["saved"]) < timedelta(hours=SPARE_HOURS)]
+    out = []
+    for q in reversed(spares):
+        q = dict(q)
+        q.pop("saved", None)
+        q["_edited"] = True  # the AI editor is down too: the script was written by the full AI writer anyway
+        out.append(q)
+    return out
+
+
 def main():
     print(f"== Trend Bot | page: {config.PAGE_NAME} | countries: {config.COUNTRIES} | DRY_RUN={config.DRY_RUN}")
     state = load_state()
@@ -456,6 +492,11 @@ def main():
         engage(state)  # between slots: answer comments + daily to-do
         return 0
     meta.check_connection()
+    if config.DRY_RUN:  # test runs also check the 4th AI writer (GitHub Models), which normal runs rarely reach
+        try:
+            ai._github_models('Reply with this JSON only: {"ok": 1}')
+        except Exception as e:
+            print(f"[ai] GitHub Models check failed: {str(e)[:200]}")
     live = [p for p in state["posted"] if not p.get("dry_run")]  # test runs must not use up topics
     done_keys = {p["key"] for p in live}
     done_topics = {norm(p.get("topic", "")) for p in live}
@@ -635,8 +676,10 @@ def main():
         try:
             return ai.write_posts(*a)
         except RuntimeError as e:
-            print(f"[main] AI failed ({e}) -> trying the next fallback")
-            return []
+            spare = take_spares(state)
+            print(f"[main] AI failed ({e}) -> " + (f"using {len(spare)} spare script(s) saved by earlier runs"
+                                                   if spare else "trying the next fallback"))
+            return spare
 
     hook = insights.pick_hook(state)  # the A/B-tested hook style for this post
     special += insights.learning_notes(state, hook)
@@ -924,6 +967,8 @@ def main():
         done_keys.add(p["key"])
         made += 1
 
+    if made and not config.DRY_RUN:
+        keep_spares(state, posts[i:], done_keys)
     save_state(state)
     print(f"== Done. {made} post(s) made.")
     engage(state)  # after posting, so comment replies never use up the AI quota the post needs
