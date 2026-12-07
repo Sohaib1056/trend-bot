@@ -492,11 +492,6 @@ def main():
         engage(state)  # between slots: answer comments + daily to-do
         return 0
     meta.check_connection()
-    if config.DRY_RUN:  # test runs also check the 4th AI writer (GitHub Models), which normal runs rarely reach
-        try:
-            ai._github_models('Reply with this JSON only: {"ok": 1}')
-        except Exception as e:
-            print(f"[ai] GitHub Models check failed: {str(e)[:200]}")
     live = [p for p in state["posted"] if not p.get("dry_run")]  # test runs must not use up topics
     done_keys = {p["key"] for p in live}
     done_topics = {norm(p.get("topic", "")) for p in live}

@@ -96,18 +96,18 @@ def _parse_json(text):
     """JSON from a model answer: strips ``` fences and any words around the outermost {...}."""
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     try:
-        return json.loads(text)
+        return json.loads(text, strict=False)
     except ValueError:
-        return json.loads(text[text.index("{"): text.rindex("}") + 1])
+        return json.loads(text[text.index("{"): text.rindex("}") + 1], strict=False)
 
 
 def _parse(text):
     text = text.strip()
     text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
     try:
-        data = json.loads(text)
+        data = json.loads(text, strict=False)
     except ValueError:  # model wrote extra words around the JSON: keep the outermost {...}
-        data = json.loads(text[text.index("{"): text.rindex("}") + 1])
+        data = json.loads(text[text.index("{"): text.rindex("}") + 1], strict=False)
     if isinstance(data, list):  # some models return the posts list (or [{"posts": [...]}]) directly
         data = data[0] if len(data) == 1 and isinstance(data[0], dict) and "posts" in data[0] else {"posts": data}
     posts = data.get("posts", [])
@@ -284,41 +284,10 @@ def _cloudflare_text(prompt):
     return out or ""
 
 
-GITHUB_MODELS = ["openai/gpt-4.1-mini", "openai/gpt-4o-mini", "meta/Llama-3.3-70B-Instruct"]
-
-
-def _github_models(prompt):
-    """4th backup writer (12-07): GitHub Models, free with the workflow's own GITHUB_TOKEN (permission
-    'models: read' in autopost.yml), no extra key. Its own daily allowance, apart from Gemini, Groq and Cloudflare."""
-    tok = os.getenv("GITHUB_TOKEN", "").strip()
-    if not tok:
-        raise RuntimeError("no GITHUB_TOKEN")
-    last = None
-    for m in GITHUB_MODELS:
-        r = requests.post("https://models.github.ai/inference/chat/completions", timeout=90,
-                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json",
-                                   "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                          json={"model": m, "temperature": 0.7, "max_tokens": 4000,
-                                "messages": [{"role": "user", "content": prompt + "\nReply with the JSON only."}]})
-        if r.status_code == 200:
-            try:  # 12-07 test run: a 200 answer that was not JSON -> log what came back, try the next model
-                out = r.json()["choices"][0]["message"]["content"]
-                print(f"[ai] GitHub model used: {m}")
-                return out
-            except Exception:
-                last = (f"GitHub {m}: not a JSON answer ({r.headers.get('content-type')}, {len(r.content)} bytes, "
-                        f"{r.url}): {r.text[:160]!r}")
-        else:
-            last = f"GitHub {m} HTTP {r.status_code}: {r.text[:160]}"
-        print(f"[ai] {last}")
-    raise RuntimeError(last)
-
-
 def _writers():
-    """The big writers in order: Gemini -> Groq -> Cloudflare -> GitHub Models."""
+    """The big writers in order: Gemini -> Groq -> Cloudflare (GitHub Models was retired on 2026-07-30)."""
     return [e for e, ok in ((_gemini, config.GEMINI_API_KEY), (_groq, config.GROQ_API_KEY),
-                            (_cloudflare_text, os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN")),
-                            (_github_models, os.getenv("GITHUB_TOKEN"))) if ok]
+                            (_cloudflare_text, os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN"))) if ok]
 
 
 def write_posts(candidates, already_posted, n, performance="", special=""):
@@ -479,7 +448,7 @@ def same_story(headline, recent):
 
 
 def _ask(prompt):
-    """One JSON answer from the big writers (Gemini -> Groq -> Cloudflare -> GitHub), or None when all are busy."""
+    """One JSON answer from the big writers (Gemini -> Groq -> Cloudflare), or None when all are busy."""
     engines = _writers()
     for engine in engines:
         try:
