@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-07 22:06 UTC_
+_Updated 2026-12-07 23:06 UTC_
 
 ```
 Based on the last 251 posts on this page:
-Best categories: CELEBRITY (1289.2), BUSINESS (921.6), TECH (914.6)
-Weakest categories: VIRAL (409.4), SPORTS (74.8)
-Format: reel (886.5, 183 posts), photo (604.8, 68 posts)
-Best posting slots (UTC): 19:00 (1190.3), 02:00 (1165.3), 21:00 (1124.8)
-Best faces on this page (avg views per post): Elon Musk 2566 (238 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.8 s on average
-Instagram last 7 days, per post: views 144, likes 16, comments 5, shares 3, saved 1
-YouTube Shorts last 7 days: 160 views per Short (12 Shorts)
+Best categories: CELEBRITY (1289.2), BUSINESS (922.5), TECH (906.7)
+Weakest categories: VIRAL (410.0), SPORTS (74.8)
+Format: reel (884.5, 183 posts), photo (604.8, 68 posts)
+Best posting slots (UTC): 19:00 (1190.3), 02:00 (1166.5), 21:00 (1124.8)
+Best faces on this page (avg views per post): Elon Musk 2564 (238 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.3 s on average
+Instagram last 7 days, per post: views 138, likes 16, comments 5, shares 3, saved 1
+YouTube Shorts last 7 days: 148 views per Short (13 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,18 +19,19 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07T22:10 | reel | TECH | Congressional Democrats ramp up scrutiny of Elon Musk | 204 | 5 | 3 | 0 | 4.2 | 26/3/4/0/0 | 0 | 59.8 |
 | 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 167 | 6 | 0 | 0 | 4.9 | 123/13/3/0/0 | 24 | 45.4 |
-| 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 734 | 45 | 22 | 0 | 15.1 | 208/30/6/7/2 | 227 | 302.8 |
-| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 887 | 51 | 22 | 0 | 7.9 | 26/8/5/0/0 | 13 | 345.4 |
-| 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1433 | 68 | 14 | 0 | 10.4 | 174/15/4/0/1 | 252 | 464.6 |
-| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1068 | 71 | 34 | 0 | 11.3 | 171/23/13/0/2 | 5 | 457.6 |
-| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1144 | 57 | 22 | 0 | 10.2 | 157/14/6/1/0 | 237 | 408.8 |
-| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1206 | 67 | 35 | 0 | 11.2 | 175/24/8/1/2 | 299 | 480.2 |
-| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2199 | 55 | 20 | 0 | 18.1 | 237/29/6/0/1 | 9 | 609.8 |
+| 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 839 | 48 | 22 | 0 | 14.3 | 208/30/6/7/2 | 227 | 329.8 |
+| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 1083 | 55 | 23 | 0 | 8.1 | 26/8/5/0/0 | 13 | 395.6 |
+| 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1474 | 69 | 14 | 0 | 10.2 | 174/15/4/0/1 | 252 | 474.8 |
+| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1080 | 72 | 35 | 0 | 11.4 | 171/23/13/0/2 | 5 | 465.0 |
+| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1150 | 57 | 23 | 0 | 10.2 | 157/14/6/1/0 | 237 | 413.0 |
+| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1209 | 67 | 35 | 0 | 11.1 | 175/24/8/1/2 | 299 | 480.8 |
+| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2201 | 55 | 20 | 0 | 18.1 | 237/29/6/0/1 | 9 | 610.2 |
 | 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1433 | 48 | 12 | 0 | 13.2 | 149/15/5/2/1 | 313 | 418.6 |
-| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2318 | 217 | 35 | 0 | 13.9 | 185/20/10/27/1 | 15 | 1002.6 |
-| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1550 | 114 | 11 | 0 | 7.6 | 166/17/5/1/2 | 449 | 571.0 |
-| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2295 | 79 | 21 | 0 | 10.0 | 150/11/4/1/1 | 82 | 680.0 |
+| 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2326 | 218 | 35 | 0 | 13.9 | 185/20/10/27/1 | 15 | 1006.2 |
+| 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1553 | 114 | 11 | 0 | 7.6 | 166/17/5/1/2 | 449 | 571.6 |
+| 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2297 | 79 | 21 | 0 | 10.0 | 150/11/4/1/1 | 82 | 680.4 |
 | 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1250 | 39 | 16 | 0 | 11.7 | 142/10/4/1/0 |  | 376.0 |
 | 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 434 | 23 | 4 | 1 |  | 65/13/3/1/0 |  | 147.8 |
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 458 | 24 | 6 | 0 | 7.5 | 170/16/3/4/1 |  | 157.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-11-25T22:09 | reel | TECH | Elon Musk avoids apartheid army by moving to Canada | 855 | 42 | 14 | 0 |  |  |  | 297.0 |
 | 2026-11-25T20:08 | reel | TECH | Elon Musk launches xAI to rival ChatGPT | 1121 | 48 | 9 | 0 |  |  |  | 347.2 |
 | 2026-11-25T05:07 | photo | AI | Elon Musk's robot sparks job debate | 2317 | 119 | 35 | 11 |  |  |  | 812.4 |
-| 2026-11-25T04:08 | reel | AI | Elon Musk: Earns more renting AI power at SpaceX | 1541 | 143 | 35 | 0 |  |  |  | 699.2 |
