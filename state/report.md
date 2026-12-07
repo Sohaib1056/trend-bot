@@ -1,14 +1,14 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-07 04:06 UTC_
+_Updated 2026-12-07 05:05 UTC_
 
 ```
-Based on the last 256 posts on this page:
-Best categories: CELEBRITY (1289.2), TECH (947.1), BUSINESS (926.8)
+Based on the last 255 posts on this page:
+Best categories: CELEBRITY (1289.2), BUSINESS (926.8), TECH (925.3)
 Weakest categories: VIRAL (406.4), SPORTS (74.8)
-Format: reel (905.5, 186 posts), photo (597.8, 70 posts)
+Format: reel (893.1, 185 posts), photo (597.8, 70 posts)
 Best posting slots (UTC): 19:00 (1336.5), 02:00 (1153.4), 21:00 (1130.4)
-Best faces on this page (avg views per post): Elon Musk 2597 (242 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 2569 (241 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 10.8 s on average
 Instagram last 7 days, per post: views 131, likes 14, comments 5, shares 3, saved 1
 YouTube Shorts last 7 days: 139 views per Short (11 Shorts)
