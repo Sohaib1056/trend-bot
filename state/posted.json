@@ -7058,7 +7058,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-08T00:06+00:00"
+      "other_checked": "2026-12-08T04:21+00:00"
     },
     {
       "key": "el-musk-falcon-heavy-gamble-2026120402-2026120402",
@@ -8111,7 +8111,19 @@
       "format": "reel",
       "facebook_error": "Facebook warm-up (fewer Facebook posts for a few days)",
       "instagram": "18422726710087783",
-      "youtube": "CLFzZQergCg"
+      "youtube": "CLFzZQergCg",
+      "ig_stats": {
+        "likes": 1,
+        "comments": 1,
+        "views": 1,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
+      "yt_stats": {
+        "views": 0
+      },
+      "other_checked": "2026-12-08T04:21+00:00"
     }
   ],
   "replied": [
