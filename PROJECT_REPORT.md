@@ -380,6 +380,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   - JSON parsed with `strict=False` (Cloudflare answers with raw line breaks were lost).
   - Reel voice: shorter versions are timed from the first recording, so one Cloudflare voice call less per Reel.
   - GitHub Models was tried and removed: retired 2026-07-30. Cerebras asks for a card: not used.
+  - Picture judge: ~100 judged images per Reel used up Cloudflare by mid-day. Cloudflare now gets a 384 px picture
+    (about a quarter of the cost), stops for the run once the quota is gone, the Groq vision model list is looked up
+    once per run, and an unjudged Openverse photo is never used (a random Flickr portrait got into an Elon Reel).
 
 ## 9. Known gotchas (for whoever edits the code)
 

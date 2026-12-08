@@ -288,7 +288,10 @@ def _real_photo(query, line, seen):
         try:
             im = _download(url, WIKI_UA if x.get("source") == "wikimedia" else BROWSER_UA)
             score = judge_image(im, line)
-            if score is not None and (score[0] < 6 or score[1] < 7):  # professional-looking only
+            if score is None:  # 12-07: with every judge busy a random Flickr portrait went into an Elon Reel
+                print(f"[reel] no judge free -> not using an unchecked Openverse photo for '{query}'")
+                return None
+            if score[0] < 6 or score[1] < 7:  # professional-looking only
                 print(f"[reel] photo for '{query}' rejected by the judge")
                 continue
             lic = x.get("license", "")

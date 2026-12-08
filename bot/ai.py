@@ -393,7 +393,21 @@ def judge_image(img, headline, broll=False):
         except Exception as e:
             print(f"[judge] {m} failed: {str(e)[:120]}")
             _gemini_failed(e)
-    return _groq_judge(b64, prompt) or _cloudflare_judge(b64, prompt)
+    res = _groq_judge(b64, prompt)
+    if res is None and not _CF_JUDGE["down"]:
+        # 12-07: up to ~100 judged images per Reel used up Cloudflare's free 10,000 daily neurons by mid-day (the
+        # voice and backup writer then had none). A 384 px picture costs about a quarter of the 768 px one and is
+        # still plenty to tell whether a photo fits.
+        tiny = img.copy()
+        tiny.thumbnail((384, 384))
+        buf = io.BytesIO()
+        tiny.convert("RGB").save(buf, "JPEG", quality=80)
+        res = _cloudflare_judge(base64.b64encode(buf.getvalue()).decode(), prompt)
+    return res
+
+
+_CF_JUDGE = {"down": False}  # Cloudflare's daily quota used up: no more vision calls this run
+_GROQ_VISION = []  # the Groq vision models, looked up once per run
 
 
 def _score(data):
@@ -413,13 +427,17 @@ def _groq_judge(b64, prompt):
     """Backup judge when Gemini is busy (503): a Groq vision model (Llama 4)."""
     if not config.GROQ_API_KEY:
         return None
-    try:
-        r = requests.get("https://api.groq.com/openai/v1/models",
-                         headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"}, timeout=30)
-        models = [m["id"] for m in r.json().get("data", [])
-                  if any(k in m["id"].lower() for k in ("llama-4", "vision", "scout", "maverick", "-vl"))]
-    except Exception:
-        models = []
+    if not _GROQ_VISION:  # looked up once per run (it was asked before every single picture)
+        try:
+            r = requests.get("https://api.groq.com/openai/v1/models",
+                             headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"}, timeout=30)
+            _GROQ_VISION.extend(m["id"] for m in r.json().get("data", [])
+                                if any(k in m["id"].lower() for k in ("llama-4", "vision", "scout", "maverick", "-vl")))
+        except Exception as e:
+            print(f"[judge] could not list Groq models: {str(e)[:100]}")
+        print(f"[judge] Groq vision models: {', '.join(_GROQ_VISION) or 'none -> Groq cannot judge pictures'}")
+        _GROQ_VISION.append(None)  # marks 'looked up'
+    models = [m for m in _GROQ_VISION if m]
     for m in models[:2]:
         try:
             r = requests.post("https://api.groq.com/openai/v1/chat/completions",
@@ -456,7 +474,10 @@ def _cloudflare_judge(b64, prompt):
             res = json.loads(re.search(r"\{.*\}", res, re.S).group(0))
         return _score(res)
     except Exception as e:
-        print(f"[judge] Cloudflare vision failed: {e}")
+        print(f"[judge] Cloudflare vision failed: {str(e)[:160]}")
+        if "daily free allocation" in str(e) or "HTTP 429" in str(e):
+            _CF_JUDGE["down"] = True
+            print("[judge] Cloudflare quota used up -> no Cloudflare judge for the rest of this run")
         return None
 
 
