@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-09 20:07 UTC_
+_Updated 2026-12-09 22:06 UTC_
 
 ```
 Based on the last 248 posts on this page:
-Best categories: CELEBRITY (1616.0), BUSINESS (922.1), TECH (892.3)
+Best categories: CELEBRITY (1616.0), BUSINESS (922.1), TECH (891.1)
 Weakest categories: VIRAL (412.9), SPORTS (74.8)
-Format: reel (880.7, 180 posts), photo (590.0, 68 posts)
+Format: reel (876.3, 181 posts), photo (595.7, 67 posts)
 Best posting slots (UTC): 21:00 (1315.1), 19:00 (1129.3), 02:00 (1119.4)
 Best faces on this page (avg views per post): Elon Musk 2522 (238 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 11.6 s on average
-Instagram last 7 days, per post: views 154, likes 19, comments 7, shares 3, saved 1
-YouTube Shorts last 7 days: 168 views per Short (19 Shorts)
+Facebook Reels last 7 days: people watch 11.4 s on average
+Instagram last 7 days, per post: views 150, likes 19, comments 7, shares 2, saved 1
+YouTube Shorts last 7 days: 161 views per Short (20 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-09T20:09 | reel | TECH | Elon Musk's Tesla FSD challenged by Rivian Point‑to‑Point | 314 | 7 | 2 | 0 | 7.5 | 69/10/5/0/0 | 35 | 82.8 |
 | 2026-12-09T05:09 | photo | TECH | Elon Musk slams Lewis Hamilton’s hunger comment | 594 | 67 | 39 | 9 |  | 40/7/3/0/0 |  | 375.8 |
 | 2026-12-09T02:12 | reel | TECH | SpaceX Dragon 2 pushed away from broken rocket | 776 | 29 | 5 | 0 | 7.5 | 170/18/7/1/1 | 1 | 228.2 |
 | 2026-12-09T00:09 | photo | TECH | Elon Musk's Vegas Loop gets new airport stations approved | 368 | 31 | 17 | 3 |  | 16/7/3/1/1 |  | 192.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-11-27T23:11 | reel | TECH | Elon Musk’s X could sell user data when sold | 403 | 20 | 7 | 0 |  |  |  | 141.6 |
 | 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1653 | 45 | 9 | 0 |  |  |  | 447.6 |
 | 2026-11-27T20:07 | reel | BUSINESS | Elon Musk just ends Cybertruck as used demand surges | 1675 | 24 | 9 | 0 |  |  |  | 410.0 |
-| 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 560 | 48 | 10 | 9 |  |  |  | 244.0 |
