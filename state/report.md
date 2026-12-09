@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-09 00:05 UTC_
+_Updated 2026-12-09 02:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (1275.7), BUSINESS (919.2), TECH (896.1)
-Weakest categories: VIRAL (412.2), SPORTS (74.8)
-Format: reel (868.1, 182 posts), photo (601.8, 67 posts)
-Best posting slots (UTC): 21:00 (1159.3), 02:00 (1146.3), 19:00 (1037.6)
-Best faces on this page (avg views per post): Elon Musk 2528 (237 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 11.6 s on average
-Instagram last 7 days, per post: views 145, likes 17, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 142 views per Short (18 Shorts)
+Best categories: CELEBRITY (1354.2), BUSINESS (919.4), TECH (889.6)
+Weakest categories: VIRAL (412.5), SPORTS (74.8)
+Format: reel (869.2, 182 posts), photo (590.2, 67 posts)
+Best posting slots (UTC): 21:00 (1159.3), 02:00 (1147.9), 22:00 (1038.6)
+Best faces on this page (avg views per post): Elon Musk 2522 (237 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts), Satya Nadella 662 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 11.5 s on average
+Instagram last 7 days, per post: views 146, likes 18, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 152 views per Short (18 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,20 +19,21 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-09T00:09 | photo | TECH | Elon Musk's Vegas Loop gets new airport stations approved | 56 | 6 | 0 | 0 |  | 6/5/3/1/1 |  | 23.2 |
 | 2026-12-08T23:12 | reel | BUSINESS | Elon Musk Quadruples Cybertruck fee, Cancels Taiwan reservations | 42 | 1 | 0 | 0 | 8.7 |  | 32 | 10.4 |
-| 2026-12-08T22:09 | reel | TECH | Musk’s SolarCity opens triple‑size Buffalo plant | 49 | 1 | 1 | 0 | 4.4 | 15/4/1/0/0 | 33 | 14.8 |
-| 2026-12-08T20:08 | reel | TECH | Elon Musk's Starlink now holds 65% of Earth satellites | 306 | 5 | 9 | 0 | 8.4 | 89/10/3/0/1 | 35 | 98.2 |
-| 2026-12-08T05:13 | photo | TECH | Tesla owner drove 5,173 miles on free charging | 555 | 50 | 33 | 5 |  | 33/9/6/0/0 |  | 316.0 |
-| 2026-12-08T02:13 | reel | TECH | Elon Musk cancelled Cybertruck's range extender option | 875 | 84 | 18 | 0 | 27.1 | 202/26/8/1/2 | 150 | 397.0 |
-| 2026-12-07T23:07 | reel | CELEBRITY | Elon Musk collects three major space awards by 2012 | 940 | 68 | 19 | 0 | 7.5 | 166/18/2/2/2 | 263 | 381.0 |
-| 2026-12-07T22:10 | reel | TECH | Congressional Democrats ramp up scrutiny of Elon Musk | 937 | 59 | 17 | 0 | 14.3 | 178/24/11/0/0 | 2 | 356.4 |
-| 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 683 | 36 | 13 | 0 | 10.9 | 197/25/14/0/0 | 100 | 247.6 |
-| 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 1190 | 77 | 31 | 0 | 13.4 | 221/30/5/7/2 | 242 | 485.0 |
-| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 1227 | 70 | 28 | 0 | 8.3 | 26/8/5/0/0 | 15 | 469.4 |
-| 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1541 | 74 | 18 | 0 | 9.9 | 174/15/4/0/1 | 273 | 510.2 |
-| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1137 | 79 | 35 | 0 | 11.4 | 171/23/13/0/2 | 5 | 490.4 |
-| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1173 | 58 | 23 | 0 | 10.3 | 158/14/6/1/0 | 239 | 419.6 |
-| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1241 | 69 | 35 | 0 | 11.1 | 176/24/8/1/2 | 305 | 491.2 |
+| 2026-12-08T22:09 | reel | TECH | Musk’s SolarCity opens triple‑size Buffalo plant | 273 | 6 | 2 | 0 | 5.9 | 15/4/1/0/0 | 33 | 72.6 |
+| 2026-12-08T20:08 | reel | TECH | Elon Musk's Starlink now holds 65% of Earth satellites | 592 | 7 | 9 | 0 | 8.3 | 166/25/6/0/3 | 200 | 159.4 |
+| 2026-12-08T05:13 | photo | TECH | Tesla owner drove 5,173 miles on free charging | 587 | 52 | 34 | 5 |  | 33/9/6/0/0 |  | 329.4 |
+| 2026-12-08T02:13 | reel | TECH | Elon Musk cancelled Cybertruck's range extender option | 989 | 87 | 18 | 0 | 25.3 | 202/26/8/1/2 | 150 | 425.8 |
+| 2026-12-07T23:07 | reel | CELEBRITY | Elon Musk collects three major space awards by 2012 | 962 | 72 | 20 | 0 | 7.5 | 166/18/2/2/2 | 263 | 396.4 |
+| 2026-12-07T22:10 | reel | TECH | Congressional Democrats ramp up scrutiny of Elon Musk | 944 | 63 | 17 | 0 | 14.2 | 178/24/11/0/0 | 2 | 365.8 |
+| 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 692 | 38 | 13 | 0 | 10.9 | 197/25/14/0/0 | 100 | 253.4 |
+| 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 1206 | 80 | 32 | 0 | 13.5 | 221/30/5/7/2 | 242 | 497.2 |
+| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 1243 | 72 | 28 | 0 | 8.3 | 26/8/5/0/0 | 15 | 476.6 |
+| 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1545 | 74 | 18 | 0 | 9.8 | 174/15/4/0/1 | 273 | 511.0 |
+| 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1150 | 80 | 35 | 0 | 11.3 | 171/23/13/0/2 | 5 | 495.0 |
+| 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1176 | 58 | 23 | 0 | 10.3 | 158/14/6/1/0 | 239 | 420.2 |
+| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1247 | 70 | 35 | 0 | 11.1 | 176/24/8/1/2 | 305 | 494.4 |
 | 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2230 | 56 | 21 | 0 | 18.0 | 238/29/6/0/1 | 9 | 621.0 |
 | 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1436 | 49 | 12 | 0 | 13.2 | 149/15/5/2/1 | 313 | 421.2 |
 | 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2349 | 221 | 37 | 0 | 13.8 | 185/20/10/27/1 | 15 | 1022.8 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-11-27T05:06 | photo | BUSINESS | Elon Musk pledges $18 billion in SpaceX stock to US kids | 560 | 48 | 10 | 9 |  |  |  | 244.0 |
 | 2026-11-26T20:07 | reel | POLITICS | Musk rejects Dark MAGA label he used | 2491 | 18 | 1 | 0 |  |  |  | 537.2 |
 | 2026-11-26T05:07 | photo | AI | Elon Musk gets FCC clearance for 1 million AI satellites | 1507 | 96 | 37 | 17 |  |  |  | 610.4 |
-| 2026-11-26T04:08 | reel | BUSINESS | Elon Musk leads new agency DOGE | 1101 | 73 | 16 | 0 |  |  |  | 414.2 |
