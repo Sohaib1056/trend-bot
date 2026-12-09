@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "elon-musk-global-roots-2026102604",
-      "topic": "Elon Musk facts",
-      "headline": "Elon Musk *global* roots and early life revealed",
-      "badge": "CELEBRITY",
-      "slot": "04",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Musk fans",
-        "Tech history buffs",
-        "Entrepreneurship groups"
-      ],
-      "time": "2026-10-26T04:07+00:00",
-      "format": "photo",
-      "facebook": "1397517856769204_122115874329493621",
-      "facebook_photo_id": "122115874305493621",
-      "instagram": "18101668097539723",
-      "stats": {
-        "views": 2283,
-        "reactions": 123,
-        "comments": 37,
-        "shares": 32,
-        "checked": "2026-11-02T00:42+00:00",
-        "score": 819.6
-      }
-    },
-    {
       "key": "musk-ai-odyssey-roasted",
       "topic": "Elon Musk\u2019s AI Odyssey gets roasted after first episode drops",
       "headline": "Elon Musk\u2019s AI Odyssey *gets roasted* after first episode drops",
@@ -7155,7 +7129,7 @@
       "yt_stats": {
         "views": 169
       },
-      "other_checked": "2026-12-08T20:06+00:00"
+      "other_checked": "2026-12-09T00:05+00:00"
     },
     {
       "key": "elon-musk-tesla-annual-meeting",
@@ -8161,7 +8135,39 @@
       "format": "reel",
       "facebook_reel": "1150736464518834",
       "facebook": "1150736464518834",
-      "youtube": "DRIZHcbKuvE"
+      "youtube": "DRIZHcbKuvE",
+      "stats": {
+        "views": 42,
+        "reactions": 1,
+        "comments": 0,
+        "shares": 0,
+        "watch_s": 8.7,
+        "checked": "2026-12-09T00:05+00:00",
+        "score": 10.4
+      },
+      "yt_stats": {
+        "views": 32
+      },
+      "other_checked": "2026-12-09T00:05+00:00"
+    },
+    {
+      "key": "elon-musk-boring-company-2026120900",
+      "topic": "The Boring Company facts",
+      "headline": "Elon Musk's Vegas Loop *gets* new airport stations approved",
+      "badge": "TECH",
+      "slot": "00",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Vegas Loop fans",
+        "tunnel engineering enthusiasts"
+      ],
+      "time": "2026-12-09T00:09+00:00",
+      "hook": "question",
+      "first_comment": "Would you ride in a tunnel under the city? \ud83d\udc47",
+      "format": "photo",
+      "facebook": "1397517856769204_122126832087493621",
+      "facebook_photo_id": "122126832063493621",
+      "instagram": "18653616427035726"
     }
   ],
   "replied": [
