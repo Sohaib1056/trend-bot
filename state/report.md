@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-09 23:07 UTC_
+_Updated 2026-12-10 00:05 UTC_
 
 ```
 Based on the last 248 posts on this page:
-Best categories: CELEBRITY (1617.0), BUSINESS (908.0), TECH (885.7)
+Best categories: CELEBRITY (1617.0), BUSINESS (894.2), TECH (891.4)
 Weakest categories: VIRAL (412.8), SPORTS (74.8)
-Format: reel (868.2, 181 posts), photo (596.4, 67 posts)
+Format: reel (866.7, 181 posts), photo (596.4, 67 posts)
 Best posting slots (UTC): 21:00 (1315.1), 19:00 (1129.3), 02:00 (1119.9)
-Best faces on this page (avg views per post): Elon Musk 2508 (238 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 11.3 s on average
-Instagram last 7 days, per post: views 144, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 154 views per Short (21 Shorts)
+Best faces on this page (avg views per post): Elon Musk 2505 (238 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Sam Altman 659 (1 posts), Jensen Huang 597 (5 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 11.1 s on average
+Instagram last 7 days, per post: views 139, likes 17, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 148 views per Short (22 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-09T23:10 | reel | BUSINESS | Elon Musk leads $849 billion empire and new government agency | 92 | 4 | 0 | 0 | 7.0 | 23/5/3/0/0 | 20 | 26.4 |
 | 2026-12-09T22:08 | reel | BUSINESS | Elon Musk's Tesla plummets 4.3% in a day | 63 | 3 | 1 | 0 | 8.9 | 15/3/1/0/0 | 10 | 21.6 |
 | 2026-12-09T20:09 | reel | TECH | Elon Musk's Tesla FSD challenged by Rivian Point‑to‑Point | 314 | 7 | 2 | 0 | 7.5 | 69/10/5/0/0 | 35 | 82.8 |
 | 2026-12-09T05:09 | photo | TECH | Elon Musk slams Lewis Hamilton’s hunger comment | 688 | 69 | 43 | 9 |  | 42/7/3/0/0 |  | 410.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-11-28T02:06 | reel | TECH | Elon Musk’s Tesla Shop Dogecoin guide launched | 488 | 25 | 5 | 0 |  |  |  | 162.6 |
 | 2026-11-28T00:08 | photo | VIRAL | Elon Musk's Tesla sparks massive geyser at Livermore outlet | 796 | 66 | 18 | 6 |  |  |  | 351.2 |
 | 2026-11-27T23:11 | reel | TECH | Elon Musk’s X could sell user data when sold | 403 | 20 | 7 | 0 |  |  |  | 141.6 |
-| 2026-11-27T22:07 | reel | TECH | Elon Musk: Optimus Will Wash Dishes in 18 Months | 1653 | 45 | 9 | 0 |  |  |  | 447.6 |
