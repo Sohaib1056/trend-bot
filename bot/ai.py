@@ -71,6 +71,8 @@ RULES:
 - If two snippets disagree (e.g. different rankings or numbers), leave that detail out.
 - SKIP: deaths, tragedies, disasters with victims, crime/violence, shootings, war, medical claims, adult content, gambling. {politics}
 - Prefer: big tech & AI news (OpenAI, Google, Meta, Nvidia, Microsoft, Apple...), famous billionaires and CEOs, new AI tools, world-famous US leaders, then big celebrity/viral stories.
+- FACTS topics (topic ending in 'facts') tell the PAST, from an encyclopedia: past tense WITH the year ('In 2022 Musk bought Twitter for $44B'), never 'just', 'now', 'today', 'breaking' or 'finally' - a facts post must never look like today's news (12-09: 'Elon Musk just purchased Twitter' was 2022).
+- Never state wrongdoing as a fact (faked, lied, fraud, stole, scammed, cheated, bribed): say who says it ('Musk admits he faked...', 'reportedly', 'accused of').
 - FACEBOOK-SAFE WORDING: clashes, feuds and scandals are allowed (people love them), but word them safely: say who claims it ('Musk claims', 'according to reports'), never state an accusation as fact, no sexual, graphic or violent words, no profanity, insults or slurs, no medical or money-making promises.
 - English only. Friendly, energetic, not clickbait-lying.
 

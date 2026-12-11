@@ -422,6 +422,32 @@ def engage(state):
     save_state(state)
 
 
+# 12-11: facts posts read like today's news ('Elon Musk just purchased Twitter for $44B' = 2022, 'reacquires X.com'
+# = 2017) and one stated wrongdoing as fact ('Elon Musk faked supercomputer...')
+NOW_WORDS = re.compile(r"\b(just|now|today|tonight|breaking|finally)\b[ \t]*(?:[:!,\u2013\u2014-]+[ \t]*)?", re.I)
+ACCUSE = re.compile(r"\b(faked?|faking|lie[ds]?|lying|fraud\w*|st[oe]le|steal\w*|scam\w*|cheat\w*|brib\w*|embezzl\w*)\b", re.I)
+ATTRIBUTED = re.compile(r"\b(says?|said|claims?|claimed|admits?|admitted|reported\w*|accus\w*|alleg\w*|according|lawsuit|sued|"
+                        r"suit|charges?|charged|denies|denied|recalls?|recalled|reveals?|revealed|told|tells|joked?)\b", re.I)
+
+
+def fix_past_tense(p):
+    """Takes 'just', 'now', 'today', 'breaking'... out of a facts post's headline and first caption line."""
+    for k in ("headline", "subtext"):
+        if p.get(k):
+            new = re.sub(r"\s{2,}", " ", NOW_WORDS.sub("", p[k])).strip()
+            if new != p[k]:
+                print(f"[main] facts post: '{p[k][:60]}' -> '{new[:60]}' (past, not today's news)")
+                p[k] = new
+    first, _, rest = p.get("caption", "").partition("\n")
+    p["caption"] = re.sub(r"\s{2,}", " ", NOW_WORDS.sub("", first)).strip() + ("\n" + rest if rest else "")
+
+
+def accuses(p):
+    """True when the headline states wrongdoing as fact, with nobody saying it ('faked' without 'admits'...)."""
+    h = p.get("headline", "").replace("*", "")
+    return bool(ACCUSE.search(h)) and not ATTRIBUTED.search(h)
+
+
 SPARE_HOURS, SPARE_MAX = 30, 6
 
 
@@ -818,6 +844,11 @@ def main():
                     weak.append((score, p))
                     continue
             words = p["headline"] + " " + p["caption"] + " " + str(p.get("voiceover", ""))
+            if norm(p.get("topic", "")).endswith(" facts"):  # encyclopedia facts are the PAST, never 'just' news
+                fix_past_tense(p)
+            if accuses(p):
+                print(f"[main] skipping {p['key']}: states wrongdoing as fact ('{p['headline'][:60]}')")
+                continue
             if p["key"] in done_keys or BLOCK_WORDS.search(p["headline"] + " " + p["caption"]) or RISKY.search(words):
                 print(f"[main] skipping {p['key']}")
                 continue
