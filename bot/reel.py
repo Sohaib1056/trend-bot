@@ -830,8 +830,8 @@ def _frames(post, scenes, exe, duration, chunks, follow_at):
     header = _header_layer(post)
 
     banner = _follow_banner()
-    label = _follow_label(post)
-    stars = _stars_label(post) if config.STARS_ON else None
+    label = _follow_label(post) if config.ON_SCREEN_ASKS else None  # owner, 12-11: off
+    stars = _stars_label(post) if config.STARS_ON and config.ON_SCREEN_ASKS else None
     sub_font = _font("bold", 86)
     bar = _hgradient(RW, 10, [PINK, ORANGE, YELLOW]).convert("RGBA")
     total = sum(n for _, _, n in scenes)
@@ -857,7 +857,7 @@ def _frames(post, scenes, exe, duration, chunks, follow_at):
         frame = base.convert("RGBA")
         frame.alpha_composite(shade)
         frame.alpha_composite(header)
-        if t < LABELS_UNTIL:  # small follow + Stars labels from the first frame, fading out at 3 s
+        if label is not None and t < LABELS_UNTIL:  # small follow + Stars labels, fading out at 3 s (off since 12-11)
             fade = _ease(min(1.0, (LABELS_UNTIL - t) / 0.3))
             frame.alpha_composite(_with_alpha(label, fade))
             if stars is not None:

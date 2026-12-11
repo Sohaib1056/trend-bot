@@ -387,6 +387,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   wrongdoing as fact ("Elon Musk faked supercomputer..."). Prompt rules added (past tense with the year; wrongdoing
   only attributed), `main.fix_past_tense` strips just/now/today/breaking from facts posts, `main.accuses` skips a
   headline that states wrongdoing with nobody saying it.
+- **12-11 (owner)**: no "+ Follow" / "Send Stars" labels on Reels and no Stars pill on photos (`config.ON_SCREEN_ASKS`,
+  default false). Captions: the follow line only in 2 of 7 posts a day and the Stars line in 1 other post, rotating
+  slots by New York date (`growth.ask_slots`), so Facebook does not see the same ask in every caption.
 
 ## 9. Known gotchas (for whoever edits the code)
 

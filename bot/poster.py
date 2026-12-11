@@ -921,7 +921,7 @@ def make_poster(post, path, photo=None, template=None):
         name = "card"
     print(f"[poster] template: {name}")
     img = PHOTO_TEMPLATES[name](post, photo, theme)
-    if config.STARS_ON and name == "card":  # the other templates have a footer in that corner
+    if config.STARS_ON and config.ON_SCREEN_ASKS and name == "card":  # (off since 12-11, owner)
         img = _stars_badge(img.convert("RGBA"))
     if config.GIVEAWAY_ON and name == "card":  # top-right of the white panel, level with the category label
         d = ImageDraw.Draw(img)

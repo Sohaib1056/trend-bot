@@ -8,7 +8,7 @@ post_threads - cross-post to Threads (needs THREADS_USER_ID + THREADS_TOKEN secr
 import os
 import time
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -45,6 +45,19 @@ COMMENT_GIVEAWAY = [
 # which slots (UTC) carry the extra lines: giveaway in 3 of 7 posts (incl. the 3:05 PM ET one with the link),
 # Stars in 2, the giveaway comment in 2; the rest stay plain
 GIVEAWAY_SLOTS, STARS_SLOTS, COMMENT_SLOTS = {20, 23, 2}, {22, 4}, {0, 5}
+
+
+def ask_slots(now=None):
+    """Owner, 12-11: the follow line and the Stars line only SOMETIMES, so Facebook does not see the same ask in
+    every caption: the follow line in 2 of the 7 posts a day, the Stars line in 1 other post, different slots every
+    day (by the New York date)."""
+    now = now or datetime.now(timezone.utc)
+    slots = sorted(config.POST_SLOTS_UTC) or [0]
+    day = (now - timedelta(hours=5)).timetuple().tm_yday
+    follow = {slots[(day * 3) % len(slots)], slots[(day * 3 + 3) % len(slots)]}
+    stars = next(h for k in range(len(slots)) if (h := slots[(day * 3 + 5 + k) % len(slots)]) not in follow) \
+        if len(slots) > 2 else None
+    return follow, stars
 
 
 def pick(lines, slot_hour):

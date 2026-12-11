@@ -867,7 +867,9 @@ def main():
         tags = [h for h in p["hashtags"] if h.lower() != "hypeatlas"]
         now_slot = current_slot(datetime.now(timezone.utc))
         hour = now_slot.hour if now_slot else None
-        follow_line, part = growth.pick(growth.FOLLOW_LINES, hour), 0
+        follow_hours, stars_hour = growth.ask_slots()
+        # owner, 12-11: the follow line only in 2 posts a day (hour None = a test run between slots: shown)
+        follow_line, part = (growth.pick(growth.FOLLOW_LINES, hour) if hour is None or hour in follow_hours else ""), 0
         if life_key and facts_topic and norm(p.get("topic", "")) == facts_topic:
             # a numbered series: people follow so they don't miss the next part (owner, 11-11: 10k followers)
             part = 1 + sum(1 for r in state["posted"] if r.get("life") and not r.get("dry_run"))
@@ -883,11 +885,16 @@ def main():
             link = (f"rules here: {config.GIVEAWAY_URL}" if hour == min(config.STAR_SLOTS_UTC)
                     else "see the pinned event on our Page")
             follow_line += "\n" + growth.pick(growth.GIVEAWAY_LINES, hour).format(link=link)
-        if config.STARS_ON and not recovering(state) and (part or hour in growth.STARS_SLOTS):
-            # Stars are real money: a friendly ask in 2 posts a day (and the life series), never the same words
+        if config.STARS_ON and not recovering(state) and (part or hour == stars_hour):
+            # Stars are real money: a friendly ask in 1 post a day (owner, 12-11; and the life series), never the
+            # same words
             follow_line += ("\n⭐ Enjoying Elon's Life series? Send Stars to support the next part!" if part
                             else "\n" + growth.pick(growth.STARS_LINES, hour))
-        caption = p["caption"].strip() + "\n\n" + follow_line + "\n\n" + " ".join("#" + h for h in tags)
+        follow_line = follow_line.strip()
+        if "#HypeAtlas" not in follow_line:  # the follow line carries the page tag; without it, add it to the tags
+            tags = tags + ["HypeAtlas"]
+        caption = p["caption"].strip() + ("\n\n" + follow_line if follow_line else "") + "\n\n" + \
+            " ".join("#" + h for h in tags)
         if p.get("_credit"):  # photo licence requires attribution; kept off the poster, in the caption
             caption += "\n\n" + p["_credit"]
         with open(img.replace(".jpg", ".txt"), "w") as f:
