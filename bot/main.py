@@ -938,12 +938,13 @@ def main():
                     raise RuntimeError("Facebook paused (posting limit cooldown)" if fb_paused(state)
                                        else "Facebook warm-up (fewer Facebook posts for a few days)")
                 record["facebook_reel"] = record["facebook"] = res["facebook"] = meta.publish_reel(video, caption)
+                meta.set_reel_cover(res["facebook"], p.get("_cover"))  # never raises
             except Exception as e:
                 print(f"[main] Facebook Reel failed: {e}")
                 record["facebook_error"] = str(e)[:300]
             if config.POST_TO_INSTAGRAM and config.IG_USER_ID:  # same Reel on Instagram
                 try:
-                    record["instagram"] = res["instagram"] = meta.post_instagram_reel(video, ig_caption)
+                    record["instagram"] = res["instagram"] = meta.post_instagram_reel(video, ig_caption, p.get("_cover"))
                     print(f"[meta] Instagram Reel posted: {record['instagram']}")
                 except Exception as e:
                     print(f"[meta] Instagram Reel failed: {e}")

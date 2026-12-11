@@ -109,4 +109,21 @@ def upload_short(video, post, caption):
         raise RuntimeError(f"YouTube upload failed: HTTP {r.status_code} {r.text[:200]}")
     vid = r.json()["id"]
     print(f"[youtube] Short posted: https://youtube.com/shorts/{vid} | {meta['title']}")
+    _set_thumbnail(token, vid, post.get("_cover"))
     return vid
+
+
+def _set_thumbnail(token, vid, cover):
+    """Owner, 12-11: the Short's cover photo (50 quota units). Needs a phone-verified channel, and YouTube may still
+    pick its own frame for Shorts; never raises, the Short is already up."""
+    if not cover or not os.path.exists(cover):
+        return
+    try:
+        with open(cover, "rb") as f:
+            r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", timeout=60,
+                              params={"videoId": vid}, data=f.read(),
+                              headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
+        print("[youtube] cover set" if r.status_code == 200 else
+              f"[youtube] cover not set: HTTP {r.status_code} {r.text[:150]}")
+    except Exception as e:
+        print(f"[youtube] cover not set: {e}")

@@ -18,7 +18,7 @@ import re
 import subprocess
 
 import requests
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 from . import config
 from .growth import FOLLOW_PROMISE
@@ -881,6 +881,90 @@ def _music():
     return random.choice(tracks) if tracks else None
 
 
+# ------------------------------------------------------------------ cover photo
+def _cover_text(post):
+    """3-5 big words for the cover (AI 'cover' field), else the headline cut to fit; *word* = yellow."""
+    text = str(post.get("cover") or "").strip() or post["headline"]
+    text = re.sub(r"[^\x00-\u024f*'\-\s]", "", text).upper().split()
+    return text[:6] if post.get("cover") else text[:14]  # the whole headline, never cut mid-sentence
+
+
+def make_cover(post, scenes, photo, path):
+    """Owner, 12-11: the picture shown before the Reel plays (feed, profile grid, YouTube), made to stop the scroll:
+    the Reel's most expressive face (judge's 'emotion' score), darker edges so the eye goes to the face, the
+    Hype Atlas header, a brand bar and 3-6 suspense words low on the picture (key words in a yellow box), inside
+    Instagram's 3:4 grid crop (y 240-1680). Returns the jpg path, or None (then each platform shows its own frame)."""
+    try:
+        pics = [(kind, item) for kind, item, _ in scenes if kind in ("face", "photo")]
+        faces = [it for k, it in pics if k == "face"]
+        if faces:  # the most striking face; ties keep the Reel's first picture
+            best = max(faces, key=lambda it: getattr(it[0], "info", {}).get("emotion", 0) or 0)
+            base = next(_face_frames(best[0], 1, best[1], (1.06, 1.06)))
+        elif pics:
+            base = next(_photo_frames(pics[0][1], 1, (1.08, 1.08, 0.5, 0.35)))
+        elif photo is not None:
+            base = next(_photo_frames(photo, 1, (1.08, 1.08, 0.5, 0.35)))
+        else:
+            return None
+        base = ImageEnhance.Brightness(base).enhance(1.04)
+        img = base.convert("RGBA")
+        # vignette: darker edges pull the eye to the face
+        mask = Image.new("L", (RW // 8, RH // 8), 0)
+        ImageDraw.Draw(mask).ellipse([-RW // 40, RH // 40, RW // 8 + RW // 40, RH // 8 - RH // 16], fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(14)).resize((RW, RH), Image.BICUBIC)
+        dark = Image.new("RGBA", (RW, RH), (0, 0, 0, 150))
+        dark.putalpha(Image.eval(mask, lambda v: int(150 * (255 - v) / 255)))
+        img.alpha_composite(dark)
+        img.alpha_composite(Image.alpha_composite(_vfade(RW, RH, 0, 330, (0, 0, 0), a0=150, a1=0, power=1),
+                                                  _vfade(RW, RH, 1080, 1640, (6, 6, 10), a1=225, power=1.1)))
+        img.alpha_composite(_header_layer(post))
+        d = ImageDraw.Draw(img)
+        words, size, on = [], 112, False
+        for w in _cover_text(post):  # *a few words* = one highlighted run, even across lines
+            start, end = w.startswith("*"), w.endswith("*") and len(w) > 1
+            words.append((w.strip("*"), on or start))
+            on = (on or start) and not end
+        while True:  # biggest size that fits in at most 3 lines
+            font = _font("bold", size)
+            space = d.textlength(" ", font=font)
+            lines, cur = [], []
+            for w in words:
+                trial = " ".join(x for x, _ in cur + [w])
+                if cur and d.textlength(trial, font=font) + 40 > RW - 2 * PAD:
+                    lines.append(cur)
+                    cur = [w]
+                else:
+                    cur.append(w)
+            lines.append(cur)
+            if len(lines) <= 3 or size <= 70:
+                break
+            size -= 6
+        lh = int(size * 1.18)
+        y = 1640 - lh * len(lines)  # text ends at 1620: below the face, inside the 3:4 grid crop
+        bar = _hgradient(180, 12, [PINK, ORANGE, YELLOW]).convert("RGBA")
+        img.alpha_composite(bar, ((RW - 180) // 2, int(y - 44)))
+        asc, desc = font.getmetrics()
+        for line in lines:
+            parts = [(w, hl) for w, hl in line if w]
+            lw = sum(d.textlength(w, font=font) for w, _ in parts) + space * (len(parts) - 1)
+            x = (RW - lw) / 2
+            for w, hl in parts:
+                ww = d.textlength(w, font=font)
+                if hl:  # key word: black on a yellow box
+                    d.rounded_rectangle([x - 14, y + asc * 0.10, x + ww + 14, y + asc + desc * 0.30], radius=14,
+                                        fill=YELLOW)
+                    d.text((x, y), w, font=font, fill=(10, 10, 14))
+                else:
+                    d.text((x, y), w, font=font, fill=WHITE, stroke_width=5, stroke_fill=(0, 0, 0))
+                x += ww + space
+            y += lh
+        img.convert("RGB").save(path, "JPEG", quality=92)
+        return path
+    except Exception as e:
+        print(f"[reel] cover failed (platforms show their own frame): {e}")
+        return None
+
+
 def make_reel(post, photo, path):
     """Renders the Reel to `path` (mp4). Returns the path, or None if rendering failed."""
     try:
@@ -965,6 +1049,7 @@ def make_reel(post, photo, path):
             raise RuntimeError(f"ffmpeg exit code {proc.returncode}")
         print(f"[reel] rendered {os.path.basename(path)}, {duration:.0f}s, {'voice + ' if vsecs else ''}"
               f"{'music: ' + os.path.basename(track) if track else 'no music'}")
+        post["_cover"] = make_cover(post, scenes, photo, path.replace(".mp4", "-cover.jpg"))
         return path
     except Exception as e:
         print(f"[reel] failed: {e}")

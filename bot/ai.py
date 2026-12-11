@@ -85,6 +85,7 @@ Return JSON exactly in this shape:
   "share_groups": ["2-3 short Facebook group search terms where fans of this exact topic hang out, e.g. 'Manchester City fans', 'Premier League fans'"],
   "headline": "6-10 words in normal sentence case (NOT all caps). It is the poster title and the Reel title, so on its own it must say what happened and make people stop scrolling; written like the big viral news pages (Pubity, Pop Base). Use the PERSONALITY + MONEY + CLASH formula: lead with the famous person's name (not the company), then the most dramatic true angle - a big dollar figure, a rivalry or clash (X vs Y, slams, fires back, warns), a shock move or a surprising statement - and leave a little curiosity while still saying what happened (never invent or exaggerate). No emoji. Wrap the 1-3 most striking words in *asterisks* for a highlighter, e.g. 'Elon Musk just *fired back* at Sam Altman over OpenAI', 'Jensen Huang's fortune *jumps $20 billion* in one day'",
   "subtext": "max 14 words, one supporting line for the poster with the key fact",
+  "cover": "the Reel's cover photo text, 3-6 words in ALL CAPS that create SUSPENSE so people stop and open the Reel: tease the most surprising TRUE detail but keep the answer for the Reel (a curiosity gap), always with a real name, number or thing from the story, e.g. 'ELON'S *$10 BILLION* MISTAKE?', 'TESLA OWNERS WON'T LIKE *THIS*', 'HE SAID *WHAT* ABOUT NASA?', 'SPACEX JUST BROKE *THIS* RECORD'. Never false, never a promise the Reel does not keep, never empty bait like 'YOU WON'T BELIEVE IT' (Facebook cuts the reach of misleading covers). Wrap the 1-2 key words in *asterisks*, no emoji",
   "wiki_title": "exact English Wikipedia article title of the ONE main famous PERSON in the story (e.g. 'Sam Altman', 'Jensen Huang', 'Donald Trump'). If the story is about a company or product, use its famous leader ONLY if the snippets name them. Empty string only if no famous person is involved. Stories with a famous face do much better, so prefer them.",
   "image_prompt": "one vivid sentence describing a professional, photorealistic, high-contrast scene that explains the story at a glance - its actual subject matter (its sport, venue, objects, setting - e.g. tennis upset -> a tennis racket on a clay court under stadium lights; TV casting news -> a film set with a director's chair and cameras), with the main subject large in the upper half of the frame (no text, no real person's face, no logos)",
   "template": "one of viral, breaking, frame (viral = celebrity/entertainment/viral moments, breaking = news/sports/events, frame = tech/lifestyle/products)",
@@ -349,7 +350,23 @@ def write_posts(candidates, already_posted, n, performance="", special=""):
     raise RuntimeError("AI could not write any post.")
 
 
+_EMOTION = {"last": None}
+
+
 def judge_image(img, headline, broll=False):
+    """Judge a photo (see _judge_image). Also keeps how expressive the person's face is in img.info["emotion"]
+    (0-10, from the same answer, no extra call), so the Reel cover can take the most striking face."""
+    _EMOTION["last"] = None
+    res = _judge_image(img, headline, broll)
+    if res is not None and _EMOTION["last"] is not None:
+        try:
+            img.info["emotion"] = _EMOTION["last"]
+        except Exception:
+            pass
+    return res
+
+
+def _judge_image(img, headline, broll=False):
     """Ask Gemini (vision) how well a background photo fits the headline and how good it looks.
     broll=True: a stock video frame used as B-roll, judged on theme and mood, not on showing the exact story.
     Returns (relevance 0-10, quality 0-10, face_y 0-1 or None), or None if no judge is available."""
@@ -374,7 +391,9 @@ def judge_image(img, headline, broll=False):
               "quality: 0-10, is it sharp, well lit, professional and eye-catching (not blurry, dull, amateur or cluttered)?\n"
               "face_y: vertical position of the centre of the main person's face, from 0.0 (top edge of the photo) "
               "to 1.0 (bottom edge), or -1 if no face is clearly visible.\n"
-              'Reply JSON only: {"relevance": n, "quality": n, "face_y": n, "why": "few words"}')
+              "emotion: 0-10, how strong and readable the main person's facial expression is (surprise, anger, big "
+              "smile, intense stare = high; neutral, eyes closed, face tiny or turned away = low; 0 if no face).\n"
+              'Reply JSON only: {"relevance": n, "quality": n, "face_y": n, "emotion": n, "why": "few words"}')
     b64 = base64.b64encode(buf.getvalue()).decode()
     for m in (_gemini_models()[:2] if config.GEMINI_API_KEY else []):
         if _GEMINI["down"]:
@@ -417,6 +436,10 @@ def _score(data):
         data = data[0]
     print(f"[judge] relevance {data.get('relevance')}/10, quality {data.get('quality')}/10, "
           f"face {data.get('face_y')} - {data.get('why', '')}")
+    try:
+        _EMOTION["last"] = float(data.get("emotion"))
+    except (TypeError, ValueError):
+        pass
     try:
         face = float(data.get("face_y"))
         face = face if 0 <= face <= 1 else None

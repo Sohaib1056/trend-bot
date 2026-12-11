@@ -1,4 +1,5 @@
 """Upload posts to a Facebook Page and Instagram via Meta's official Graph API."""
+import os
 import time
 
 import requests
@@ -98,6 +99,14 @@ def photo_public_url(photo_id):
 
 def _ig_wait_publish(creation_id, what, tries=20, gap=5):
     """Wait until Instagram has processed a media container, then publish it. Returns media id."""
+    _ig_wait(creation_id, tries, gap)
+    r = requests.post(_url(f"{config.IG_USER_ID}/media_publish"),
+                      data={"creation_id": creation_id, "access_token": config.FB_PAGE_TOKEN}, timeout=60)
+    return _check(r, f"Instagram {what} publish")["id"]
+
+
+def _ig_wait(creation_id, tries=20, gap=5):
+    """Wait until Instagram has processed a media container (raises on a processing error)."""
     for _ in range(tries):
         s = requests.get(_url(creation_id), timeout=30,
                          params={"fields": "status_code,status", "access_token": config.FB_PAGE_TOKEN}).json()
@@ -107,9 +116,6 @@ def _ig_wait_publish(creation_id, what, tries=20, gap=5):
         if status == "ERROR":
             raise RuntimeError(f"Instagram processing error: {s}")
         time.sleep(gap)
-    r = requests.post(_url(f"{config.IG_USER_ID}/media_publish"),
-                      data={"creation_id": creation_id, "access_token": config.FB_PAGE_TOKEN}, timeout=60)
-    return _check(r, f"Instagram {what} publish")["id"]
 
 
 def _ig_publish(data, what, tries=20, gap=5):
@@ -123,20 +129,43 @@ def post_instagram(image_url, caption):
     return _ig_publish({"image_url": image_url, "caption": caption}, "photo")
 
 
-def post_instagram_reel(video_path, caption):
+def post_instagram_reel(video_path, caption, cover=None):
     """The same Reel on Instagram, uploaded straight from the file (Instagram could not fetch the Facebook copy);
-    also shown in the profile grid."""
-    r = requests.post(_url(f"{config.IG_USER_ID}/media"), timeout=60, data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
-        "access_token": config.FB_PAGE_TOKEN})
-    creation_id = _check(r, "Instagram Reel container")["id"]
-    with open(video_path, "rb") as f:
-        body = f.read()
-    r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{config.GRAPH_VERSION}/{creation_id}", data=body,
-                      timeout=300, headers={"Authorization": f"OAuth {config.FB_PAGE_TOKEN}", "offset": "0",
-                                            "file_size": str(len(body))})
-    _check(r, "Instagram Reel upload")
-    return _ig_wait_publish(creation_id, "Reel", tries=40, gap=8)
+    also shown in the profile grid. cover: jpg shown before it plays (owner, 12-11); if anything about the cover
+    fails, the Reel goes up without it (never lost because of the cover)."""
+    cover_url = None
+    if cover and os.path.exists(cover):
+        try:
+            cover_url = photo_public_url(upload_hidden_facebook_photo(cover))
+        except Exception as e:
+            print(f"[meta] Instagram cover upload failed -> Reel without cover: {e}")
+
+    def container(cover_url):
+        data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
+                "access_token": config.FB_PAGE_TOKEN}
+        if cover_url:
+            data["cover_url"] = cover_url
+        r = requests.post(_url(f"{config.IG_USER_ID}/media"), timeout=60, data=data)
+        creation_id = _check(r, "Instagram Reel container")["id"]
+        with open(video_path, "rb") as f:
+            body = f.read()
+        r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{config.GRAPH_VERSION}/{creation_id}",
+                          data=body, timeout=300, headers={"Authorization": f"OAuth {config.FB_PAGE_TOKEN}",
+                                                           "offset": "0", "file_size": str(len(body))})
+        _check(r, "Instagram Reel upload")
+        _ig_wait(creation_id, tries=40, gap=8)
+        return creation_id
+
+    try:
+        creation_id = container(cover_url)
+    except Exception as e:
+        if not cover_url:
+            raise
+        print(f"[meta] Instagram Reel with cover failed -> again without the cover: {e}")
+        creation_id = container(None)
+    r = requests.post(_url(f"{config.IG_USER_ID}/media_publish"),
+                      data={"creation_id": creation_id, "access_token": config.FB_PAGE_TOKEN}, timeout=60)
+    return _check(r, "Instagram Reel publish")["id"]
 
 
 def video_source(video_id):
@@ -148,6 +177,27 @@ def video_source(video_id):
             return src
         time.sleep(10)
     return None
+
+
+def set_reel_cover(video_id, cover):
+    """Facebook: the cover photo of a posted Reel (owner, 12-11). Never raises: without it Facebook shows its own
+    frame, as before."""
+    if not cover or not os.path.exists(cover):
+        return False
+    for attempt in range(2):
+        try:
+            with open(cover, "rb") as f:
+                r = requests.post(_url(f"{video_id}/thumbnails"), timeout=60,
+                                  data={"is_preferred": "true", "access_token": config.FB_PAGE_TOKEN},
+                                  files={"source": ("cover.jpg", f, "image/jpeg")})
+            _check(r, "Facebook Reel cover")
+            print("[meta] Facebook Reel cover set")
+            return True
+        except Exception as e:
+            print(f"[meta] Facebook Reel cover not set (try {attempt + 1}): {str(e)[:200]}")
+            if attempt == 0:
+                time.sleep(20)  # the video may still be processing
+    return False
 
 
 def publish_reel(video_path, caption):

@@ -399,6 +399,12 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
     (`growth.follow_line`). Reel voice ends "Follow or subscribe to Hype Atlas for …" (one voice for all 3 platforms).
   - Trending slots 23 and 4 UTC (6:05 PM, 11:05 PM ET) until 2026-12-19 05:00 UTC: the world's biggest safe story,
     about anyone (no money/tech-only filter any more); records get `"trend": true` to compare with the Elon Reels.
+- **12-11 (owner) Reel cover photo**: `reel.make_cover` = the Reel's first picture + header + 3-5 big words (AI `cover`
+  field, *word* = yellow), text bottom at y 1560 so Instagram's 3:4 grid crop keeps it. Instagram `cover_url` (retried
+  without the cover if it fails), Facebook `/{video}/thumbnails`, YouTube `thumbnails.set`; every cover step is optional
+  and never stops a post.
+  Suspense version (owner): AI `cover` = a true curiosity-gap tease with a real name/number; the judge also scores
+  `emotion` (kept in `img.info`), the cover uses the most expressive face; vignette, brand bar, key words in a yellow box.
 
 ## 9. Known gotchas (for whoever edits the code)
 
