@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-11 02:07 UTC_
+_Updated 2026-12-11 04:06 UTC_
 
 ```
 Based on the last 248 posts on this page:
-Best categories: CELEBRITY (1621.5), TECH (866.7), BUSINESS (834.7)
+Best categories: CELEBRITY (1621.5), TECH (860.5), BUSINESS (834.7)
 Weakest categories: VIRAL (413.5), SPORTS (74.8)
-Format: reel (851.9, 181 posts), photo (556.7, 67 posts)
-Best posting slots (UTC): 21:00 (1499.9), 02:00 (1109.9), 19:00 (1091.8)
-Best faces on this page (avg views per post): Elon Musk 2416 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.8 s on average
-Instagram last 7 days, per post: views 143, likes 19, comments 6, shares 3, saved 1
-YouTube Shorts last 7 days: 151 views per Short (23 Shorts)
+Format: reel (835.7, 181 posts), photo (557.7, 67 posts)
+Best posting slots (UTC): 21:00 (1499.9), 02:00 (1076.4), 22:00 (1047.7)
+Best faces on this page (avg views per post): Elon Musk 2385 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.6 s on average
+Instagram last 7 days, per post: views 145, likes 19, comments 6, shares 3, saved 1
+YouTube Shorts last 7 days: 149 views per Short (24 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,8 +19,9 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 0 | 1 | 1 | 0 |  | 0/0/1/0/0 |  | 5.0 |
-| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 42 | 1 | 0 | 0 | 7.6 | 40/5/2/0/0 | 5 | 10.4 |
+| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 122 | 5 | 2 | 0 | 5.9 | 38/5/5/1/0 | 7 | 40.4 |
+| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 162 | 11 | 5 | 1 |  | 27/3/3/0/0 |  | 72.4 |
+| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 302 | 8 | 3 | 0 | 6.7 | 171/20/4/0/0 | 112 | 85.4 |
 | 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 312 | 16 | 1 | 0 | 8.2 | 41/4/1/7/0 | 218 | 97.4 |
 | 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 384 | 10 | 0 | 0 | 6.0 | 200/28/6/1/4 | 45 | 96.8 |
 | 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 614 | 49 | 6 | 3 |  | 47/8/3/0/0 |  | 244.8 |
@@ -46,7 +47,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1585 | 76 | 19 | 0 | 9.7 | 175/15/4/0/1 | 279 | 526.0 |
 | 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1179 | 81 | 35 | 0 | 11.2 | 172/23/13/7/2 | 5 | 502.8 |
 | 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1188 | 57 | 23 | 0 | 10.3 | 159/14/6/1/0 | 239 | 420.6 |
-| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1264 | 72 | 35 | 0 | 11.4 | 176/24/8/1/2 | 305 | 501.8 |
+| 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1267 | 72 | 35 | 0 | 11.4 | 176/24/8/1/2 | 305 | 502.4 |
 | 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2281 | 58 | 23 | 0 | 18.2 | 238/29/6/0/1 | 9 | 641.2 |
 | 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1443 | 51 | 12 | 0 | 14.0 | 149/15/5/2/1 | 313 | 426.6 |
 | 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2371 | 225 | 37 | 0 | 13.7 | 185/20/10/27/1 | 15 | 1035.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 676 | 14 | 7 | 0 | 10.3 | 53/6/4/0/0 |  | 184.2 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1721 | 16 | 8 | 0 | 9.2 | 180/21/4/3/0 |  | 400.2 |
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 757 | 56 | 31 | 12 |  | 64/10/3/5/0 |  | 362.4 |
-| 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 915 | 29 | 16 | 0 |  |  |  | 289.0 |
