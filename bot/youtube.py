@@ -37,20 +37,29 @@ def _clean(text, limit):
     return text[:limit].rstrip()
 
 
+SUB_LINES = [  # owner, 12-11: YouTube says SUBSCRIBE (not follow), in a different wording each Short
+    "Subscribe to Hype Atlas for daily trending news.",
+    "Subscribe so you never miss the stories everyone is talking about.",
+    "New Shorts every day: subscribe to Hype Atlas.",
+]
+
+
 def metadata(post, caption):
-    """YouTube title, description and tags written for YouTube search and the Shorts feed (US audience)."""
+    """YouTube title, description and tags written for YouTube search and the Shorts feed (US audience).
+    Owner, 12-11: the main keyword first in the title (no hashtags in it), the keyword again in the first line of the
+    description, a subscribe line, then 3 hashtags (YouTube shows them above the title)."""
     head = post["headline"].replace("*", "")
-    prompt = ("You upload YouTube Shorts for a channel with daily Elon Musk news (SpaceX, Tesla, X, Neuralink, xAI) "
-              "for a US audience. Write the YouTube metadata for this Short.\n"
+    prompt = ("You upload YouTube Shorts for Hype Atlas, a daily trending-news channel (Elon Musk, tech, money, "
+              "celebrities, the stories everyone is talking about) for a US audience. Write the YouTube metadata.\n"
               f"Headline: {head}\nNarration: {post.get('voiceover', '')}\nFacebook caption: {post.get('caption', '')[:600]}\n\n"
               "Rules: use ONLY the facts above; words people type into YouTube search (names, products, the event).\n"
-              "- title: max 70 characters, starts with the most searched name or keyword, says what happened, curious "
-              "but true, no clickbait lies, ends with ' #Shorts'.\n"
-              "- description: 2-3 short sentences with the main keywords, then one line 'Subscribe for daily Elon "
-              "Musk news.', then 3-5 hashtags (e.g. #ElonMusk #Tesla #SpaceX).\n"
+              "- title: max 70 characters, STARTS with the most searched name or keyword, says what happened, curious "
+              "but true, no clickbait lies, NO hashtags.\n"
+              "- summary: 1-2 short sentences; the first repeats the main keyword and says what happened.\n"
+              "- hashtags: exactly 3, no #, most searched first (e.g. 'ElonMusk', 'Tesla', 'Cybertruck').\n"
               "- tags: 10-15 search keywords and phrases, lowercase, no #, e.g. 'elon musk', 'tesla news', "
               "'spacex starship'.\n"
-              'Reply JSON only: {"title": "...", "description": "...", "tags": ["...", "..."]}')
+              'Reply JSON only: {"title": "...", "summary": "...", "hashtags": ["...", "...", "..."], "tags": ["...", "..."]}')
     data = {}
     for engine in (ai._light, ai._groq):  # never Gemini: its small daily quota is kept for the posts
         try:
@@ -60,10 +69,13 @@ def metadata(post, caption):
         except Exception as e:
             print(f"[youtube] metadata AI failed ({getattr(engine, '__name__', 'ai')}): {str(e)[:120]}")
         data = {}
-    title = _clean(data.get("title") or head, 100)
-    if "#shorts" not in title.lower():
-        title = _clean(title[:91] + " #Shorts", 100)
-    desc = _clean(data.get("description") or f"{head}\n\nSubscribe for daily Elon Musk news.\n#ElonMusk #Tesla #SpaceX", 4000)
+    title = _clean(re.sub(r"\s*#\w+", "", str(data.get("title") or head)), 100) or _clean(head, 100)
+    tags3 = [re.sub(r"[^\w]", "", str(h)) for h in (data.get("hashtags") or post.get("hashtags") or [])]
+    tags3 = [h for h in tags3 if h][:3] or ["ElonMusk", "TrendingNews", "Shorts"]
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    sub = SUB_LINES[(now.timetuple().tm_yday * 7 + now.hour) % len(SUB_LINES)]
+    desc = _clean(f"{data.get('summary') or head}\n\n{sub}\n\n" + " ".join("#" + h for h in tags3), 4000)
     credits = [c for c in [post.get("_credit")] + list(post.get("_reel_credits") or []) if c]
     if credits:  # free-licence photos need attribution
         desc += "\n\nPhotos: " + "; ".join(c.replace("📷 Photo: ", "") for c in credits)

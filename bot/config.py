@@ -50,8 +50,10 @@ STAR_SLOTS_UTC = {int(h) for h in (os.getenv("STAR_SLOTS", "") or "20,22").split
 # "trending" slots: the hottest MONEY / TECH topic, whoever it is about (e.g. TREND_SLOTS=4 = 11 PM New York).
 # Owner, 11-11: a 7-day test in the weakest Reel slot (11:05 PM ET, median 584 views on Elon), compared with that
 # slot's Elon history; after TREND_UNTIL it is an Elon slot again.
-TREND_UNTIL = datetime.fromisoformat(os.getenv("TREND_UNTIL", "") or "2026-11-19T05:00+00:00")
-TREND_SLOTS_UTC = {int(h) for h in (os.getenv("TREND_SLOTS", "") or "4").split(",") if h.strip().isdigit()}
+# Owner, 12-11: 2 of the 7 posts a day = the day's biggest story the whole world is watching (anyone, not only
+# Elon): 6:05 PM and 11:05 PM New York, a 1-week test through Dec 18 ET, then compared with the Elon Reels.
+TREND_UNTIL = datetime.fromisoformat(os.getenv("TREND_UNTIL", "") or "2026-12-19T05:00+00:00")
+TREND_SLOTS_UTC = {int(h) for h in (os.getenv("TREND_SLOTS", "") or "23,4").split(",") if h.strip().isdigit()}
 if datetime.now(TREND_UNTIL.tzinfo) >= TREND_UNTIL:
     TREND_SLOTS_UTC = set()
 # Elon LIFE-STORY Reel slots (owner, 11-11): one dramatic chapter of the star's life per day, never repeated

@@ -562,20 +562,19 @@ def main():
         star_slots |= set(config.POST_SLOTS_UTC)
     star_slots -= config.TREND_SLOTS_UTC  # trending slots are about whatever is hottest, not the star
     if slot_now is not None and slot_now.hour in config.TREND_SLOTS_UTC:
-        # money & tech only (what this page's audience watches most); the topic buzzing on the most platforms
-        # (X, Reddit, Google, Wikipedia) first, then the biggest search traffic
-        money_tech = [c for c in candidates
-                      if MONEY_TECH.search(c["topic"] + " " + " ".join(n["title"] for n in c["news"][:3]))]
-        if money_tech:
-            candidates = sorted(money_tech, key=lambda c: (-len(c.get("trends") or []), -c["power"]))
-            special = ("TRENDING SLOT: this post MUST be about the single HOTTEST MONEY or TECH topic right now (stocks, "
-                       "big money, companies, AI, gadgets, space, cars) - the one trending on the most platforms (X, "
-                       "Reddit, Google, Wikipedia) that a US audience most wants to see. Topics are listed hottest "
-                       "first; take the top one unless it is unsafe, political or has no famous person or real image. "
-                       "It does NOT have to be about the page's usual star.\n\n")
-            print(f"[main] trending slot {slot_now:%H}:00 UTC -> hottest money/tech topic: {candidates[0]['topic'][:60]}")
-        else:  # nothing hot about money or tech: the slot stays an Elon slot
-            print(f"[main] trending slot {slot_now:%H}:00 UTC: no money/tech topic -> star post instead")
+        # owner, 12-11: the day's biggest story the WHOLE WORLD is watching, about anyone (not only money/tech): the
+        # topic buzzing on the most platforms (X, Reddit, Google, Wikipedia) first, then the biggest search traffic
+        # across the US, UK, Canada and Australia; the safety filters above already dropped deaths, crime, war...
+        if candidates:
+            candidates = sorted(candidates, key=lambda c: (-len(c.get("trends") or []), -c["power"]))
+            special = ("TRENDING SLOT: this post MUST be about the single BIGGEST story the whole world is talking "
+                       "about and watching right now - any famous person, celebrity, athlete, creator, tech, money or "
+                       "entertainment - the one trending on the most platforms (X, Reddit, Google, Wikipedia) and in "
+                       "the most countries. Topics are listed hottest first; take the top one unless it is unsafe, "
+                       "political or has no famous person or real image. It does NOT have to be about Elon Musk.\n\n")
+            print(f"[main] trending slot {slot_now:%H}:00 UTC -> the world's top story: {candidates[0]['topic'][:60]}")
+        else:  # nothing safe is trending: the slot stays an Elon slot
+            print(f"[main] trending slot {slot_now:%H}:00 UTC: no safe trending topic -> star post instead")
             star_slots.add(slot_now.hour)
     if (all_star or choose_format(state) == "reel") and slot_now is not None and slot_now.hour in star_slots:
         # the page's best slot always gets a Reel about its best-performing face: fresh news, else facts & stats
@@ -869,7 +868,8 @@ def main():
         hour = now_slot.hour if now_slot else None
         follow_hours, stars_hour = growth.ask_slots()
         # owner, 12-11: the follow line only in 2 posts a day (hour None = a test run between slots: shown)
-        follow_line, part = (growth.pick(growth.FOLLOW_LINES, hour) if hour is None or hour in follow_hours else ""), 0
+        follow_line, part = (growth.follow_line(hour, p.get("wiki_title", "")) if hour is None or hour in follow_hours
+                             else ""), 0
         if life_key and facts_topic and norm(p.get("topic", "")) == facts_topic:
             # a numbered series: people follow so they don't miss the next part (owner, 11-11: 10k followers)
             part = 1 + sum(1 for r in state["posted"] if r.get("life") and not r.get("dry_run"))
@@ -891,12 +891,15 @@ def main():
             follow_line += ("\n⭐ Enjoying Elon's Life series? Send Stars to support the next part!" if part
                             else "\n" + growth.pick(growth.STARS_LINES, hour))
         follow_line = follow_line.strip()
-        if "#HypeAtlas" not in follow_line:  # the follow line carries the page tag; without it, add it to the tags
-            tags = tags + ["HypeAtlas"]
+        # owner, 12-11: each platform its own way. Facebook: 4 hashtags (owner: 3-5; Instagram-style stacks of 10-15
+        # cut reach there); the page tag rides in the follow line, else it is one of the 4
+        fb_tags = tags[:4] if "#HypeAtlas" in follow_line else tags[:3] + ["HypeAtlas"]  # owner: 3-5 in all
         caption = p["caption"].strip() + ("\n\n" + follow_line if follow_line else "") + "\n\n" + \
-            " ".join("#" + h for h in tags)
+            " ".join("#" + h for h in fb_tags)
+        ig_caption = growth.ig_caption(p["caption"], follow_line, tags)  # Instagram: max 5 hashtags, @handle
         if p.get("_credit"):  # photo licence requires attribution; kept off the poster, in the caption
             caption += "\n\n" + p["_credit"]
+            ig_caption += "\n\n" + p["_credit"]
         with open(img.replace(".jpg", ".txt"), "w") as f:
             f.write(caption)
         print(f"\n--- POST: {p['headline']}\n{caption}\nimage: {img}\n")
@@ -908,6 +911,8 @@ def main():
                   "share_groups": p.get("share_groups", [])[:3],
                   "time": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                   "hook": hook, "first_comment": p.get("first_comment", "")[:200]}  # what the page learns from
+        if slot and slot.hour in config.TREND_SLOTS_UTC:  # 12-11 test: world's-top-story slots vs Elon slots
+            record["trend"] = True
         if life_key and facts_topic and norm(p.get("topic", "")) == facts_topic:
             record["life"], record["life_part"] = life_key, part  # this chapter is told: the next slot takes another
         if config.DRY_RUN:
@@ -920,6 +925,7 @@ def main():
         record["format"] = "reel" if video and fmt == "reel" else ("both" if video and fmt == "both" else "photo")
         if video and p.get("_reel_credits"):  # extra photos used in the Reel need attribution too
             caption += "\n📷 Also: " + "; ".join(p["_reel_credits"])
+            ig_caption += "\n📷 Also: " + "; ".join(p["_reel_credits"])
         print(f"[main] format: {record['format']}")
         res = {}
         if config.DRY_RUN:
@@ -937,7 +943,7 @@ def main():
                 record["facebook_error"] = str(e)[:300]
             if config.POST_TO_INSTAGRAM and config.IG_USER_ID:  # same Reel on Instagram
                 try:
-                    record["instagram"] = res["instagram"] = meta.post_instagram_reel(video, caption)
+                    record["instagram"] = res["instagram"] = meta.post_instagram_reel(video, ig_caption)
                     print(f"[meta] Instagram Reel posted: {record['instagram']}")
                 except Exception as e:
                     print(f"[meta] Instagram Reel failed: {e}")
@@ -950,10 +956,10 @@ def main():
             if not res:  # the Reel went nowhere -> fall back to the photo post
                 print("[main] Reel failed on every platform -> posting the photo instead")
                 record["format"] = "photo"
-                res = meta.publish(img, caption)
+                res = meta.publish(img, caption, ig_caption)
                 record.update(res)
         else:
-            res = meta.publish(img, caption)
+            res = meta.publish(img, caption, ig_caption)
             record.update(res)
             if record["format"] == "both":
                 try:

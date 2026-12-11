@@ -390,6 +390,15 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
 - **12-11 (owner)**: no "+ Follow" / "Send Stars" labels on Reels and no Stars pill on photos (`config.ON_SCREEN_ASKS`,
   default false). Captions: the follow line only in 2 of 7 posts a day and the Stars line in 1 other post, rotating
   slots by New York date (`growth.ask_slots`), so Facebook does not see the same ask in every caption.
+- **12-11 (owner) per-platform captions + trending slots**:
+  - Facebook: 4 hashtags (owner: 3-5). Instagram: own caption (`growth.ig_caption`), max 5 hashtags (Instagram's
+    limit since Dec 2025), "Follow @hypeatlas2026". YouTube: keyword first in the title, no hashtags in it; summary,
+    a rotating "Subscribe…" line (`youtube.SUB_LINES`) and 3 hashtags in the description.
+  - AI hashtags: 5-8, most searched first, one word trending today only when it is part of the story.
+  - The page is a trending-news channel: `FOLLOW_PROMISE` = "daily trending news"; Elon wordings only on Elon posts
+    (`growth.follow_line`). Reel voice ends "Follow or subscribe to Hype Atlas for …" (one voice for all 3 platforms).
+  - Trending slots 23 and 4 UTC (6:05 PM, 11:05 PM ET) until 2026-12-19 05:00 UTC: the world's biggest safe story,
+    about anyone (no money/tech-only filter any more); records get `"trend": true` to compare with the Elon Reels.
 
 ## 9. Known gotchas (for whoever edits the code)
 

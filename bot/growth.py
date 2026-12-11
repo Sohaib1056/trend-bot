@@ -6,6 +6,7 @@ daily_todo   - once a day, a GitHub issue (GitHub e-mails it to you) with 5-minu
 post_threads - cross-post to Threads (needs THREADS_USER_ID + THREADS_TOKEN secrets).
 """
 import os
+import re
 import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -14,20 +15,31 @@ import requests
 
 from . import config
 
-# the reason to follow, the same promise everywhere (caption, voice, Reel label and end banner). People follow a
-# page for one clear thing: since the page went Elon-only (10-29), that is daily Elon Musk news.
-FOLLOW_PROMISE = os.getenv("FOLLOW_PROMISE", "").strip() or "daily Elon Musk news"
-FOLLOW_LINE = f"👉 Follow Hype Atlas for {FOLLOW_PROMISE}: SpaceX, Tesla, X & more 🚀 #HypeAtlas"
+# the reason to follow, the same promise everywhere (caption, voice and end banner). Owner, 12-11: the page is a
+# media / trending-news channel, not only Elon Musk -> "daily trending news" (Elon lines only on Elon posts).
+FOLLOW_PROMISE = os.getenv("FOLLOW_PROMISE", "").strip() or "daily trending news"
+FOLLOW_LINE = f"👉 Follow Hype Atlas for {FOLLOW_PROMISE} 🔥 #HypeAtlas"
 
 # Owner, 12-01: the same lines in every caption and comment look like spam to Facebook (posting limit of 11-29),
 # so each post takes a different wording, and the giveaway / Stars lines go only into a few posts a day.
 FOLLOW_LINES = [
     FOLLOW_LINE,
-    "🔔 Don't miss a single Elon Musk move: follow Hype Atlas 🚀 #HypeAtlas",
-    "👉 Want Elon's next big move first? Follow Hype Atlas, new posts every day 🔥 #HypeAtlas",
-    "🚀 Tesla, SpaceX, X and more, every day: follow Hype Atlas so you never miss it #HypeAtlas",
-    "📲 Follow Hype Atlas for the Elon Musk news everyone is talking about ⚡ #HypeAtlas",
+    "🔔 The stories everyone is talking about, every day: follow Hype Atlas #HypeAtlas",
+    "📲 Follow Hype Atlas so you never miss what's trending ⚡ #HypeAtlas",
+    "👉 Want the biggest stories first? Follow Hype Atlas, new posts every day 🔥 #HypeAtlas",
 ]
+ELON_FOLLOW_LINES = [  # only on Elon Musk posts, mixed with the general ones
+    "🚀 Elon Musk, Tesla, SpaceX and every big trending story: follow Hype Atlas #HypeAtlas",
+    "🔔 Don't miss Elon's next move or the next big story: follow Hype Atlas 🚀 #HypeAtlas",
+]
+
+
+def follow_line(slot_hour, face=""):
+    """The follow line for one post: on an Elon post every other day an Elon wording, else a general one."""
+    now = datetime.now(timezone.utc)
+    if face == "Elon Musk" and (now.timetuple().tm_yday + (slot_hour or 0)) % 2:
+        return pick(ELON_FOLLOW_LINES, slot_hour)
+    return pick(FOLLOW_LINES, slot_hour)
 GIVEAWAY_LINES = [
     "🎁 10K FOLLOWER GIVEAWAY: if we hit 10,000 followers by Dec 26, 10 followers win $100 each! Free to join, {link}",
     "🎁 Help us reach 10,000 followers by Dec 26 and 10 of you win $100 each! Free to join, {link}",
@@ -35,7 +47,7 @@ GIVEAWAY_LINES = [
 ]
 STARS_LINES = [
     "⭐ Like what we do? Support Hype Atlas with Stars!",
-    "⭐ Enjoying the daily Elon news? A few Stars help us keep going!",
+    "⭐ Enjoying the daily news? A few Stars help us keep going!",
     "⭐ Want more posts like this? You can support us with Stars.",
 ]
 COMMENT_GIVEAWAY = [
@@ -45,6 +57,21 @@ COMMENT_GIVEAWAY = [
 # which slots (UTC) carry the extra lines: giveaway in 3 of 7 posts (incl. the 3:05 PM ET one with the link),
 # Stars in 2, the giveaway comment in 2; the rest stay plain
 GIVEAWAY_SLOTS, STARS_SLOTS, COMMENT_SLOTS = {20, 23, 2}, {22, 4}, {0, 5}
+
+
+IG_HANDLE = os.getenv("IG_HANDLE", "").strip() or "@hypeatlas2026"
+
+
+def ig_caption(body, follow_line, tags):
+    """Instagram's own caption (owner, 12-11): Instagram allows only 5 hashtags per post (since Dec 2025) and finds
+    posts by the words in the caption; the follow line names the @handle. Topic tags first, the page tag last."""
+    follow = follow_line.replace("Follow Hype Atlas", f"Follow {IG_HANDLE}").replace("follow Hype Atlas",
+                                                                                  f"follow {IG_HANDLE}")
+    follow = re.sub(r"\s*#HypeAtlas\b", "", follow).strip()
+    body = body.strip()
+    room = max(1, 5 - len(re.findall(r"(?<!\w)#\w", body + " " + follow)) - 1)  # every # counts, the page tag too
+    tags = [t for t in tags if t.lower() != "hypeatlas"][:room] + ["HypeAtlas"]
+    return body + ("\n\n" + follow if follow else "") + "\n\n" + " ".join("#" + t for t in tags)
 
 
 def ask_slots(now=None):

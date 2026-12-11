@@ -169,8 +169,9 @@ def publish_reel(video_path, caption):
     return video_id
 
 
-def publish(image_path, caption):
-    """Post to both platforms. Returns dict of results; one failing does not stop the other."""
+def publish(image_path, caption, ig_caption=None):
+    """Post to both platforms. Returns dict of results; one failing does not stop the other.
+    ig_caption: Instagram's own caption (max 5 hashtags, @handle), else the Facebook one."""
     result = {}
     fb_photo_id = None
     if config.POST_TO_FACEBOOK:
@@ -186,7 +187,7 @@ def publish(image_path, caption):
         try:
             pid = fb_photo_id or upload_hidden_facebook_photo(image_path)
             url = photo_public_url(pid)
-            result["instagram"] = post_instagram(url, caption)
+            result["instagram"] = post_instagram(url, ig_caption or caption)
             print(f"[meta] Instagram posted: {result['instagram']}")
         except Exception as e:
             result["instagram_error"] = str(e)
