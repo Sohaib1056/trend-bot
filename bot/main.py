@@ -1016,4 +1016,13 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = 1
+    try:
+        rc = main()
+    finally:  # owner's one-time promo Reels (bot/promo.py): after the normal post, never instead of it
+        try:
+            from . import promo
+            promo.run(load_state(), save_state)
+        except Exception as e:
+            print(f"[promo] {e}")
+    sys.exit(rc)

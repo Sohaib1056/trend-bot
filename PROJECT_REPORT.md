@@ -405,6 +405,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   and never stops a post.
   Suspense version (owner): AI `cover` = a true curiosity-gap tease with a real name/number; the judge also scores
   `emotion` (kept in `img.info`), the cover uses the most expressive face; vignette, brand bar, key words in a yellow box.
+- **12-11 (owner) one-time promo Reel** `bot/promo.py`: the owner's company video (KhalisGhar pink salt, `promo/pink-salt-usa.mp4`)
+  posted once on Facebook + Instagram after the 3:05 PM ET post (window 20:10-04:00 UTC), WhatsApp number in the
+  caption; runs after `main()` in every run, per-platform retry, state in `state['promos']`; 8 posts that day (owner OK).
 
 ## 9. Known gotchas (for whoever edits the code)
 
