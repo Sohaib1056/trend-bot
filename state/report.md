@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-11 04:06 UTC_
+_Updated 2026-12-11 05:06 UTC_
 
 ```
 Based on the last 248 posts on this page:
-Best categories: CELEBRITY (1621.5), TECH (860.5), BUSINESS (834.7)
+Best categories: CELEBRITY (1621.5), TECH (862.7), BUSINESS (822.6)
 Weakest categories: VIRAL (413.5), SPORTS (74.8)
-Format: reel (835.7, 181 posts), photo (557.7, 67 posts)
-Best posting slots (UTC): 21:00 (1499.9), 02:00 (1076.4), 22:00 (1047.7)
-Best faces on this page (avg views per post): Elon Musk 2385 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.6 s on average
-Instagram last 7 days, per post: views 145, likes 19, comments 6, shares 3, saved 1
-YouTube Shorts last 7 days: 149 views per Short (24 Shorts)
+Format: reel (834.1, 181 posts), photo (558.4, 67 posts)
+Best posting slots (UTC): 21:00 (1689.6), 02:00 (1078.8), 22:00 (1049.4)
+Best faces on this page (avg views per post): Elon Musk 2381 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.5 s on average
+Instagram last 7 days, per post: views 140, likes 19, comments 6, shares 3, saved 1
+YouTube Shorts last 7 days: 143 views per Short (25 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,19 +19,20 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 32 | 1 | 5 | 0 | 8.1 | 11/2/3/0/0 | 1 | 23.4 |
 | 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 122 | 5 | 2 | 0 | 5.9 | 38/5/5/1/0 | 7 | 40.4 |
 | 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 162 | 11 | 5 | 1 |  | 27/3/3/0/0 |  | 72.4 |
 | 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 302 | 8 | 3 | 0 | 6.7 | 171/20/4/0/0 | 112 | 85.4 |
-| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 312 | 16 | 1 | 0 | 8.2 | 41/4/1/7/0 | 218 | 97.4 |
-| 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 384 | 10 | 0 | 0 | 6.0 | 200/28/6/1/4 | 45 | 96.8 |
-| 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 614 | 49 | 6 | 3 |  | 47/8/3/0/0 |  | 244.8 |
-| 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 961 | 50 | 15 | 0 | 8.3 | 194/24/7/2/0 | 93 | 337.2 |
-| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 1699 | 162 | 27 | 0 | 13.4 | 182/34/13/5/3 | 68 | 744.8 |
-| 2026-12-10T00:07 | photo | TECH | Elon Musk ships Super Heavy booster to Florida | 577 | 47 | 13 | 4 |  | 71/15/2/1/1 |  | 254.4 |
+| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 409 | 25 | 10 | 0 | 8.4 | 41/4/1/7/0 | 218 | 161.8 |
+| 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 453 | 12 | 8 | 0 | 6.1 | 200/28/6/1/4 | 45 | 138.6 |
+| 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 638 | 50 | 8 | 3 |  | 47/8/3/0/0 |  | 257.6 |
+| 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1090 | 57 | 15 | 0 | 8.6 | 194/24/7/2/0 | 93 | 377.0 |
+| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 1830 | 180 | 31 | 0 | 12.8 | 182/34/13/5/3 | 68 | 819.0 |
+| 2026-12-10T00:07 | photo | TECH | Elon Musk ships Super Heavy booster to Florida | 645 | 52 | 14 | 5 |  | 71/15/2/1/1 |  | 281.0 |
 | 2026-12-09T23:10 | reel | BUSINESS | Elon Musk leads $849 billion empire and new government agency | 499 | 13 | 1 | 0 | 7.0 | 201/24/7/6/0 | 266 | 128.8 |
 | 2026-12-09T22:08 | reel | BUSINESS | Elon Musk's Tesla plummets 4.3% in a day | 606 | 17 | 6 | 0 | 11.6 | 189/24/6/8/3 | 89 | 173.2 |
-| 2026-12-09T20:09 | reel | TECH | Elon Musk's Tesla FSD challenged by Rivian Point‑to‑Point | 1297 | 42 | 19 | 0 | 11.2 | 177/19/7/7/0 | 283 | 400.4 |
-| 2026-12-09T05:09 | photo | TECH | Elon Musk slams Lewis Hamilton’s hunger comment | 1094 | 93 | 46 | 9 |  | 52/9/3/0/0 |  | 548.8 |
+| 2026-12-09T20:09 | reel | TECH | Elon Musk's Tesla FSD challenged by Rivian Point‑to‑Point | 1330 | 45 | 19 | 0 | 11.1 | 177/19/7/7/0 | 283 | 413.0 |
+| 2026-12-09T05:09 | photo | TECH | Elon Musk slams Lewis Hamilton’s hunger comment | 1121 | 94 | 46 | 9 |  | 52/9/3/0/0 |  | 556.2 |
 | 2026-12-09T02:12 | reel | TECH | SpaceX Dragon 2 pushed away from broken rocket | 886 | 32 | 5 | 0 | 7.3 | 175/20/7/1/1 | 1 | 256.2 |
 | 2026-12-09T00:09 | photo | TECH | Elon Musk's Vegas Loop gets new airport stations approved | 433 | 32 | 18 | 3 |  | 20/8/3/1/1 |  | 210.6 |
 | 2026-12-08T23:12 | reel | BUSINESS | Elon Musk Quadruples Cybertruck fee, Cancels Taiwan reservations | 436 | 10 | 12 | 0 | 9.0 |  | 285 | 143.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-01T23:07 | reel | AI | SpaceX and CoreWeave use chips as loan collateral | 459 | 24 | 6 | 0 | 7.5 | 173/17/3/4/1 |  | 157.8 |
 | 2026-12-01T22:13 | reel | TECH | Elon Musk’s Neuralink uses 3,072 electrodes per implant | 676 | 14 | 7 | 0 | 10.3 | 53/6/4/0/0 |  | 184.2 |
 | 2026-12-01T20:07 | reel | AI | Musk says Optimus mirrors human form | 1721 | 16 | 8 | 0 | 9.2 | 180/21/4/3/0 |  | 400.2 |
-| 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 757 | 56 | 31 | 12 |  | 64/10/3/5/0 |  | 362.4 |
