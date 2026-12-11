@@ -1,16 +1,16 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-10 23:06 UTC_
+_Updated 2026-12-11 00:05 UTC_
 
 ```
 Based on the last 248 posts on this page:
-Best categories: CELEBRITY (1621.3), TECH (880.3), BUSINESS (833.9)
+Best categories: CELEBRITY (1621.3), TECH (872.2), BUSINESS (834.0)
 Weakest categories: VIRAL (413.5), SPORTS (74.8)
-Format: reel (851.2, 181 posts), photo (563.1, 67 posts)
+Format: reel (850.4, 181 posts), photo (563.1, 67 posts)
 Best posting slots (UTC): 21:00 (1499.9), 02:00 (1106.6), 19:00 (1091.8)
-Best faces on this page (avg views per post): Elon Musk 2420 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 11.2 s on average
-Instagram last 7 days, per post: views 149, likes 19, comments 7, shares 3, saved 1
+Best faces on this page (avg views per post): Elon Musk 2418 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.9 s on average
+Instagram last 7 days, per post: views 144, likes 19, comments 6, shares 2, saved 1
 YouTube Shorts last 7 days: 147 views per Short (24 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 42 | 1 | 0 | 0 | 7.6 | 40/5/2/0/0 | 5 | 10.4 |
 | 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 66 | 5 | 1 | 0 | 7.7 | 18/1/1/0/0 | 18 | 26.2 |
 | 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 305 | 6 | 0 | 0 | 5.2 | 113/11/5/1/2 | 7 | 73.0 |
 | 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 591 | 49 | 6 | 3 |  | 44/7/3/0/0 |  | 240.2 |
@@ -45,7 +46,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1179 | 81 | 35 | 0 | 11.2 | 172/23/13/7/2 | 5 | 502.8 |
 | 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1188 | 57 | 23 | 0 | 10.3 | 159/14/6/1/0 | 239 | 420.6 |
 | 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1264 | 72 | 35 | 0 | 11.4 | 176/24/8/1/2 | 305 | 501.8 |
-| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2276 | 58 | 22 | 0 | 18.1 | 238/29/6/0/1 | 9 | 637.2 |
+| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2281 | 58 | 23 | 0 | 18.2 | 238/29/6/0/1 | 9 | 641.2 |
 | 2026-12-04T02:07 | reel | VIRAL | Elon Musk bets on Falcon Heavy, launches record‑breaking rocket | 1443 | 51 | 12 | 0 | 14.0 | 149/15/5/2/1 | 313 | 426.6 |
 | 2026-12-03T23:09 | reel | TECH | Tesla robotaxis operate with zero injuries so far | 2371 | 225 | 37 | 0 | 13.7 | 185/20/10/27/1 | 15 | 1035.2 |
 | 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1571 | 117 | 11 | 0 | 7.6 | 166/17/5/1/2 | 449 | 581.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-01T05:06 | photo | TECH | SpaceX unifies AI coding under Grok Build | 757 | 56 | 31 | 12 |  | 64/10/3/5/0 |  | 362.4 |
 | 2026-11-29T04:19 | reel | TECH | Elon Musk's Starship holds a record 3.3 million lb of fuel | 915 | 29 | 16 | 0 |  |  |  | 289.0 |
 | 2026-11-29T02:07 | reel | TECH | Elon Musk's $305M Zip2 sale started it all | 823 | 26 | 24 | 0 |  |  |  | 288.6 |
-| 2026-11-29T00:06 | photo | BUSINESS | Musk's $158B pay faces Norway fund against vote | 783 | 61 | 31 | 12 |  |  |  | 377.6 |
