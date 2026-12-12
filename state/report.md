@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-12 22:06 UTC_
+_Updated 2026-12-12 23:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (1627.1), TECH (840.6), BUSINESS (829.0)
-Weakest categories: SPORTS (135.0), MUSIC (94.2)
-Format: reel (822.6, 181 posts), photo (554.0, 68 posts)
-Best posting slots (UTC): 21:00 (2017.0), 02:00 (1088.8), 22:00 (1050.3)
-Best faces on this page (avg views per post): Elon Musk 2362 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.8 s on average
-Instagram last 7 days, per post: views 151, likes 20, comments 7, shares 3, saved 1
-YouTube Shorts last 7 days: 189 views per Short (30 Shorts)
+Best categories: CELEBRITY (1627.1), BUSINESS (839.8), TECH (834.6)
+Weakest categories: SPORTS (139.0), MUSIC (102.4)
+Format: reel (822.5, 181 posts), photo (554.7, 68 posts)
+Best posting slots (UTC): 21:00 (2017.0), 02:00 (1089.4), 22:00 (1023.3)
+Best faces on this page (avg views per post): Elon Musk 2363 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.7 s on average
+Instagram last 7 days, per post: views 146, likes 20, comments 7, shares 3, saved 1
+YouTube Shorts last 7 days: 180 views per Short (30 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,20 +19,21 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-12T22:10 | reel | TECH | Elon Musk co‑founded OpenAI, then launched xAI | 119 | 3 | 0 | 0 | 9.9 | 10/1/1/0/0 | 27 | 29.8 |
 | 2026-12-12T20:09 | reel | TECH | Elon Musk's Neuralink receives millions from Texas | 83 | 3 | 2 | 0 | 7.1 | 121/17/6/0/3 | 35 | 28.6 |
-| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 357 | 43 | 21 | 13 |  | 67/16/6/0/1 |  | 226.4 |
-| 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 585 | 9 | 0 | 0 | 6.2 | 124/6/1/0/0 | 302 | 135.0 |
-| 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 612 | 50 | 10 | 0 | 8.2 | 186/25/6/4/0 | 190 | 252.4 |
-| 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 357 | 20 | 18 | 5 |  | 43/14/10/0/1 |  | 171.4 |
-| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 341 | 1 | 8 | 0 | 4.3 | 68/1/2/0/0 | 378 | 94.2 |
-| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 442 | 27 | 4 | 0 | 26.9 | 192/23/6/1/0 | 307 | 154.4 |
-| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 1931 | 151 | 34 | 0 | 15.7 | 193/19/6/0/1 | 48 | 790.2 |
-| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 938 | 66 | 36 | 12 |  | 47/9/5/7/0 |  | 433.6 |
+| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 403 | 44 | 24 | 13 |  | 67/16/6/0/1 |  | 246.6 |
+| 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 605 | 9 | 0 | 0 | 6.2 | 124/6/1/0/0 | 302 | 139.0 |
+| 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 657 | 54 | 10 | 0 | 8.2 | 186/25/6/4/0 | 190 | 269.4 |
+| 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 403 | 25 | 19 | 6 |  | 43/14/10/0/1 |  | 193.6 |
+| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 382 | 1 | 8 | 0 | 4.7 | 68/1/2/0/0 | 378 | 102.4 |
+| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 524 | 29 | 4 | 0 | 24.4 | 192/23/6/1/0 | 307 | 174.8 |
+| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 2070 | 162 | 35 | 0 | 15.1 | 193/19/6/0/1 | 48 | 843.0 |
+| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 954 | 68 | 37 | 12 |  | 47/9/5/7/0 |  | 443.8 |
 | 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 828 | 27 | 14 | 0 | 11.1 | 192/27/10/4/1 | 167 | 261.6 |
-| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 952 | 84 | 20 | 0 | 8.8 | 193/26/11/1/3 | 92 | 418.4 |
-| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 567 | 33 | 16 | 5 |  | 49/8/5/7/0 |  | 233.4 |
-| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1037 | 92 | 14 | 0 | 8.6 | 205/25/6/3/0 | 295 | 433.4 |
-| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1651 | 130 | 27 | 0 | 9.6 | 227/24/3/9/2 | 339 | 671.2 |
+| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 957 | 84 | 20 | 0 | 8.8 | 193/26/11/1/3 | 92 | 419.4 |
+| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 568 | 33 | 16 | 5 |  | 49/8/5/7/0 |  | 233.6 |
+| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1059 | 95 | 14 | 0 | 8.6 | 205/25/6/3/0 | 295 | 443.8 |
+| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1661 | 130 | 27 | 0 | 9.6 | 227/24/3/9/2 | 339 | 673.2 |
 | 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1280 | 56 | 25 | 0 | 9.3 | 230/36/12/1/4 | 252 | 443.0 |
 | 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 839 | 61 | 9 | 5 |  | 54/8/3/0/0 |  | 322.8 |
 | 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1166 | 59 | 14 | 0 | 8.1 | 198/24/7/2/0 | 102 | 393.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-06T02:08 | reel | VIRAL | Elon Musk sold his first company for $305 million | 1208 | 84 | 35 | 0 | 11.3 | 172/23/13/7/2 | 5 | 514.6 |
 | 2026-12-05T23:08 | reel | BUSINESS | Cybertruck owner paid $10,000 extra for VIN | 1202 | 58 | 23 | 0 | 10.3 | 159/14/6/1/0 | 239 | 425.4 |
 | 2026-12-05T22:07 | reel | TECH | Elon Musk unveils Cyberdiner at Superchargers | 1277 | 72 | 36 | 0 | 11.4 | 176/24/8/1/2 | 305 | 507.4 |
-| 2026-12-05T20:07 | reel | BUSINESS | Tesla faces likely California ruling in racism case | 2283 | 58 | 23 | 0 | 18.1 | 238/29/6/0/1 | 9 | 641.6 |
