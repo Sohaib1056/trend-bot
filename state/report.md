@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-11 23:07 UTC_
+_Updated 2026-12-12 00:05 UTC_
 
 ```
 Based on the last 248 posts on this page:
-Best categories: CELEBRITY (1625.0), TECH (863.4), BUSINESS (819.3)
-Weakest categories: AI (417.8), VIRAL (414.0)
-Format: reel (837.3, 181 posts), photo (559.2, 67 posts)
+Best categories: CELEBRITY (1625.0), TECH (860.5), BUSINESS (819.3)
+Weakest categories: VIRAL (414.0), MUSIC (7.8)
+Format: reel (830.8, 181 posts), photo (559.2, 67 posts)
 Best posting slots (UTC): 21:00 (1689.6), 02:00 (1096.4), 22:00 (1059.8)
-Best faces on this page (avg views per post): Elon Musk 2378 (240 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.8 s on average
-Instagram last 7 days, per post: views 152, likes 20, comments 7, shares 3, saved 1
-YouTube Shorts last 7 days: 159 views per Short (27 Shorts)
+Best faces on this page (avg views per post): Elon Musk 2377 (239 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.5 s on average
+Instagram last 7 days, per post: views 148, likes 20, comments 6, shares 3, saved 1
+YouTube Shorts last 7 days: 155 views per Short (28 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 39 | 0 | 0 | 0 | 3.8 | 7/0/1/0/0 | 27 | 7.8 |
 | 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 30 | 3 | 1 | 0 | 5.6 | 15/1/1/0/0 | 59 | 15.0 |
 | 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 136 | 10 | 0 | 0 | 12.2 | 80/6/1/0/0 | 4 | 47.2 |
 | 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 748 | 61 | 33 | 11 |  | 42/9/4/7/0 |  | 376.6 |
@@ -45,7 +46,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-08T02:13 | reel | TECH | Elon Musk cancelled Cybertruck's range extender option | 1195 | 110 | 23 | 0 | 22.0 | 236/31/9/8/2 | 220 | 528.0 |
 | 2026-12-07T23:07 | reel | CELEBRITY | Elon Musk collects three major space awards by 2012 | 1103 | 92 | 20 | 0 | 7.3 | 177/21/2/2/2 | 285 | 464.6 |
 | 2026-12-07T22:10 | reel | TECH | Congressional Democrats ramp up scrutiny of Elon Musk | 1088 | 76 | 25 | 0 | 13.9 | 180/25/11/0/0 | 2 | 444.6 |
-| 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 748 | 42 | 14 | 0 | 10.5 | 204/25/14/0/0 | 115 | 275.6 |
+| 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 749 | 42 | 14 | 0 | 10.5 | 204/25/14/0/0 | 115 | 275.8 |
 | 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 1297 | 84 | 32 | 0 | 13.7 | 232/30/5/9/2 | 243 | 523.4 |
 | 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 1474 | 93 | 29 | 0 | 8.2 | 33/9/6/0/0 | 15 | 567.8 |
 | 2026-12-06T20:07 | reel | TECH | SpaceX set to launch 32 OneWeb satellites | 1601 | 78 | 22 | 0 | 10.0 | 177/16/4/0/1 | 279 | 542.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-03T22:07 | reel | TECH | Musk claims Cybercab makes 10x Cybertruck profit | 1571 | 117 | 11 | 0 | 7.6 | 166/17/5/1/2 | 449 | 581.2 |
 | 2026-12-03T20:06 | reel | BUSINESS | Elon Musk's Tesla stock jumps $44 in five days | 2301 | 80 | 21 | 0 | 10.0 | 150/11/4/1/1 | 82 | 683.2 |
 | 2026-12-02T02:07 | reel | VIRAL | Elon Musk raised $10 million selling flamethrowers for tunnels | 1251 | 39 | 16 | 0 | 11.7 | 143/10/4/1/0 |  | 376.2 |
-| 2026-12-02T00:08 | photo | TECH | Elon Musk plans to buy German robot maker | 437 | 23 | 4 | 1 |  | 67/14/3/1/0 |  | 148.4 |
