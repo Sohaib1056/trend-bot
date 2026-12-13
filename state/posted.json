@@ -1,32 +1,6 @@
 {
   "posted": [
     {
-      "key": "tesla-cybercab-radical-manufacturing",
-      "topic": "Tesla's Cybercab Is Built In A Radical New Way. Here's How It Works",
-      "headline": "Tesla *skips* paint shop in Cybercab production",
-      "badge": "TECH",
-      "slot": "01",
-      "face": "Elon Musk",
-      "share_groups": [
-        "Tesla Owners Club",
-        "Electric Vehicle News",
-        "Tesla Cybertruck Owners"
-      ],
-      "time": "2026-10-31T01:07+00:00",
-      "format": "reel",
-      "facebook_reel": "1829263771453377",
-      "facebook": "1829263771453377",
-      "instagram": "18357286933173521",
-      "stats": {
-        "views": 931,
-        "reactions": 74,
-        "comments": 7,
-        "shares": 0,
-        "checked": "2026-11-07T00:55+00:00",
-        "score": 355.2
-      }
-    },
-    {
       "key": "musk-midterms",
       "topic": "Could Elon Musk alter the course of the midterms?",
       "headline": "Elon Musk could *alter* 2026 midterms, reports say",
@@ -6746,13 +6720,13 @@
       "instagram": "17995951352861869",
       "youtube": "o8e9UWCf2Dw",
       "stats": {
-        "views": 1529,
-        "reactions": 95,
+        "views": 1569,
+        "reactions": 97,
         "comments": 31,
         "shares": 0,
-        "watch_s": 8.2,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 588.8
+        "watch_s": 8.8,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 600.8
       },
       "ig_stats": {
         "likes": 9,
@@ -6765,7 +6739,7 @@
       "yt_stats": {
         "views": 15
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "tesla-roadster-retro-ui",
@@ -6792,7 +6766,7 @@
         "shares": 0,
         "saved": 1
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "elon-musk-solarcity-deal-2026120703-2026120703",
@@ -6815,26 +6789,26 @@
       "instagram": "18006722474994181",
       "youtube": "w6f5DL_16uE",
       "stats": {
-        "views": 3296,
-        "reactions": 172,
-        "comments": 38,
+        "views": 12900,
+        "reactions": 409,
+        "comments": 58,
         "shares": 0,
-        "watch_s": 15.1,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 1117.2
+        "watch_s": 16.9,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 3572.0
       },
       "ig_stats": {
         "likes": 30,
         "comments": 5,
-        "views": 232,
-        "reach": 150,
+        "views": 233,
+        "reach": 151,
         "shares": 9,
         "saved": 2
       },
       "yt_stats": {
         "views": 243
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "starbase-texas-facts-2026120704",
@@ -6866,7 +6840,7 @@
       "yt_stats": {
         "views": 266
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "elon-musk-optimus-robot",
@@ -6886,14 +6860,14 @@
       "format": "photo",
       "instagram": "17894233986465778",
       "ig_stats": {
-        "likes": 9,
+        "likes": 10,
         "comments": 3,
-        "views": 37,
-        "reach": 29,
+        "views": 38,
+        "reach": 30,
         "shares": 2,
         "saved": 0
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "cybertruck-wind-down",
@@ -6970,13 +6944,13 @@
       "instagram": "18080368142581950",
       "youtube": "s6GADAoOAh4",
       "stats": {
-        "views": 758,
-        "reactions": 42,
+        "views": 763,
+        "reactions": 43,
         "comments": 14,
         "shares": 0,
         "watch_s": 10.5,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 277.6
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 280.6
       },
       "ig_stats": {
         "likes": 27,
@@ -6989,7 +6963,7 @@
       "yt_stats": {
         "views": 115
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "neuralink-monkey-trials-controversy-2026-2026120722",
@@ -7012,13 +6986,13 @@
       "instagram": "18115970021244180",
       "youtube": "CrEIZpnAjcI",
       "stats": {
-        "views": 1099,
-        "reactions": 76,
+        "views": 1103,
+        "reactions": 77,
         "comments": 25,
         "shares": 0,
         "watch_s": 13.8,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 446.8
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 449.6
       },
       "ig_stats": {
         "likes": 25,
@@ -7031,7 +7005,7 @@
       "yt_stats": {
         "views": 2
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "elon-musk-awards-2026120723-2026120723",
@@ -7054,13 +7028,13 @@
       "instagram": "18202531951344665",
       "youtube": "Nygdm2IEivQ",
       "stats": {
-        "views": 1125,
-        "reactions": 95,
+        "views": 1141,
+        "reactions": 98,
         "comments": 20,
         "shares": 0,
         "watch_s": 7.3,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 475.0
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 484.2
       },
       "ig_stats": {
         "likes": 21,
@@ -7073,7 +7047,7 @@
       "yt_stats": {
         "views": 285
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "elon-musk-private-jet-controversy-202612-2026120800",
@@ -7093,14 +7067,14 @@
       "format": "photo",
       "instagram": "18124201969983413",
       "ig_stats": {
-        "likes": 10,
-        "comments": 5,
-        "views": 50,
-        "reach": 31,
+        "likes": 11,
+        "comments": 6,
+        "views": 51,
+        "reach": 32,
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "tesla-cybertruck-range-extender-cancel-2026120802",
@@ -7123,13 +7097,13 @@
       "instagram": "18085214201374710",
       "youtube": "XS72vkXX0l0",
       "stats": {
-        "views": 1228,
-        "reactions": 113,
+        "views": 1244,
+        "reactions": 116,
         "comments": 23,
         "shares": 0,
-        "watch_s": 21.5,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 540.6
+        "watch_s": 21.3,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 549.8
       },
       "ig_stats": {
         "likes": 31,
@@ -7142,7 +7116,7 @@
       "yt_stats": {
         "views": 220
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "cybertruck-v2-optimus",
@@ -7174,7 +7148,7 @@
       "yt_stats": {
         "views": 207
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "tesla-model-s-supercharger-fact-20261208-2026120805",
@@ -7196,22 +7170,22 @@
       "facebook_photo_id": "122126685195493621",
       "instagram": "17879188668588304",
       "stats": {
-        "views": 899,
-        "reactions": 70,
+        "views": 902,
+        "reactions": 71,
         "comments": 36,
-        "shares": 9,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 433.8
+        "shares": 10,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 436.4
       },
       "ig_stats": {
         "likes": 11,
         "comments": 6,
-        "views": 44,
-        "reach": 32,
+        "views": 45,
+        "reach": 34,
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:06+00:00"
     },
     {
       "key": "elon-musk-65-percent-starlink-2026120820-2026120820",
@@ -7234,26 +7208,26 @@
       "instagram": "18132250210879785",
       "youtube": "P_rwliC_FF0",
       "stats": {
-        "views": 1492,
-        "reactions": 17,
+        "views": 1496,
+        "reactions": 18,
         "comments": 9,
         "shares": 0,
         "watch_s": 11.3,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 359.4
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 362.2
       },
       "ig_stats": {
-        "likes": 35,
-        "comments": 11,
-        "views": 223,
-        "reach": 139,
+        "likes": 36,
+        "comments": 12,
+        "views": 227,
+        "reach": 141,
         "shares": 7,
         "saved": 3
       },
       "yt_stats": {
         "views": 275
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-facts-solarcity-buffalo-factor-2026120822",
@@ -7276,26 +7250,26 @@
       "instagram": "18132898384889153",
       "youtube": "sirQWJUh1MA",
       "stats": {
-        "views": 790,
+        "views": 796,
         "reactions": 36,
         "comments": 12,
         "shares": 0,
         "watch_s": 11.1,
-        "checked": "2026-12-13T02:06+00:00",
-        "score": 266.0
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 267.2
       },
       "ig_stats": {
-        "likes": 27,
+        "likes": 28,
         "comments": 7,
-        "views": 189,
-        "reach": 138,
+        "views": 190,
+        "reach": 139,
         "shares": 1,
         "saved": 2
       },
       "yt_stats": {
         "views": 120
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-cybertruck-reprieve",
@@ -7317,18 +7291,18 @@
       "facebook": "1150736464518834",
       "youtube": "DRIZHcbKuvE",
       "stats": {
-        "views": 447,
+        "views": 453,
         "reactions": 10,
         "comments": 12,
         "shares": 0,
-        "watch_s": 9.0,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 145.4
+        "watch_s": 8.9,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 146.6
       },
       "yt_stats": {
         "views": 285
       },
-      "other_checked": "2026-12-13T02:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-boring-company-2026120900",
@@ -7349,12 +7323,12 @@
       "facebook_photo_id": "122126832063493621",
       "instagram": "18653616427035726",
       "stats": {
-        "views": 443,
+        "views": 446,
         "reactions": 32,
         "comments": 18,
-        "shares": 3,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 212.6
+        "shares": 4,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 213.2
       },
       "ig_stats": {
         "likes": 8,
@@ -7364,7 +7338,7 @@
         "shares": 1,
         "saved": 1
       },
-      "other_checked": "2026-12-13T05:05+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "spacex-dragon-2-abort-test-2026120902-2026120902",
@@ -7387,13 +7361,13 @@
       "instagram": "17987260350131920",
       "youtube": "NT6DpQ32NXk",
       "stats": {
-        "views": 901,
-        "reactions": 34,
+        "views": 906,
+        "reactions": 33,
         "comments": 5,
         "shares": 0,
         "watch_s": 7.3,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 263.2
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 262.2
       },
       "ig_stats": {
         "likes": 20,
@@ -7406,7 +7380,7 @@
       "yt_stats": {
         "views": 1
       },
-      "other_checked": "2026-12-13T05:05+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-facts-2026120904",
@@ -7430,15 +7404,15 @@
       "ig_stats": {
         "likes": 36,
         "comments": 8,
-        "views": 216,
-        "reach": 145,
+        "views": 217,
+        "reach": 146,
         "shares": 9,
         "saved": 0
       },
       "yt_stats": {
         "views": 3
       },
-      "other_checked": "2026-12-13T05:05+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-spacex-merger",
@@ -7460,12 +7434,12 @@
       "facebook_photo_id": "122126868687493621",
       "instagram": "18157426717532422",
       "stats": {
-        "views": 1324,
-        "reactions": 100,
+        "views": 1338,
+        "reactions": 99,
         "comments": 47,
-        "shares": 10,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 611.8
+        "shares": 11,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 612.6
       },
       "ig_stats": {
         "likes": 9,
@@ -7475,7 +7449,7 @@
         "shares": 0,
         "saved": 0
       },
-      "other_checked": "2026-12-13T04:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-rivian-autonomy",
@@ -7498,13 +7472,13 @@
       "instagram": "18038774987853530",
       "youtube": "BVXGd4WRebU",
       "stats": {
-        "views": 1501,
-        "reactions": 58,
+        "views": 1530,
+        "reactions": 60,
         "comments": 21,
         "shares": 0,
         "watch_s": 10.4,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 479.2
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 489.0
       },
       "ig_stats": {
         "likes": 21,
@@ -7517,7 +7491,7 @@
       "yt_stats": {
         "views": 293
       },
-      "other_checked": "2026-12-13T04:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "tesla-stock-drop",
@@ -7539,26 +7513,26 @@
       "instagram": "18108880115370950",
       "youtube": "InA2gSSCqks",
       "stats": {
-        "views": 619,
+        "views": 624,
         "reactions": 16,
         "comments": 5,
         "shares": 0,
-        "watch_s": 11.7,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 170.8
+        "watch_s": 11.6,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 171.8
       },
       "ig_stats": {
-        "likes": 24,
-        "comments": 6,
-        "views": 193,
-        "reach": 132,
+        "likes": 25,
+        "comments": 8,
+        "views": 206,
+        "reach": 135,
         "shares": 8,
-        "saved": 3
+        "saved": 4
       },
       "yt_stats": {
         "views": 104
       },
-      "other_checked": "2026-12-13T04:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "elon-musk-facts-2026120923-2026120923",
@@ -7581,13 +7555,13 @@
       "instagram": "18105048125395933",
       "youtube": "nebUXhrKq5M",
       "stats": {
-        "views": 515,
-        "reactions": 13,
+        "views": 519,
+        "reactions": 14,
         "comments": 1,
         "shares": 0,
         "watch_s": 7.1,
-        "checked": "2026-12-13T04:05+00:00",
-        "score": 132.0
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 134.8
       },
       "ig_stats": {
         "likes": 26,
@@ -7600,7 +7574,7 @@
       "yt_stats": {
         "views": 299
       },
-      "other_checked": "2026-12-13T04:06+00:00"
+      "other_checked": "2026-12-13T22:05+00:00"
     },
     {
       "key": "spacex-super-heavy-florida",
@@ -8630,7 +8604,49 @@
       "facebook_reel": "1689724819491594",
       "facebook": "1689724819491594",
       "instagram": "18123300226770683",
-      "youtube": "r3mp1quv7Ck"
+      "youtube": "r3mp1quv7Ck",
+      "stats": {
+        "views": 304,
+        "reactions": 12,
+        "comments": 0,
+        "shares": 0,
+        "watch_s": 6.3,
+        "checked": "2026-12-13T22:05+00:00",
+        "score": 84.8
+      },
+      "ig_stats": {
+        "likes": 10,
+        "comments": 3,
+        "views": 118,
+        "reach": 90,
+        "shares": 0,
+        "saved": 0
+      },
+      "yt_stats": {
+        "views": 135
+      },
+      "other_checked": "2026-12-13T22:05+00:00"
+    },
+    {
+      "key": "elon-musk-jewish-kindergarten-fact-20261-2026121322",
+      "topic": "Elon Musk facts",
+      "headline": "Elon Musk named *shadow president* amid 2026 controversy",
+      "badge": "CELEBRITY",
+      "slot": "22",
+      "face": "Elon Musk",
+      "share_groups": [
+        "Elon Musk fans",
+        "Tech News Daily",
+        "Billionaire Stories"
+      ],
+      "time": "2026-12-13T22:18+00:00",
+      "hook": "question",
+      "first_comment": "Do you think wealth equals power? \ud83e\udd14",
+      "format": "reel",
+      "facebook_reel": "1696624795519517",
+      "facebook": "1696624795519517",
+      "instagram": "18021170153747038",
+      "youtube": "9Y9YUJRE7oc"
     }
   ],
   "replied": [
