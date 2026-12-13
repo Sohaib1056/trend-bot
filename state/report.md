@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-13 05:06 UTC_
+_Updated 2026-12-13 20:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (1180.2), TECH (846.5), BUSINESS (837.7)
-Weakest categories: MUSIC (104.0), SPORTS (78.2)
-Format: reel (823.0, 181 posts), photo (550.5, 68 posts)
-Best posting slots (UTC): 21:00 (2614.9), 02:00 (1069.9), 22:00 (1025.2)
-Best faces on this page (avg views per post): Elon Musk 2378 (237 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts), Sam Altman 659 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.1 s on average
-Instagram last 7 days, per post: views 140, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 193 views per Short (31 Shorts)
+Best categories: CELEBRITY (1241.2), BUSINESS (841.6), TECH (825.8)
+Weakest categories: SPORTS (170.3), MUSIC (105.2)
+Format: reel (815.6, 180 posts), photo (553.3, 69 posts)
+Best posting slots (UTC): 21:00 (2614.9), 02:00 (1084.6), 22:00 (956.9)
+Best faces on this page (avg views per post): Elon Musk 2357 (237 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Deontay Wilder 545 (1 posts), Mark Zuckerberg 581 (1 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.7 s on average
+Instagram last 7 days, per post: views 146, likes 19, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 221 views per Short (31 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,30 +19,31 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-13T04:10 | reel | SPORTS | Deontay Wilder was knocked out by Martin Bakole in Cardiff | 62 | 0 | 0 | 0 | 6.1 | 49/0/2/0/0 | 34 | 12.4 |
-| 2026-12-13T02:11 | reel | CELEBRITY | Elon Musk quit Stanford PhD after two days | 214 | 4 | 4 | 0 | 8.8 | 34/3/1/0/0 | 150 | 62.8 |
-| 2026-12-13T00:08 | photo | BUSINESS | Elon Musk’s foundation holds $14 billion in assets | 155 | 11 | 5 | 6 |  | 25/7/2/0/0 |  | 74.0 |
-| 2026-12-12T23:10 | reel | CELEBRITY | Mark Zuckerberg fourth child announced with selfie | 259 | 4 | 1 | 0 | 4.2 | 123/0/1/0/0 | 282 | 62.8 |
-| 2026-12-12T22:10 | reel | TECH | Elon Musk co‑founded OpenAI, then launched xAI | 254 | 10 | 3 | 0 | 6.3 | 20/4/2/0/0 | 96 | 79.8 |
-| 2026-12-12T20:09 | reel | TECH | Elon Musk's Neuralink receives millions from Texas | 276 | 7 | 2 | 0 | 8.3 | 184/24/7/3/3 | 122 | 75.2 |
-| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 442 | 46 | 24 | 13 |  | 79/21/7/0/1 |  | 258.4 |
-| 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 630 | 9 | 0 | 0 | 6.1 | 125/6/1/0/0 | 307 | 144.0 |
-| 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 855 | 59 | 10 | 0 | 8.4 | 190/27/6/4/0 | 235 | 319.0 |
-| 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 441 | 25 | 19 | 6 |  | 48/14/10/0/1 |  | 201.2 |
-| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 390 | 1 | 8 | 0 | 4.8 | 79/1/2/0/0 | 439 | 104.0 |
-| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 540 | 30 | 5 | 0 | 23.6 | 196/24/6/1/0 | 312 | 183.0 |
-| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 2236 | 181 | 37 | 0 | 14.5 | 193/19/6/0/1 | 61 | 920.2 |
-| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 964 | 69 | 37 | 12 |  | 47/9/5/7/0 |  | 447.8 |
-| 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 829 | 27 | 14 | 0 | 11.1 | 192/27/10/4/1 | 195 | 261.8 |
-| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 963 | 85 | 20 | 0 | 8.7 | 194/26/12/1/3 | 111 | 422.6 |
-| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 574 | 33 | 16 | 5 |  | 49/8/5/7/0 |  | 234.8 |
-| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1067 | 98 | 14 | 0 | 8.6 | 205/25/6/3/0 | 295 | 451.4 |
-| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1683 | 133 | 27 | 0 | 9.5 | 227/24/3/9/2 | 340 | 683.6 |
-| 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1291 | 56 | 25 | 0 | 9.3 | 230/36/12/1/4 | 267 | 445.2 |
-| 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 851 | 62 | 9 | 5 |  | 54/8/3/0/0 |  | 327.2 |
-| 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1171 | 60 | 14 | 0 | 8.1 | 198/24/7/2/0 | 101 | 396.2 |
-| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 3057 | 263 | 41 | 0 | 12.9 | 192/35/15/5/3 | 86 | 1260.4 |
-| 2026-12-10T00:07 | photo | TECH | Elon Musk ships Super Heavy booster to Florida | 760 | 63 | 14 | 5 |  | 108/24/3/1/1 |  | 326.0 |
+| 2026-12-13T05:09 | photo | TECH | How Elon Musk saved Tesla from bankruptcy | 969 | 78 | 40 | 14 |  | 43/11/5/0/1 |  | 475.8 |
+| 2026-12-13T04:10 | reel | SPORTS | Deontay Wilder was knocked out by Martin Bakole in Cardiff | 545 | 16 | 17 | 0 | 6.7 | 128/0/2/0/0 | 433 | 192.0 |
+| 2026-12-13T02:11 | reel | CELEBRITY | Elon Musk quit Stanford PhD after two days | 923 | 56 | 22 | 0 | 13.7 | 172/14/3/0/0 | 295 | 362.6 |
+| 2026-12-13T00:08 | photo | BUSINESS | Elon Musk’s foundation holds $14 billion in assets | 573 | 41 | 27 | 8 |  | 51/14/6/0/0 |  | 283.6 |
+| 2026-12-12T23:10 | reel | CELEBRITY | Mark Zuckerberg fourth child announced with selfie | 581 | 22 | 10 | 0 | 8.0 | 140/3/1/0/0 | 292 | 190.2 |
+| 2026-12-12T22:10 | reel | TECH | Elon Musk co‑founded OpenAI, then launched xAI | 595 | 40 | 16 | 0 | 11.5 | 32/7/3/0/0 | 207 | 247.0 |
+| 2026-12-12T20:09 | reel | TECH | Elon Musk's Neuralink receives millions from Texas | 892 | 33 | 15 | 0 | 13.3 | 220/34/9/3/3 | 253 | 289.4 |
+| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 497 | 46 | 24 | 13 |  | 97/23/7/0/1 |  | 269.4 |
+| 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 643 | 10 | 0 | 0 | 6.1 | 125/6/1/0/0 | 310 | 148.6 |
+| 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 945 | 72 | 13 | 0 | 8.2 | 193/26/6/4/0 | 248 | 372.0 |
+| 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 460 | 28 | 19 | 6 |  | 52/14/11/0/1 |  | 211.0 |
+| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 396 | 1 | 8 | 0 | 4.8 | 79/1/2/0/0 | 476 | 105.2 |
+| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 589 | 35 | 6 | 0 | 22.2 | 200/24/6/1/0 | 312 | 205.8 |
+| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 2898 | 220 | 47 | 0 | 14.0 | 197/19/6/0/1 | 77 | 1160.6 |
+| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 1022 | 74 | 39 | 12 |  | 48/10/5/7/0 |  | 475.4 |
+| 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 836 | 27 | 15 | 0 | 11.1 | 192/26/10/4/1 | 198 | 266.2 |
+| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 999 | 87 | 22 | 0 | 8.9 | 196/26/12/1/3 | 111 | 439.8 |
+| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 581 | 33 | 16 | 5 |  | 49/8/5/7/0 |  | 236.2 |
+| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1139 | 107 | 17 | 0 | 8.6 | 210/25/6/3/0 | 296 | 492.8 |
+| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1739 | 136 | 28 | 0 | 9.4 | 228/24/3/9/2 | 341 | 703.8 |
+| 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1303 | 56 | 25 | 0 | 9.3 | 230/36/12/1/4 | 269 | 447.6 |
+| 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 856 | 64 | 9 | 5 |  | 55/8/3/0/0 |  | 332.2 |
+| 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1181 | 62 | 14 | 0 | 8.0 | 200/24/7/2/0 | 101 | 402.2 |
+| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 3426 | 290 | 42 | 0 | 12.3 | 193/35/15/5/3 | 86 | 1391.2 |
+| 2026-12-10T00:07 | photo | TECH | Elon Musk ships Super Heavy booster to Florida | 763 | 64 | 14 | 5 |  | 111/25/4/1/1 |  | 328.6 |
 | 2026-12-09T23:10 | reel | BUSINESS | Elon Musk leads $849 billion empire and new government agency | 515 | 13 | 1 | 0 | 7.1 | 210/26/7/6/0 | 299 | 132.0 |
 | 2026-12-09T22:08 | reel | BUSINESS | Elon Musk's Tesla plummets 4.3% in a day | 619 | 16 | 5 | 0 | 11.7 | 193/24/6/8/3 | 104 | 170.8 |
 | 2026-12-09T20:09 | reel | TECH | Elon Musk's Tesla FSD challenged by Rivian Point‑to‑Point | 1501 | 58 | 21 | 0 | 10.4 | 185/21/7/7/0 | 293 | 479.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-07T22:10 | reel | TECH | Congressional Democrats ramp up scrutiny of Elon Musk | 1099 | 76 | 25 | 0 | 13.8 | 180/25/11/0/0 | 2 | 446.8 |
 | 2026-12-07T20:09 | reel | BUSINESS | Tesla and SpaceX end merger talks over valuation | 758 | 42 | 14 | 0 | 10.5 | 209/27/14/0/0 | 115 | 277.6 |
 | 2026-12-07T03:32 | reel | TECH | Elon Musk’s $2B SolarCity deal slashes Tesla stock 10% | 3296 | 172 | 38 | 0 | 15.1 | 232/30/5/9/2 | 243 | 1117.2 |
-| 2026-12-06T23:10 | reel | BUSINESS | Elon Musk fired twice by his own investors | 1529 | 95 | 31 | 0 | 8.2 | 33/9/6/0/0 | 15 | 588.8 |
