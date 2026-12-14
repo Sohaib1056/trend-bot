@@ -1,6 +1,6 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-14 04:07 UTC_
+_Updated 2026-12-14 04:21 UTC_
 
 ```
 Based on the last 249 posts on this page:
@@ -10,7 +10,7 @@ Format: reel (818.5, 181 posts), photo (553.5, 68 posts)
 Best posting slots (UTC): 21:00 (2614.9), 02:00 (1129.1), 22:00 (929.7)
 Best faces on this page (avg views per post): Elon Musk 2381 (236 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Deontay Wilder 630 (1 posts), OpenAI 706 (1 posts), Jensen Huang 600 (4 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 10.0 s on average
-Instagram last 7 days, per post: views 122, likes 18, comments 6, shares 2, saved 1
+Instagram last 7 days, per post: views 117, likes 18, comments 6, shares 2, saved 1
 YouTube Shorts last 7 days: 219 views per Short (32 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
@@ -47,7 +47,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1307 | 57 | 25 | 0 | 9.2 | 0/36/12/1/4 | 269 | 450.4 |
 | 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 859 | 65 | 9 | 6 |  | 55/8/3/0/0 |  | 334.8 |
 | 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 0 | 63 | 14 | 0 | 8.1 | 201/24/7/2/0 | 101 | 168.0 |
-| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 3553 | 298 | 42 | 0 | 12.1 | 193/35/15/5/3 | 86 | 1432.6 |
+| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 3553 | 298 | 42 | 0 | 12.1 | 0/35/15/5/3 | 86 | 1432.6 |
 | 2026-12-10T00:07 | photo | TECH | Elon Musk ships Super Heavy booster to Florida | 768 | 65 | 14 | 6 |  | 111/25/4/1/1 |  | 331.6 |
 | 2026-12-09T23:10 | reel | BUSINESS | Elon Musk leads $849 billion empire and new government agency | 520 | 14 | 1 | 0 | 7.1 | 210/26/7/6/0 | 299 | 135.0 |
 | 2026-12-09T22:08 | reel | BUSINESS | Elon Musk's Tesla plummets 4.3% in a day | 624 | 16 | 5 | 0 | 11.6 | 206/25/8/8/4 | 104 | 171.8 |
