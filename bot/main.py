@@ -320,6 +320,93 @@ def fb_cap(state):
     return cap
 
 
+PENDING_DIR = "pending"
+
+
+def posting_day(t):
+    """The New York posting day a UTC time belongs to: slots run 3 PM - 12 AM ET (20-05 UTC), so 05 UTC still
+    counts as the day before."""
+    return (t - timedelta(hours=6)).date().isoformat()
+
+
+def save_pending(state, record, path, caption, ig_caption, cover):
+    """12-14 (owner): Meta was down for hours and two finished posts were lost. A post that reached neither
+    Facebook nor Instagram is kept (file in pending/, committed by the workflow) and posted by the next run of the
+    same New York day, so the day still gets its 7 posts; after that day it is dropped (never an 8th post)."""
+    try:
+        import shutil
+        drop_pending(state)  # one kept post at most: a newer failure replaces it
+        os.makedirs(PENDING_DIR, exist_ok=True)
+        ext = os.path.splitext(path)[1]
+        keep = os.path.join(PENDING_DIR, record["key"][:60] + ext)
+        shutil.copyfile(path, keep)
+        cov = None
+        if cover and os.path.exists(cover):
+            cov = os.path.join(PENDING_DIR, record["key"][:60] + "-cover.jpg")
+            shutil.copyfile(cover, cov)
+        rec = {k: v for k, v in record.items() if not k.endswith("_error")}
+        rec["format"] = "reel" if ext == ".mp4" else "photo"
+        state["pending"] = {"record": rec, "file": keep, "cover": cov, "caption": caption, "ig_caption": ig_caption,
+                            "day": posting_day(datetime.now(timezone.utc))}
+        print(f"[pending] kept '{record['headline'][:50]}' -> posted by the next run today if Meta is back")
+    except Exception as e:
+        print(f"[pending] could not keep the post: {e}")
+
+
+def drop_pending(state):
+    pend = state.pop("pending", None) or {}
+    for f in (pend.get("file"), pend.get("cover")):
+        try:
+            if f and os.path.exists(f):
+                os.remove(f)
+        except Exception:
+            pass
+
+
+def catch_up(state):
+    """Post the kept post (save_pending) to Facebook and Instagram; YouTube already has it if it was a Reel."""
+    pend = state.get("pending")
+    if not pend or config.DRY_RUN:
+        return
+    now = datetime.now(timezone.utc)
+    if pend.get("day") != posting_day(now) or not os.path.exists(pend.get("file") or ""):
+        print(f"[pending] '{pend['record'].get('headline', '')[:50]}' is from {pend.get('day')} -> dropped "
+              "(never more than 7 posts a day)")
+        drop_pending(state)
+        return
+    rec, path = dict(pend["record"]), pend["file"]
+    reel_post = rec["format"] == "reel"
+    print(f"[pending] catching up: '{rec['headline'][:60]}' ({rec['format']})")
+    if reel_post:
+        if config.POST_TO_FACEBOOK:
+            try:
+                rec["facebook_reel"] = rec["facebook"] = meta.retry(meta.publish_reel, path, pend["caption"],
+                                                                     what="Facebook Reel (catch-up)")
+                meta.set_reel_cover(rec["facebook"], pend.get("cover"))
+            except Exception as e:
+                rec["facebook_error"] = str(e)[:300]
+                print(f"[pending] Facebook Reel failed: {e}")
+        if config.POST_TO_INSTAGRAM and config.IG_USER_ID:
+            try:
+                rec["instagram"] = meta.retry(meta.post_instagram_reel, path, pend["ig_caption"], pend.get("cover"),
+                                              what="Instagram Reel (catch-up)")
+            except Exception as e:
+                print(f"[pending] Instagram Reel failed: {e}")
+    else:
+        rec.update(meta.publish(path, pend["caption"], pend["ig_caption"]))
+    if not (rec.get("facebook") or rec.get("instagram")):
+        print("[pending] Meta still refuses it -> kept for the next run today")
+        save_state(state)
+        return
+    rec["caught_up"] = now.isoformat(timespec="minutes")
+    if not rec.get("facebook") and config.POST_TO_FACEBOOK:
+        rec["caption"] = pend["caption"]  # retry_facebook posts it from the Instagram copy later
+    state["posted"].append(rec)
+    drop_pending(state)
+    save_state(state)
+    print(f"[pending] '{rec['headline'][:60]}' is posted now")
+
+
 def retry_facebook(state):
     """Owner, 11-29: a post must not be lost when Facebook refuses it for a while (spam limit, server error).
     Posts of the last 6 hours that reached Instagram but not Facebook are posted to Facebook again from the
@@ -509,7 +596,7 @@ def main():
         day = fb_warmup_day(state)
         print(f"[main] Facebook cap {fb_cap(state)} a day" + (f", warm-up day {day + 1}" if day is not None else "")
               + f": slot {slot_hour:02d} UTC goes to Instagram and YouTube only")
-    for step in (retry_facebook, health_check):  # never let a safety step stop the posting
+    for step in (retry_facebook, catch_up, health_check):  # never let a safety step stop the posting
         try:
             step(state)
         except Exception as e:
@@ -521,6 +608,10 @@ def main():
     live = [p for p in state["posted"] if not p.get("dry_run")]  # test runs must not use up topics
     done_keys = {p["key"] for p in live}
     done_topics = {norm(p.get("topic", "")) for p in live}
+    if state.get("pending"):  # the kept post (save_pending) is not written again as a new post
+        done_keys.add(state["pending"]["record"]["key"])
+        done_topics.add(norm(state["pending"]["record"].get("topic", "")))
+        live = live + [state["pending"]["record"]]
 
     items = trends.rank(trends.collect(config.COUNTRIES))
     seen, candidates = set(), []
@@ -937,18 +1028,22 @@ def main():
                 if not config.POST_TO_FACEBOOK:
                     raise RuntimeError("Facebook paused (posting limit cooldown)" if fb_paused(state)
                                        else "Facebook warm-up (fewer Facebook posts for a few days)")
-                record["facebook_reel"] = record["facebook"] = res["facebook"] = meta.publish_reel(video, caption)
+                record["facebook_reel"] = record["facebook"] = res["facebook"] = meta.retry(
+                    meta.publish_reel, video, caption, what="Facebook Reel")
                 meta.set_reel_cover(res["facebook"], p.get("_cover"))  # never raises
             except Exception as e:
                 print(f"[main] Facebook Reel failed: {e}")
                 record["facebook_error"] = str(e)[:300]
             if config.POST_TO_INSTAGRAM and config.IG_USER_ID:  # same Reel on Instagram
                 try:
-                    record["instagram"] = res["instagram"] = meta.post_instagram_reel(video, ig_caption, p.get("_cover"))
+                    record["instagram"] = res["instagram"] = meta.retry(
+                        meta.post_instagram_reel, video, ig_caption, p.get("_cover"), what="Instagram Reel")
                     print(f"[meta] Instagram Reel posted: {record['instagram']}")
                 except Exception as e:
                     print(f"[meta] Instagram Reel failed: {e}")
-            if res and youtube.configured():  # same Reel as a YouTube Short, with YouTube's own title/description/tags
+            # same Reel as a YouTube Short, with YouTube's own title/description/tags. 12-14: also when Meta is down
+            # (YouTube is not Meta); the Facebook/Instagram copy is then caught up later (save_pending)
+            if youtube.configured():
                 try:
                     record["youtube"] = youtube.upload_short(video, p, caption)
                 except Exception as e:
@@ -989,6 +1084,7 @@ def main():
             insights.first_comment(record["instagram"], p.get("first_comment", ""))  # Instagram comments too
         if not config.DRY_RUN and not any(k in res for k in ("facebook", "instagram")):
             print("[main] Upload failed on both platforms.")
+            save_pending(state, record, video or img, caption, ig_caption, p.get("_cover"))
             save_state(state)
             return 1
         if not config.DRY_RUN and not res.get("facebook") and config.POST_TO_FACEBOOK:

@@ -36,7 +36,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35  # 12-14: room for waiting out a short Meta outage (meta.retry)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -99,7 +99,8 @@ jobs:
         run: |
           git config user.name "trend-bot"
           git config user.email "trend-bot@users.noreply.github.com"
-          git add state/
+          git add -A state/
+          git add -A pending/ 2>/dev/null || true  # a post kept during a Meta outage (main.save_pending)
           git diff --cached --quiet && exit 0
           git commit -m "bot: update posted list"
           for i in 1 2 3; do  # someone may have pushed code meanwhile: rebase and retry

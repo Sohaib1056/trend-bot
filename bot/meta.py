@@ -44,6 +44,40 @@ def _check(r, what):
     return data
 
 
+# 12-14: Meta (Facebook, Instagram, WhatsApp) was down for hours and two slots were lost because every upload was
+# tried only once. Temporary errors (5xx, 'retry later', processing failed, timeouts) are now tried again after a
+# wait; a refusal (spam limit, bad token) never is. One shared time budget per run keeps the run inside its limit.
+TRANSIENT = ("(HTTP 5", "is_transient': True", "ProcessingFailedError", "retry your request later",
+             "Please retry", "Read timed out", "Connection aborted", "ConnectionError", "Max retries exceeded",
+             "temporarily unavailable", "'code': 1,", "'code': 2,")
+RETRY_WAITS = (60, 180, 360)  # seconds before the 2nd, 3rd and 4th try
+_RETRY = {"budget": 600.0}    # seconds of waiting allowed in one run, for all uploads together
+
+
+def transient(err):
+    text = str(err)
+    return any(k in text for k in TRANSIENT) and "368" not in text and "limit" not in text.lower()
+
+
+def retry(fn, *args, what="upload", **kw):
+    """fn(*args) again after a wait when Meta fails for a moment. Only safe steps go through here: a failed
+    attempt must not have posted anything (Facebook Reel start/upload, Instagram container, photo upload)."""
+    for wait in (0,) + RETRY_WAITS:
+        if wait:
+            if _RETRY["budget"] < wait:
+                break
+            _RETRY["budget"] -= wait
+            print(f"[meta] {what}: Meta is having trouble -> trying again in {wait // 60} min")
+            time.sleep(wait)
+        try:
+            return fn(*args, **kw)
+        except Exception as e:
+            last = e
+            if not transient(e) or "publish failed" in str(e):  # a refusal, or it may already be live: stop
+                raise
+    raise last
+
+
 def check_connection():
     """Read-only check that the Page token works and belongs to FB_PAGE_ID. Never posts."""
     if not (config.FB_PAGE_ID and config.FB_PAGE_TOKEN):
@@ -226,7 +260,7 @@ def publish(image_path, caption, ig_caption=None):
     fb_photo_id = None
     if config.POST_TO_FACEBOOK:
         try:
-            fb_photo_id, post_id = post_facebook_photo(image_path, caption)
+            fb_photo_id, post_id = retry(post_facebook_photo, image_path, caption, what="Facebook photo")
             result["facebook"] = post_id or fb_photo_id
             result["facebook_photo_id"] = fb_photo_id
             print(f"[meta] Facebook posted: {result['facebook']}")
@@ -235,9 +269,10 @@ def publish(image_path, caption, ig_caption=None):
             print(f"[meta] {e}")
     if config.POST_TO_INSTAGRAM and config.IG_USER_ID:
         try:
-            pid = fb_photo_id or upload_hidden_facebook_photo(image_path)
-            url = photo_public_url(pid)
-            result["instagram"] = post_instagram(url, ig_caption or caption)
+            def ig():
+                pid = fb_photo_id or upload_hidden_facebook_photo(image_path)
+                return post_instagram(photo_public_url(pid), ig_caption or caption)
+            result["instagram"] = retry(ig, what="Instagram photo")
             print(f"[meta] Instagram posted: {result['instagram']}")
         except Exception as e:
             result["instagram_error"] = str(e)

@@ -16,6 +16,7 @@ import os
 import random
 import re
 import subprocess
+import time
 
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
@@ -489,6 +490,7 @@ def _people(post, photo, want):
     return people
 
 
+SEARCH_SECS = 150  # at most this long looking for the Reel's pictures (then reuse what was found)
 MIN_SCENE, MAX_SCENE = 1.0, 2.2  # seconds: a new picture at least every ~2s (owner: more scenes)
 REEL_LEN = 15.0  # Reels run 15 seconds...
 MAX_LEN = 17.0   # ...or up to 17 when the full story needs it (owner's rule)
@@ -526,6 +528,9 @@ def _planned_scenes(post, photo, words, duration):
     story = (post["headline"] + " " + str(post.get("voiceover", ""))).lower()
     world = sorted(STAR_WORLD.get(main, []), key=lambda t: not any(w in story for w in re.findall(r"[a-z0-9]{4,}", t.lower())))
     seen, clips_cache, out, stills, credits, used = set(), {}, [], {}, [], set()
+    # 12-14: a story with no real pictures (a cat on a Cybercab) made the run judge 150+ photos for 15 minutes and
+    # used up the free judge quota; after SEARCH_SECS the remaining scenes reuse the scenes already found
+    deadline = time.monotonic() + SEARCH_SECS
     shown = collections.Counter()  # fallback photos taken from each article
     def key(item):  # clips by file, photos (and faces) by object
         first = item[0] if isinstance(item, tuple) else item
@@ -566,14 +571,19 @@ def _planned_scenes(post, photo, words, duration):
         kind = item = None
         if k == 0 and people:  # owner's rule: the person's face once, at the start; then real scenes
             kind, item = "face", people[0]
-        for kd, fn in ([] if kind else tries):
+        late = time.monotonic() > deadline
+        if late and not kind and out:
+            print(f"[reel] picture search over {SEARCH_SECS}s -> reusing this Reel's scenes")
+        for kd, fn in ([] if kind or (late and out) else tries):
             item = fn()
             if item is not None:
                 kind = kd
                 break
-        if kind is None:  # another professional real photo: the story's other articles, then the star's world
+        if kind is None and not late:  # another professional real photo: the story's articles, then the star's world
             pool = [w for w in wikis + world if w.lower() != main.lower()]
-            for w in sorted(pool, key=lambda w: shown[w]):  # a different article each time (not 5x Cybertruck)
+            for w in sorted(pool, key=lambda w: shown[w])[:4]:  # a different article each time (not 5x Cybertruck)
+                if time.monotonic() > deadline:
+                    break
                 item = new_photo(lambda: _wiki_photos(w, line, seen, skip, tries=2))
                 if item is not None:
                     kind = "photo"

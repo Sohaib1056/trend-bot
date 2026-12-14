@@ -408,6 +408,12 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
 - **12-11 (owner) one-time promo Reel** `bot/promo.py`: the owner's company video (KhalisGhar pink salt, `promo/pink-salt-usa.mp4`)
   posted once on Facebook + Instagram after the 3:05 PM ET post (window 20:10-04:00 UTC), WhatsApp number in the
   caption; runs after `main()` in every run, per-platform retry, state in `state['promos']`; 8 posts that day (owner OK).
+- **12-14 Meta outage fix** (Facebook/Instagram/WhatsApp down ~04-06 UTC, 2 slots lost): `meta.retry` tries safe
+  upload steps again after 1/3/6 min on temporary errors (5xx, retry later, ProcessingFailedError), never on refusals
+  or a failed publish step; 10 min wait budget per run; workflow timeout 35 min. YouTube uploads even if Meta fails.
+  A post that reached neither Facebook nor Instagram is kept in `pending/` (`state['pending']`, committed by the
+  workflow) and posted by the next run of the same New York day (`catch_up`); dropped after that day (max 7/day).
+  Reel picture search capped at `reel.SEARCH_SECS` = 150 s (a cat story judged 150+ photos for 15 min).
 
 ## 9. Known gotchas (for whoever edits the code)
 
