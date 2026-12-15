@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-14 23:07 UTC_
+_Updated 2026-12-15 00:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (1052.7), TECH (866.4), BUSINESS (832.4)
+Best categories: CELEBRITY (1052.7), TECH (862.0), BUSINESS (832.4)
 Weakest categories: SPORTS (206.7), MUSIC (107.0)
-Format: reel (830.4, 181 posts), photo (559.8, 68 posts)
+Format: reel (826.0, 182 posts), photo (560.8, 67 posts)
 Best posting slots (UTC): 21:00 (3813.2), 02:00 (1140.3), 22:00 (929.0)
-Best faces on this page (avg views per post): Elon Musk 2422 (236 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Deontay Wilder 821 (1 posts), Mark Zuckerberg 665 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.3 s on average
-Instagram last 7 days, per post: views 138, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 229 views per Short (31 Shorts)
+Best faces on this page (avg views per post): Elon Musk 2417 (236 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Deontay Wilder 821 (1 posts), Mark Zuckerberg 665 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.2 s on average
+Instagram last 7 days, per post: views 136, likes 18, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 222 views per Short (32 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk’s Tesla adopts Cybercab inverter for 2026 Model 3 (7437.8) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14T23:10 | reel | TECH | Elon Musk calls Nvidia chips the best while building own | 52 | 4 | 1 | 0 | 4.9 | 38/9/3/0/0 | 0 | 21.4 |
 | 2026-12-14T22:20 | reel | SCIENCE | Elon Musk’s Falcon 9 boosts payload by 46% | 10 | 2 | 0 | 0 | 0.0 | 5/0/1/0/0 | 0 | 6.0 |
 | 2026-12-14T20:08 | reel | TECH | Elon Musk's robotaxi Superchargers cause share surge | 152 | 7 | 10 | 0 | 12.1 | 82/13/7/0/0 | 54 | 74.4 |
 | 2026-12-14T02:16 | reel | BUSINESS | Elon Musk’s Tesla stock just dropped 15 percent in a week | 624 | 31 | 10 | 0 | 7.7 | 189/18/10/0/0 | 217 | 216.8 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-09T02:12 | reel | TECH | SpaceX Dragon 2 pushed away from broken rocket | 910 | 33 | 5 | 0 | 7.3 | 178/20/7/1/1 | 1 | 263.0 |
 | 2026-12-09T00:09 | photo | TECH | Elon Musk's Vegas Loop gets new airport stations approved | 450 | 32 | 16 | 4 |  | 20/8/3/1/1 |  | 208.0 |
 | 2026-12-08T23:12 | reel | BUSINESS | Elon Musk Quadruples Cybertruck fee, Cancels Taiwan reservations | 457 | 10 | 12 | 0 | 8.9 |  | 285 | 147.4 |
-| 2026-12-08T22:09 | reel | TECH | Musk’s SolarCity opens triple‑size Buffalo plant | 817 | 35 | 12 | 0 | 13.0 | 190/28/7/1/2 | 120 | 269.4 |
