@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-16 02:07 UTC_
+_Updated 2026-12-16 04:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (960.8), TECH (830.6), BUSINESS (827.8)
+Best categories: CELEBRITY (960.8), BUSINESS (827.8), TECH (826.7)
 Weakest categories: SPORTS (217.5), MUSIC (105.6)
-Format: reel (804.9, 181 posts), photo (549.1, 68 posts)
-Best posting slots (UTC): 02:00 (1123.1), 22:00 (939.2), 20:00 (824.3)
+Format: reel (802.8, 181 posts), photo (549.1, 68 posts)
+Best posting slots (UTC): 02:00 (1093.8), 22:00 (939.3), 20:00 (841.6)
 Best faces on this page (avg views per post): Elon Musk 2366 (234 posts), Satya Nadella 1088 (1 posts), Deontay Wilder 918 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 694 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.7 s on average
-Instagram last 7 days, per post: views 138, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 208 views per Short (33 Shorts)
+Facebook Reels last 7 days: people watch 9.8 s on average
+Instagram last 7 days, per post: views 136, likes 18, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 209 views per Short (33 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk faces $450 billion two-day wipeout (6607.8) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,8 +19,9 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16T02:09 | reel | TECH | Tesla secures key EU assisted‑driving nod | 52 | 2 | 1 | 0 | 9.2 | 52/10/6/0/0 | 13 | 17.4 |
 | 2026-12-16T00:07 | photo | CELEBRITY | Elon Musk declares Tesla ownership optional as board planned | 120 | 10 | 2 | 1 |  | 9/1/2/0/0 |  | 53.0 |
-| 2026-12-15T23:10 | reel | TV & FILM | Meryl Streep Voices Aslan in New Narnia Trailer | 46 | 2 | 0 | 0 | 3.6 | 3/0/1/0/0 | 0 | 13.2 |
+| 2026-12-15T23:10 | reel | TV & FILM | Meryl Streep Voices Aslan in New Narnia Trailer | 245 | 4 | 0 | 0 | 4.9 | 36/2/1/0/0 | 2 | 57.0 |
 | 2026-12-15T22:08 | reel | TECH | Elon Musk Starlink licence granted in Syria | 276 | 4 | 9 | 0 | 6.2 | 180/24/9/20/0 | 76 | 90.2 |
 | 2026-12-15T20:09 | reel | BUSINESS | Elon Musk predicts SpaceX stock triples by 2027 | 319 | 8 | 3 | 0 | 7.8 | 185/29/9/6/1 | 2 | 88.8 |
 | 2026-12-15T05:07 | photo | TECH | Elon Musk shuts Starship engines 1 second early | 510 | 45 | 31 | 5 |  | 92/16/5/7/0 |  | 291.0 |
@@ -46,16 +47,15 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 667 | 11 | 0 | 0 | 6.0 | 125/6/1/0/0 | 324 | 155.4 |
 | 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 1042 | 84 | 13 | 0 | 8.3 | 200/29/7/4/0 | 256 | 415.4 |
 | 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 483 | 29 | 19 | 7 |  | 58/15/12/0/1 |  | 217.6 |
-| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 413 | 1 | 7 | 0 | 4.9 | 82/1/2/0/0 | 507 | 105.6 |
-| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 640 | 39 | 8 | 0 | 20.9 | 206/26/6/1/0 | 311 | 230.0 |
-| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 17159 | 512 | 55 | 0 | 15.9 | 199/19/6/0/1 | 108 | 4620.8 |
-| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 1065 | 81 | 39 | 13 |  | 51/11/5/7/0 |  | 498.0 |
+| 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 413 | 1 | 7 | 0 | 4.9 | 83/1/2/0/0 | 507 | 105.6 |
+| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 641 | 39 | 8 | 0 | 20.9 | 206/26/6/1/0 | 311 | 230.2 |
+| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 20069 | 549 | 55 | 0 | 15.9 | 199/19/6/0/1 | 108 | 5276.8 |
+| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 1067 | 81 | 39 | 13 |  | 51/11/5/7/0 |  | 498.4 |
 | 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 864 | 30 | 16 | 0 | 11.1 | 197/26/10/4/1 | 197 | 280.8 |
-| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 1021 | 88 | 22 | 0 | 8.9 | 197/26/12/1/3 | 111 | 446.2 |
+| 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 1022 | 89 | 22 | 0 | 8.9 | 198/26/12/1/3 | 111 | 448.4 |
 | 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 594 | 34 | 16 | 6 |  | 50/8/5/7/0 |  | 240.8 |
-| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1226 | 109 | 17 | 0 | 8.2 | 211/25/6/3/0 | 296 | 514.2 |
-| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1824 | 139 | 29 | 0 | 10.2 | 229/24/3/9/2 | 341 | 729.8 |
-| 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1320 | 58 | 25 | 0 | 9.2 | 236/37/12/1/4 | 269 | 455.0 |
+| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1233 | 109 | 17 | 0 | 8.2 | 211/25/6/3/0 | 296 | 515.6 |
+| 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1832 | 141 | 29 | 0 | 10.1 | 229/24/3/9/2 | 341 | 735.4 |
+| 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1321 | 58 | 25 | 0 | 9.2 | 236/37/12/1/4 | 269 | 455.2 |
 | 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 870 | 65 | 9 | 6 |  | 59/10/3/0/0 |  | 337.0 |
 | 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1201 | 63 | 14 | 0 | 8.0 | 203/25/7/2/0 | 101 | 408.2 |
-| 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 4105 | 333 | 53 | 0 | 12.0 | 194/35/15/5/3 | 86 | 1646.0 |
