@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-15 23:07 UTC_
+_Updated 2026-12-16 00:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
 Best categories: CELEBRITY (1061.3), TECH (830.0), BUSINESS (816.1)
 Weakest categories: SPORTS (216.4), MUSIC (105.6)
-Format: reel (804.7, 181 posts), photo (550.4, 68 posts)
-Best posting slots (UTC): 02:00 (1122.5), 22:00 (937.8), 20:00 (822.5)
-Best faces on this page (avg views per post): Elon Musk 2356 (235 posts), Satya Nadella 1088 (1 posts), Deontay Wilder 907 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 692 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.9 s on average
-Instagram last 7 days, per post: views 135, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 216 views per Short (33 Shorts)
+Format: reel (800.4, 182 posts), photo (556.2, 67 posts)
+Best posting slots (UTC): 02:00 (1122.5), 22:00 (937.9), 20:00 (822.5)
+Best faces on this page (avg views per post): Elon Musk 2364 (234 posts), Satya Nadella 1088 (1 posts), Deontay Wilder 907 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 692 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 9.8 s on average
+Instagram last 7 days, per post: views 132, likes 17, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 207 views per Short (33 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk faces $450 billion two-day wipeout (6607.8) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15T23:10 | reel | TV & FILM | Meryl Streep Voices Aslan in New Narnia Trailer | 46 | 2 | 0 | 0 | 3.6 | 3/0/1/0/0 | 0 | 13.2 |
 | 2026-12-15T22:08 | reel | TECH | Elon Musk Starlink licence granted in Syria | 127 | 1 | 8 | 0 | 8.3 | 60/9/4/0/0 | 41 | 51.4 |
 | 2026-12-15T20:09 | reel | BUSINESS | Elon Musk predicts SpaceX stock triples by 2027 | 104 | 3 | 1 | 0 | 8.5 | 67/11/6/0/0 | 0 | 29.8 |
 | 2026-12-15T05:07 | photo | TECH | Elon Musk shuts Starship engines 1 second early | 497 | 44 | 31 | 5 |  | 88/16/5/7/0 |  | 286.4 |
@@ -45,7 +46,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 1041 | 84 | 13 | 0 | 8.3 | 200/29/7/4/0 | 256 | 415.2 |
 | 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 483 | 29 | 19 | 7 |  | 58/15/12/0/1 |  | 217.6 |
 | 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 413 | 1 | 7 | 0 | 4.9 | 82/1/2/0/0 | 507 | 105.6 |
-| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 638 | 39 | 8 | 0 | 21.0 | 206/26/6/1/0 | 311 | 229.6 |
+| 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 640 | 39 | 8 | 0 | 20.9 | 206/26/6/1/0 | 311 | 230.0 |
 | 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 17159 | 512 | 55 | 0 | 15.9 | 199/19/6/0/1 | 108 | 4620.8 |
 | 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 1065 | 81 | 39 | 13 |  | 51/11/5/7/0 |  | 498.0 |
 | 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 864 | 30 | 16 | 0 | 11.1 | 197/26/10/4/1 | 197 | 280.8 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1201 | 63 | 14 | 0 | 8.0 | 203/25/7/2/0 | 101 | 408.2 |
 | 2026-12-10T02:08 | reel | TECH | Builder puts 300 HP Audi V8 in Cybertruck bike | 4105 | 333 | 53 | 0 | 12.0 | 194/35/15/5/3 | 86 | 1646.0 |
 | 2026-12-10T00:07 | photo | TECH | Elon Musk ships Super Heavy booster to Florida | 776 | 64 | 14 | 6 |  | 113/26/4/1/1 |  | 331.2 |
-| 2026-12-09T23:10 | reel | BUSINESS | Elon Musk leads $849 billion empire and new government agency | 530 | 14 | 1 | 0 | 7.1 | 214/26/7/6/0 | 299 | 137.0 |
