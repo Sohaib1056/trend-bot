@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-16 04:06 UTC_
+_Updated 2026-12-16 05:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (960.8), BUSINESS (827.8), TECH (826.7)
+Best categories: CELEBRITY (967.2), BUSINESS (828.2), TECH (827.0)
 Weakest categories: SPORTS (217.5), MUSIC (105.6)
-Format: reel (802.8, 181 posts), photo (549.1, 68 posts)
-Best posting slots (UTC): 02:00 (1093.8), 22:00 (939.3), 20:00 (841.6)
-Best faces on this page (avg views per post): Elon Musk 2366 (234 posts), Satya Nadella 1088 (1 posts), Deontay Wilder 918 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 694 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.8 s on average
-Instagram last 7 days, per post: views 136, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 209 views per Short (33 Shorts)
+Format: reel (798.8, 182 posts), photo (555.0, 67 posts)
+Best posting slots (UTC): 02:00 (1094.1), 22:00 (939.7), 20:00 (842.3)
+Best faces on this page (avg views per post): Elon Musk 2376 (233 posts), Satya Nadella 1088 (1 posts), Deontay Wilder 918 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 695 (2 posts), OpenAI 706 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 9.7 s on average
+Instagram last 7 days, per post: views 133, likes 17, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 203 views per Short (34 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk faces $450 billion two-day wipeout (6607.8) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,24 +19,25 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16T04:09 | reel | AI | Sam Altman calls OpenAI's new release iPhone moment | 55 | 3 | 0 | 0 | 6.2 | 9/0/1/0/0 | 15 | 17.0 |
 | 2026-12-16T02:09 | reel | TECH | Tesla secures key EU assisted‑driving nod | 52 | 2 | 1 | 0 | 9.2 | 52/10/6/0/0 | 13 | 17.4 |
-| 2026-12-16T00:07 | photo | CELEBRITY | Elon Musk declares Tesla ownership optional as board planned | 120 | 10 | 2 | 1 |  | 9/1/2/0/0 |  | 53.0 |
+| 2026-12-16T00:07 | photo | CELEBRITY | Elon Musk declares Tesla ownership optional as board planned | 257 | 20 | 6 | 4 |  | 9/1/2/0/0 |  | 115.4 |
 | 2026-12-15T23:10 | reel | TV & FILM | Meryl Streep Voices Aslan in New Narnia Trailer | 245 | 4 | 0 | 0 | 4.9 | 36/2/1/0/0 | 2 | 57.0 |
-| 2026-12-15T22:08 | reel | TECH | Elon Musk Starlink licence granted in Syria | 276 | 4 | 9 | 0 | 6.2 | 180/24/9/20/0 | 76 | 90.2 |
-| 2026-12-15T20:09 | reel | BUSINESS | Elon Musk predicts SpaceX stock triples by 2027 | 319 | 8 | 3 | 0 | 7.8 | 185/29/9/6/1 | 2 | 88.8 |
-| 2026-12-15T05:07 | photo | TECH | Elon Musk shuts Starship engines 1 second early | 510 | 45 | 31 | 5 |  | 92/16/5/7/0 |  | 291.0 |
-| 2026-12-15T04:09 | reel | AI | Dario Amodei admits Anthropic doesn't know AI workings | 515 | 16 | 6 | 0 | 21.2 | 81/3/1/0/0 | 41 | 153.0 |
-| 2026-12-15T02:11 | reel | POLITICS | Elon Musk's DOGE plan to delete itself | 835 | 45 | 10 | 0 | 9.0 | 211/28/11/2/1 | 143 | 287.0 |
-| 2026-12-15T00:07 | photo | BUSINESS | Elon Musk's Tesla loses takeover premium, trades at 200x earnings | 757 | 34 | 16 | 6 |  | 55/12/5/0/0 |  | 273.4 |
-| 2026-12-14T23:10 | reel | TECH | Elon Musk calls Nvidia chips the best while building own | 574 | 20 | 4 | 0 | 8.3 | 188/26/7/1/3 | 16 | 166.8 |
-| 2026-12-14T22:20 | reel | SCIENCE | Elon Musk’s Falcon 9 boosts payload by 46% | 985 | 58 | 20 | 0 | 10.0 | 40/9/7/0/0 | 0 | 373.0 |
-| 2026-12-14T20:08 | reel | TECH | Elon Musk's robotaxi Superchargers cause share surge | 1258 | 58 | 17 | 0 | 10.5 | 210/30/9/0/1 | 354 | 418.6 |
-| 2026-12-14T02:16 | reel | BUSINESS | Elon Musk’s Tesla stock just dropped 15 percent in a week | 878 | 40 | 11 | 0 | 8.2 | 193/18/10/0/0 | 240 | 288.6 |
-| 2026-12-14T00:07 | photo | TECH | Elon Musk's Cybertruck takes #1 spot in J.D. Power reliability ranking | 844 | 48 | 24 | 9 |  | 41/12/8/2/0 |  | 342.8 |
-| 2026-12-13T23:08 | reel | BUSINESS | Mark Zuckerberg passes Larry Page to become world's third-richest | 660 | 10 | 1 | 0 | 8.2 | 128/1/1/0/0 | 70 | 155.0 |
+| 2026-12-15T22:08 | reel | TECH | Elon Musk Starlink licence granted in Syria | 317 | 6 | 9 | 0 | 6.7 | 180/24/9/20/0 | 76 | 102.4 |
+| 2026-12-15T20:09 | reel | BUSINESS | Elon Musk predicts SpaceX stock triples by 2027 | 391 | 8 | 3 | 0 | 7.5 | 185/29/9/6/1 | 2 | 103.2 |
+| 2026-12-15T05:07 | photo | TECH | Elon Musk shuts Starship engines 1 second early | 528 | 46 | 31 | 5 |  | 92/16/5/7/0 |  | 296.6 |
+| 2026-12-15T04:09 | reel | AI | Dario Amodei admits Anthropic doesn't know AI workings | 584 | 16 | 6 | 0 | 20.4 | 81/3/1/0/0 | 41 | 166.8 |
+| 2026-12-15T02:11 | reel | POLITICS | Elon Musk's DOGE plan to delete itself | 861 | 47 | 11 | 0 | 9.1 | 211/28/11/2/1 | 143 | 299.2 |
+| 2026-12-15T00:07 | photo | BUSINESS | Elon Musk's Tesla loses takeover premium, trades at 200x earnings | 791 | 35 | 16 | 6 |  | 55/12/5/0/0 |  | 282.2 |
+| 2026-12-14T23:10 | reel | TECH | Elon Musk calls Nvidia chips the best while building own | 575 | 20 | 4 | 0 | 8.3 | 188/26/7/1/3 | 16 | 167.0 |
+| 2026-12-14T22:20 | reel | SCIENCE | Elon Musk’s Falcon 9 boosts payload by 46% | 994 | 58 | 20 | 0 | 10.0 | 40/9/7/0/0 | 0 | 374.8 |
+| 2026-12-14T20:08 | reel | TECH | Elon Musk's robotaxi Superchargers cause share surge | 1309 | 58 | 17 | 0 | 10.3 | 210/30/9/0/1 | 354 | 428.8 |
+| 2026-12-14T02:16 | reel | BUSINESS | Elon Musk’s Tesla stock just dropped 15 percent in a week | 883 | 40 | 11 | 0 | 8.2 | 193/18/10/0/0 | 240 | 289.6 |
+| 2026-12-14T00:07 | photo | TECH | Elon Musk's Cybertruck takes #1 spot in J.D. Power reliability ranking | 850 | 48 | 24 | 9 |  | 41/12/8/2/0 |  | 344.0 |
+| 2026-12-13T23:08 | reel | BUSINESS | Mark Zuckerberg passes Larry Page to become world's third-richest | 661 | 10 | 1 | 0 | 8.2 | 128/1/1/0/0 | 70 | 155.2 |
 | 2026-12-13T22:18 | reel | CELEBRITY | Elon Musk named shadow president amid 2026 controversy | 597 | 14 | 12 | 0 | 7.3 | 103/14/6/3/0 | 290 | 183.4 |
-| 2026-12-13T20:10 | reel | CELEBRITY | In 2022 Elon Musk banned flight tracker and top journalists | 1188 | 54 | 18 | 0 | 8.1 | 207/24/7/3/0 | 306 | 399.6 |
-| 2026-12-13T05:09 | photo | TECH | How Elon Musk saved Tesla from bankruptcy | 2081 | 127 | 54 | 33 |  | 54/14/6/0/1 |  | 838.2 |
+| 2026-12-13T20:10 | reel | CELEBRITY | In 2022 Elon Musk banned flight tracker and top journalists | 1195 | 54 | 18 | 0 | 8.2 | 207/24/7/3/0 | 306 | 401.0 |
+| 2026-12-13T05:09 | photo | TECH | How Elon Musk saved Tesla from bankruptcy | 2093 | 127 | 54 | 33 |  | 54/14/6/0/1 |  | 840.6 |
 | 2026-12-13T04:10 | reel | SPORTS | Deontay Wilder was knocked out by Martin Bakole in Cardiff | 918 | 21 | 18 | 0 | 7.0 | 131/1/2/0/0 | 553 | 279.6 |
 | 2026-12-13T02:11 | reel | CELEBRITY | Elon Musk quit Stanford PhD after two days | 1491 | 93 | 29 | 0 | 11.8 | 181/15/4/0/0 | 317 | 571.2 |
 | 2026-12-13T00:08 | photo | BUSINESS | Elon Musk’s foundation holds $14 billion in assets | 858 | 55 | 30 | 9 |  | 54/14/6/0/0 |  | 377.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-10T22:08 | reel | TECH | Elon Musk declares Optimus will mirror humans by 2027 | 1832 | 141 | 29 | 0 | 10.1 | 229/24/3/9/2 | 341 | 735.4 |
 | 2026-12-10T20:09 | reel | TECH | Elon Musk pledged $1B, donated $50M to OpenAI | 1321 | 58 | 25 | 0 | 9.2 | 236/37/12/1/4 | 269 | 455.2 |
 | 2026-12-10T05:12 | photo | TECH | Elon Musk faked supercomputer to land $307 million Zip2 deal | 870 | 65 | 9 | 6 |  | 59/10/3/0/0 |  | 337.0 |
-| 2026-12-10T04:09 | reel | BUSINESS | Elon Musk says carrier cartel blocks Starlink Mobile | 1201 | 63 | 14 | 0 | 8.0 | 203/25/7/2/0 | 101 | 408.2 |
