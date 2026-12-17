@@ -24,6 +24,26 @@ PROMOS = [
             "#PinkSalt #HimalayanSalt #KhalisGhar #NaturalSalt"
         ),
     },
+    {
+        "key": "khalisghar-importers-2026-12-17",
+        # owner, 12-17: brand Reel for IMPORTERS, right after the 9:05 PM New York post (02:05 UTC, the page's
+        # best slot now); the 11:05 PM / 12:05 AM runs post it if that run is missed. 8 posts that day (owner OK).
+        "start": "2026-12-18T02:00+00:00",
+        "end": "2026-12-18T06:00+00:00",
+        "video": "promo/khalisghar-importers.mp4",
+        "caption": (
+            "🏔️ Importers & distributors in the USA: looking for a reliable supplier of Himalayan Pink Salt?\n\n"
+            "KhalisGhar exports 100% natural Himalayan pink salt, mined in Pakistan's Salt Range and packed clean "
+            "for export.\n\n"
+            "✅ Bulk & wholesale orders\n"
+            "✅ Fine, coarse & chunk grades\n"
+            "✅ Retail jars, bulk bags or your own private label\n"
+            "✅ Export-ready packing & shipping to the USA\n\n"
+            "📲 For price list, samples & orders, WhatsApp: +92 324 9620631\n"
+            "Send us your product, quantity & city, and we'll reply with a quote.\n\n"
+            "#HimalayanPinkSalt #PinkSaltSupplier #WholesaleSalt #PrivateLabel #KhalisGhar"
+        ),
+    },
 ]
 
 
