@@ -386,7 +386,8 @@ def _voice_text(post):
     text = text.translate(str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "‑": "-", "–": ", ", "—": ", "}))
     text = re.sub(r"[*#_]|[^\x00-ɏ\s]", "", text).strip()  # drop emoji
     # owner, 12-11: one voice for Facebook, Instagram AND YouTube -> 'follow or subscribe'
-    return f"{text} Follow or subscribe to Hype Atlas for {post.get('_follow') or FOLLOW_PROMISE}."  # series: 'part 5 tomorrow'
+    greet = (" " + post["_greeting"]) if post.get("_greeting") else ""  # owner, 12-17: 'Merry Christmas from Hype Atlas!'
+    return f"{text}{greet} Follow or subscribe to Hype Atlas for {post.get('_follow') or FOLLOW_PROMISE}."  # series: 'part 5 tomorrow'
 
 
 KOKORO_FILES = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"

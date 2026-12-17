@@ -7,7 +7,7 @@ import sys
 import requests
 from datetime import datetime, timedelta, timezone
 
-from . import ai, config, growth, insights, meta, poster, reel, trends, youtube
+from . import ai, config, growth, holiday, insights, meta, poster, reel, trends, youtube
 
 # extra safety net on top of the AI's own rules
 BLOCK_WORDS = re.compile(
@@ -667,6 +667,38 @@ def main():
         else:  # nothing safe is trending: the slot stays an Elon slot
             print(f"[main] trending slot {slot_now:%H}:00 UTC: no safe trending topic -> star post instead")
             star_slots.add(slot_now.hour)
+    hol, hol_key, angle = holiday.theme(slot_now), "", None  # owner, 12-17: Christmas / New Year slots
+    if hol and hol != "elon_newyear":
+        # 24-25 Dec, 31 Dec, 1 Jan: a true, warm holiday story instead of Elon (fresh holiday news first, else a
+        # real Wikipedia story the page has not told yet)
+        star_slots.discard(slot_now.hour)
+        pool = []
+        for q in holiday.NEWS_QUERIES.get(hol, [])[:3]:
+            try:
+                news = [n for n in trends.article_facts(q, want=3) if not BLOCK_WORDS.search(n["title"] + " " + n["snippet"])]
+            except Exception as e:
+                print(f"[holiday] news for '{q}' failed: {e}")
+                news = []
+            if news:
+                pool.append({"topic": q, "traffic": "", "country": "US", "source": "holiday", "news": news,
+                             "power": 1, "trends": ["holiday"], "countries": ["US"]})
+        st = holiday.story(slot_now, state)
+        what = "a true holiday story from the Wikipedia text"
+        if st:
+            try:
+                ft = trends.person_facts(st[1])
+                ft["topic"] = f"{st[1]} story"
+                pool.append(ft)
+                what = st[2] + f" (topic exactly '{st[1]} story', from the Wikipedia text)"
+                hol_key = f"{hol}:{st[0]}"
+            except Exception as e:
+                print(f"[holiday] story '{st[1]}' failed: {e}")
+        if pool:
+            candidates, special = pool, holiday.prompt(hol, slot_now, what)
+            print(f"[holiday] {hol} slot {slot_now:%H}:00 UTC -> {len(pool)} topics, story: {st[1] if st else '-'}")
+        else:  # nothing found at all: the slot stays a normal Elon slot (never empty)
+            hol = ""
+            star_slots.add(slot_now.hour)
     if (all_star or choose_format(state) == "reel") and slot_now is not None and slot_now.hour in star_slots:
         # the page's best slot always gets a Reel about its best-performing face: fresh news, else facts & stats
         star = insights.star_face(state)
@@ -767,6 +799,32 @@ def main():
                            f"chapter from a different angle: {' | '.join(recent) or 'none'}\n\n")
                 print(f"[main] life-story slot {slot_now:%H}:00 UTC -> {star}: {ch[1]}")
                 break
+    if hol == "elon_newyear" and star:  # 26-30 Dec: Elon with a New Year touch
+        angle = holiday.elon_angle(slot_now, state)
+        if angle:  # 6:05 PM: a New Year look at Elon (his 2026, his 2027 plans...), a different angle each day
+            news = []
+            for q in angle[2]:
+                try:
+                    news += trends.article_facts(q, want=3, recent=False)
+                except Exception as e:
+                    print(f"[holiday] news for '{q}' failed: {e}")
+            try:
+                news += trends.person_facts(star)["news"][:2]
+            except Exception as e:
+                print(f"[holiday] facts for {star} failed: {e}")
+            news = [n for n in news if not BLOCK_WORDS.search(n["title"] + " " + n["snippet"])][:6]
+            if news:
+                topic = f"{star} {angle[0]}"
+                candidates = [{"topic": topic, "traffic": "", "country": "US", "source": "holiday", "news": news,
+                               "power": 1, "focus": True, "trends": ["new year"], "countries": ["US"]}]
+                facts_topic, hol_key = norm(topic), f"elon_newyear:{angle[0]}"
+                special = holiday.elon_prompt(angle)
+                print(f"[holiday] New Year Elon slot -> {angle[1]} ({len(news)} reports)")
+            else:
+                special = holiday.ELON_TOUCH + special
+        else:  # 11:05 PM: his fresh news, told with a New Year feel
+            special = holiday.ELON_TOUCH + special
+
     def star_only(new):
         """Star slots: only posts about the star (with the star's face), e.g. no faceless 'DOGE records' story."""
         if not star:
@@ -981,6 +1039,10 @@ def main():
             # same words
             follow_line += ("\n⭐ Enjoying Elon's Life series? Send Stars to support the next part!" if part
                             else "\n" + growth.pick(growth.STARS_LINES, hour))
+        if hol:  # owner, 12-17: holiday greeting in the caption, the voice and the first hashtags
+            follow_line = holiday.CAPTION_LINE[hol] + ("\n" + follow_line if follow_line.strip() else "")
+            p["_greeting"] = holiday.GREETING[hol]
+            tags = holiday.TAGS[hol] + [t for t in tags if t.lower() not in {x.lower() for x in holiday.TAGS[hol]}]
         follow_line = follow_line.strip()
         # owner, 12-11: each platform its own way. Facebook: 4 hashtags (owner: 3-5; Instagram-style stacks of 10-15
         # cut reach there); the page tag rides in the follow line, else it is one of the 4
@@ -1004,6 +1066,8 @@ def main():
                   "hook": hook, "first_comment": p.get("first_comment", "")[:200]}  # what the page learns from
         if slot and slot.hour in config.TREND_SLOTS_UTC:  # 12-11 test: world's-top-story slots vs Elon slots
             record["trend"] = True
+        if hol:  # holiday slot: which story was told, so it is never told twice
+            record["holiday"] = hol_key or hol
         if life_key and facts_topic and norm(p.get("topic", "")) == facts_topic:
             record["life"], record["life_part"] = life_key, part  # this chapter is told: the next slot takes another
         if config.DRY_RUN:

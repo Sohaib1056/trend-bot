@@ -414,6 +414,12 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   A post that reached neither Facebook nor Instagram is kept in `pending/` (`state['pending']`, committed by the
   workflow) and posted by the next run of the same New York day (`catch_up`); dropped after that day (max 7/day).
   Reel picture search capped at `reel.SEARCH_SECS` = 150 s (a cat story judged 150+ photos for 15 min).
+- **12-17 Holiday slots** (`bot/holiday.py`): the 6:05 PM / 11:05 PM ET slots (23, 04 UTC) by New York day:
+  24-25 Dec Christmas (fresh Christmas news, else a true Wikipedia story: Christmas truce, NORAD Santa...), 26-30 Dec
+  Elon with a New Year touch (6:05 PM one New Year angle a day: his 2026, 2027 plans, SpaceX/Tesla records, his words;
+  11:05 PM his fresh news), 31 Dec 2026 recap + Times Square countdown, 1 Jan New Year celebrations. Greeting in the
+  voice + caption, holiday hashtags first, `record['holiday']` so no story repeats; nothing found -> normal Elon slot.
+  Owner chose to push without samples; first real check 24 Dec 6:05 PM ET.
 
 ## 9. Known gotchas (for whoever edits the code)
 
