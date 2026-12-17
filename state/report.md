@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-17 20:06 UTC_
+_Updated 2026-12-17 22:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: BUSINESS (839.9), TECH (833.0), CELEBRITY (626.3)
+Best categories: TECH (839.8), BUSINESS (827.7), CELEBRITY (626.3)
 Weakest categories: SPORTS (225.5), MUSIC (107.0)
-Format: reel (791.7, 181 posts), photo (559.0, 68 posts)
-Best posting slots (UTC): 02:00 (1084.5), 22:00 (950.4), 20:00 (778.6)
+Format: reel (791.5, 181 posts), photo (559.0, 68 posts)
+Best posting slots (UTC): 02:00 (1084.5), 22:00 (974.2), 20:00 (760.3)
 Best faces on this page (avg views per post): Elon Musk 2378 (231 posts), Deontay Wilder 990 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 712 (2 posts), Sam Altman 796 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 10.1 s on average
-Instagram last 7 days, per post: views 138, likes 17, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 240 views per Short (34 Shorts)
+Facebook Reels last 7 days: people watch 10.0 s on average
+Instagram last 7 days, per post: views 133, likes 16, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 234 views per Short (34 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk faces $450 billion two-day wipeout (6607.8) | Elon Musk building a 64-foot wall around his data center (6520.4)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-17T20:08 | reel | BUSINESS | Munger told Musk Tesla is a dumb idea | 283 | 3 | 0 | 0 | 6.4 | 37/4/3/0/0 | 63 | 62.6 |
 | 2026-12-17T05:08 | photo | AI | Elon Musk predicts robots create universal epic income | 309 | 32 | 8 | 5 |  | 38/12/6/0/0 |  | 155.8 |
 | 2026-12-17T04:09 | reel | TECH | Google pays $1 B, lets schools opt out of AI | 398 | 19 | 7 | 0 | 7.9 | 71/2/1/0/0 | 35 | 138.6 |
 | 2026-12-17T02:08 | reel | TECH | Elon Musk Tesla Cybercab drives onto Miami Beachwalk | 898 | 33 | 6 | 0 | 11.0 | 213/24/14/2/1 | 62 | 263.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 487 | 29 | 19 | 7 |  | 60/15/12/0/1 |  | 218.4 |
 | 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 420 | 1 | 7 | 0 | 4.9 | 83/1/2/0/0 | 507 | 107.0 |
 | 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 652 | 41 | 8 | 0 | 20.6 | 206/26/6/1/0 | 311 | 236.4 |
-| 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 25522 | 624 | 56 | 0 | 16.1 | 200/19/6/0/1 | 108 | 6520.4 |
