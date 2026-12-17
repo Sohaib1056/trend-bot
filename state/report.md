@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-16 23:06 UTC_
+_Updated 2026-12-17 00:12 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (1052.8), BUSINESS (832.9), TECH (826.6)
+Best categories: CELEBRITY (1052.8), BUSINESS (832.9), TECH (832.5)
 Weakest categories: SPORTS (222.5), MUSIC (106.4)
-Format: reel (809.9, 181 posts), photo (556.9, 68 posts)
-Best posting slots (UTC): 02:00 (1102.4), 22:00 (943.3), 20:00 (849.3)
-Best faces on this page (avg views per post): Elon Musk 2398 (233 posts), Deontay Wilder 962 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 704 (2 posts), Sam Altman 736 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (805.6, 182 posts), photo (562.2, 67 posts)
+Best posting slots (UTC): 02:00 (1102.6), 22:00 (943.3), 20:00 (849.3)
+Best faces on this page (avg views per post): Elon Musk 2406 (232 posts), Deontay Wilder 962 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 704 (2 posts), Sam Altman 736 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 9.8 s on average
-Instagram last 7 days, per post: views 136, likes 18, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 202 views per Short (34 Shorts)
+Instagram last 7 days, per post: views 132, likes 17, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 196 views per Short (34 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk faces $450 billion two-day wipeout (6607.8) | Elon Musk building a 64-foot wall around his data center (6021.0)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16T23:09 | reel | VIRAL | Barack Obama sent his assistant's dating text and it worked | 86 | 1 | 0 | 0 | 6.8 | 9/0/1/0/0 | 78 | 19.2 |
 | 2026-12-16T22:09 | reel | TECH | Elon Musk's SpaceX Develops In-House AI Chip | 75 | 0 | 1 | 0 | 7.5 | 11/1/2/0/0 | 12 | 18.0 |
 | 2026-12-16T20:08 | reel | TECH | Elon Musk asks California for driverless test | 194 | 5 | 1 | 0 | 5.1 | 52/6/3/0/1 | 230 | 51.8 |
 | 2026-12-16T05:08 | photo | TECH | Elon Musk backs Optimus cleaning Cybercabs | 635 | 50 | 32 | 8 |  | 45/10/7/3/0 |  | 329.0 |
@@ -47,15 +48,14 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-12T23:10 | reel | CELEBRITY | Mark Zuckerberg fourth child announced with selfie | 735 | 29 | 15 | 0 | 8.7 | 147/3/1/0/0 | 316 | 250.0 |
 | 2026-12-12T22:10 | reel | TECH | Elon Musk co‑founded OpenAI, then launched xAI | 797 | 46 | 23 | 0 | 14.8 | 35/7/3/0/0 | 262 | 320.4 |
 | 2026-12-12T20:09 | reel | TECH | Elon Musk's Neuralink receives millions from Texas | 951 | 40 | 16 | 0 | 13.0 | 234/36/9/3/3 | 284 | 318.2 |
-| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 527 | 46 | 24 | 14 |  | 126/28/9/0/1 |  | 275.4 |
-| 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 673 | 11 | 0 | 0 | 6.0 | 126/6/1/0/0 | 324 | 156.6 |
+| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 527 | 46 | 24 | 14 |  | 127/28/9/0/1 |  | 275.4 |
+| 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 673 | 11 | 0 | 0 | 6.0 | 127/6/1/0/0 | 324 | 156.6 |
 | 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 1053 | 84 | 13 | 0 | 8.3 | 202/29/7/4/0 | 256 | 417.6 |
 | 2026-12-12T00:08 | photo | TECH | Elon Musk’s SpaceX shares jump 4% after talks end | 486 | 29 | 19 | 7 |  | 58/15/12/0/1 |  | 218.2 |
 | 2026-12-11T23:10 | reel | MUSIC | Gotye sues Doechii for $10 million over sample | 417 | 1 | 7 | 0 | 5.0 | 83/1/2/0/0 | 507 | 106.4 |
 | 2026-12-11T22:07 | reel | TECH | Elon Musk killing Cybertruck for robotaxis | 646 | 40 | 7 | 0 | 20.8 | 206/26/6/1/0 | 311 | 230.2 |
 | 2026-12-11T20:09 | reel | TECH | Elon Musk building a 64-foot wall around his data center | 23315 | 595 | 56 | 0 | 16.1 | 200/19/6/0/1 | 108 | 6021.0 |
-| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 1068 | 81 | 39 | 13 |  | 51/11/5/7/0 |  | 498.6 |
+| 2026-12-11T05:10 | photo | BUSINESS | Elon Musk Founded SpaceX With $100 Million | 1068 | 81 | 39 | 13 |  | 53/11/5/7/0 |  | 498.6 |
 | 2026-12-11T04:09 | reel | BUSINESS | Elon Musk warns debt crisis could trigger Bitcoin surge | 870 | 30 | 16 | 0 | 11.0 | 197/26/10/4/1 | 197 | 282.0 |
 | 2026-12-11T02:10 | reel | TECH | Elon Musk files FCC request for telecom control unit | 1028 | 88 | 22 | 0 | 8.9 | 200/27/13/1/3 | 111 | 447.6 |
-| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 594 | 34 | 16 | 6 |  | 50/8/5/7/0 |  | 240.8 |
-| 2026-12-10T23:10 | reel | TECH | Elon Musk’s Cybercab AI beats human driver in accident avoidance | 1257 | 108 | 17 | 0 | 8.1 | 211/25/6/3/0 | 296 | 518.4 |
+| 2026-12-11T00:10 | photo | TECH | Elon Musk reacquires X.com, sparks debt debate | 594 | 34 | 16 | 6 |  | 51/8/6/7/0 |  | 240.8 |
