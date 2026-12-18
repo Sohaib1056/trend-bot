@@ -1,26 +1,27 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-18 02:07 UTC_
+_Updated 2026-12-18 04:07 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (838.8), BUSINESS (816.8), CELEBRITY (634.4)
-Weakest categories: SPORTS (154.1), MUSIC (109.4)
-Format: reel (791.0, 181 posts), photo (555.3, 68 posts)
-Best posting slots (UTC): 02:00 (1107.4), 22:00 (951.5), 20:00 (764.8)
-Best faces on this page (avg views per post): Elon Musk 2386 (230 posts), Deontay Wilder 991 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 712 (2 posts), Sam Altman 798 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.7 s on average
-Instagram last 7 days, per post: views 127, likes 16, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 221 views per Short (34 Shorts)
-Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6640.4) | Elon Musk faces $450 billion two-day wipeout (6607.8)
+Best categories: TECH (834.8), BUSINESS (823.9), CELEBRITY (634.4)
+Weakest categories: SPORTS (169.9), MUSIC (109.4)
+Format: reel (790.9, 181 posts), photo (544.8, 68 posts)
+Best posting slots (UTC): 02:00 (1078.6), 22:00 (951.5), 20:00 (767.4)
+Best faces on this page (avg views per post): Elon Musk 2371 (230 posts), Deontay Wilder 993 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 712 (2 posts), Sam Altman 798 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 10.5 s on average
+Instagram last 7 days, per post: views 126, likes 16, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 227 views per Short (34 Shorts)
+Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
 FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / likes / comments / shares / saves, YT = YouTube views.
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18T02:08 | reel | VIRAL | Elon Musk's 2008 bankruptcy near miss saved both companies | 39 | 1 | 1 | 0 | 31.6 | 63/11/5/1/0 | 54 | 12.8 |
 | 2026-12-18T00:07 | photo | TECH | Elon Musk: Superintelligence robots only path to avoid bankruptcy | 88 | 7 | 2 | 0 |  | 13/2/2/0/0 |  | 37.6 |
-| 2026-12-17T23:09 | reel | SPORTS | Bucky Irving denies CTE, says he’s not playing | 55 | 0 | 0 | 0 | 1.0 | 0/0/1/0/0 | 34 | 11.0 |
+| 2026-12-17T23:09 | reel | SPORTS | Bucky Irving denies CTE, says he’s not playing | 290 | 0 | 0 | 0 | 5.7 | 114/1/1/0/0 | 294 | 58.0 |
 | 2026-12-17T22:07 | reel | BUSINESS | Musk broke after rocket failures | 287 | 13 | 2 | 0 | 6.8 | 8/3/2/0/0 | 50 | 89.4 |
 | 2026-12-17T20:08 | reel | BUSINESS | Munger told Musk Tesla is a dumb idea | 366 | 6 | 1 | 0 | 6.7 | 122/18/4/0/3 | 69 | 88.2 |
 | 2026-12-17T05:08 | photo | AI | Elon Musk predicts robots create universal epic income | 404 | 37 | 9 | 5 |  | 44/13/6/0/0 |  | 187.8 |
@@ -45,17 +46,16 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-14T22:20 | reel | SCIENCE | Elon Musk’s Falcon 9 boosts payload by 46% | 1308 | 69 | 22 | 0 | 9.0 | 43/10/7/0/0 | 0 | 465.6 |
 | 2026-12-14T20:08 | reel | TECH | Elon Musk's robotaxi Superchargers cause share surge | 1647 | 80 | 18 | 0 | 9.4 | 217/31/9/0/1 | 387 | 543.4 |
 | 2026-12-14T02:16 | reel | BUSINESS | Elon Musk’s Tesla stock just dropped 15 percent in a week | 946 | 46 | 12 | 0 | 7.9 | 201/20/10/0/0 | 239 | 317.2 |
-| 2026-12-14T00:07 | photo | TECH | Elon Musk's Cybertruck takes #1 spot in J.D. Power reliability ranking | 939 | 49 | 25 | 9 |  | 43/12/8/2/0 |  | 366.8 |
+| 2026-12-14T00:07 | photo | TECH | Elon Musk's Cybertruck takes #1 spot in J.D. Power reliability ranking | 941 | 49 | 25 | 9 |  | 43/12/8/2/0 |  | 367.2 |
 | 2026-12-13T23:08 | reel | BUSINESS | Mark Zuckerberg passes Larry Page to become world's third-richest | 679 | 12 | 2 | 0 | 8.3 | 128/1/1/0/0 | 70 | 165.8 |
-| 2026-12-13T22:18 | reel | CELEBRITY | Elon Musk named shadow president amid 2026 controversy | 625 | 14 | 13 | 0 | 7.3 | 111/15/6/3/0 | 291 | 192.0 |
+| 2026-12-13T22:18 | reel | CELEBRITY | Elon Musk named shadow president amid 2026 controversy | 625 | 14 | 13 | 0 | 7.3 | 112/15/6/3/0 | 291 | 192.0 |
 | 2026-12-13T20:10 | reel | CELEBRITY | In 2022 Elon Musk banned flight tracker and top journalists | 1225 | 58 | 19 | 0 | 9.7 | 214/24/7/3/0 | 314 | 418.0 |
-| 2026-12-13T05:09 | photo | TECH | How Elon Musk saved Tesla from bankruptcy | 2172 | 127 | 54 | 33 |  | 57/14/6/0/1 |  | 856.4 |
-| 2026-12-13T04:10 | reel | SPORTS | Deontay Wilder was knocked out by Martin Bakole in Cardiff | 991 | 21 | 18 | 0 | 6.9 | 133/1/2/0/0 | 552 | 294.2 |
+| 2026-12-13T05:09 | photo | TECH | How Elon Musk saved Tesla from bankruptcy | 0 | 127 | 54 | 33 |  | 57/14/6/0/1 |  | 422.0 |
+| 2026-12-13T04:10 | reel | SPORTS | Deontay Wilder was knocked out by Martin Bakole in Cardiff | 993 | 21 | 18 | 0 | 6.9 | 133/1/2/0/0 | 552 | 294.6 |
 | 2026-12-13T02:11 | reel | CELEBRITY | Elon Musk quit Stanford PhD after two days | 1529 | 97 | 31 | 0 | 11.8 | 184/16/4/0/0 | 317 | 592.8 |
-| 2026-12-13T00:08 | photo | BUSINESS | Elon Musk’s foundation holds $14 billion in assets | 879 | 55 | 27 | 9 |  | 57/14/6/0/0 |  | 372.8 |
-| 2026-12-12T23:10 | reel | CELEBRITY | Mark Zuckerberg fourth child announced with selfie | 746 | 30 | 17 | 0 | 8.8 | 157/3/1/0/0 | 316 | 260.2 |
+| 2026-12-13T00:08 | photo | BUSINESS | Elon Musk’s foundation holds $14 billion in assets | 0 | 55 | 27 | 9 |  | 57/14/6/0/0 |  | 197.0 |
+| 2026-12-12T23:10 | reel | CELEBRITY | Mark Zuckerberg fourth child announced with selfie | 746 | 30 | 17 | 0 | 8.8 | 162/3/1/0/0 | 316 | 260.2 |
 | 2026-12-12T22:10 | reel | TECH | Elon Musk co‑founded OpenAI, then launched xAI | 811 | 47 | 24 | 0 | 14.8 | 35/7/3/0/0 | 262 | 328.2 |
-| 2026-12-12T20:09 | reel | TECH | Elon Musk's Neuralink receives millions from Texas | 957 | 41 | 17 | 0 | 13.0 | 234/36/9/3/3 | 284 | 324.4 |
-| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 529 | 46 | 24 | 14 |  | 129/29/9/0/1 |  | 275.8 |
+| 2026-12-12T20:09 | reel | TECH | Elon Musk's Neuralink receives millions from Texas | 957 | 41 | 17 | 0 | 13.0 | 235/36/9/3/3 | 284 | 324.4 |
+| 2026-12-12T05:09 | photo | TECH | Elon Musk lost CEO Seat at X.com in 1999 | 0 | 46 | 24 | 14 |  | 129/29/9/0/1 |  | 170.0 |
 | 2026-12-12T04:08 | reel | SPORTS | Anthony Joshua shocks Tyson Fury, wins third heavyweight title | 675 | 11 | 0 | 0 | 6.0 | 127/6/1/0/0 | 324 | 157.0 |
-| 2026-12-12T02:10 | reel | TECH | Elon Musk's 2016 Model S facelift eliminates the black grille | 1065 | 85 | 14 | 0 | 8.3 | 206/30/7/4/0 | 256 | 425.0 |
