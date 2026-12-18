@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-18 22:07 UTC_
+_Updated 2026-12-18 23:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (836.1), BUSINESS (834.2), CELEBRITY (643.3)
+Best categories: TECH (836.1), BUSINESS (821.6), CELEBRITY (643.3)
 Weakest categories: SPORTS (190.6), MUSIC (110.4)
-Format: reel (781.3, 181 posts), photo (561.3, 68 posts)
-Best posting slots (UTC): 02:00 (1084.7), 22:00 (912.8), 20:00 (770.3)
-Best faces on this page (avg views per post): Elon Musk 2372 (229 posts), Deontay Wilder 1006 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 716 (2 posts), Sam Altman 804 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.5 s on average
-Instagram last 7 days, per post: views 124, likes 15, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 249 views per Short (32 Shorts)
+Format: reel (778.0, 181 posts), photo (561.3, 68 posts)
+Best posting slots (UTC): 02:00 (1084.7), 22:00 (888.6), 20:00 (770.3)
+Best faces on this page (avg views per post): Elon Musk 2367 (229 posts), Deontay Wilder 1006 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 716 (2 posts), Sam Altman 804 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 9.4 s on average
+Instagram last 7 days, per post: views 122, likes 15, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 243 views per Short (33 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Elon Musk faces $450 billion two-day wipeout (6607.8)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18T22:09 | reel | BUSINESS | Elon Musk plans monthly share donations with SpaceX | 35 | 4 | 1 | 0 | 9.2 | 43/8/3/0/0 | 29 | 18.0 |
 | 2026-12-18T21:59 | reel | TECH | Elon Musk's Starship Flight 16 targets historic double landing | 0 | 0 | 0 | 0 | 0.0 | 2/2/1/0/0 |  | 0.0 |
 | 2026-12-18T05:09 | photo | POLITICS | Elon Musk faces Congress over misbehaving cybercabs | 745 | 36 | 15 | 2 |  | 50/12/7/0/0 |  | 272.0 |
 | 2026-12-18T04:09 | reel | TECH | Howard Lutnick Grilled Over Nvidia AI Chip China Diversion | 526 | 14 | 9 | 0 | 7.0 | 43/1/1/0/1 | 159 | 160.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-13T02:11 | reel | CELEBRITY | Elon Musk quit Stanford PhD after two days | 1531 | 96 | 32 | 0 | 11.8 | 184/16/4/0/0 | 317 | 594.2 |
 | 2026-12-13T00:08 | photo | BUSINESS | Elon Musk’s foundation holds $14 billion in assets | 879 | 55 | 29 | 9 |  | 57/14/6/0/0 |  | 378.8 |
 | 2026-12-12T23:10 | reel | CELEBRITY | Mark Zuckerberg fourth child announced with selfie | 749 | 30 | 17 | 0 | 8.9 | 197/3/1/0/0 | 316 | 260.8 |
-| 2026-12-12T22:10 | reel | TECH | Elon Musk co‑founded OpenAI, then launched xAI | 812 | 47 | 24 | 0 | 14.8 | 35/7/3/0/0 | 262 | 328.4 |
