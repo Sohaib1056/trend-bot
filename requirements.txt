@@ -2,3 +2,4 @@ requests>=2.31
 Pillow>=10.0
 imageio-ffmpeg>=0.5
 trafilatura>=1.12
+onnxruntime>=1.17  # 3D motion in Reels (depth model); brings numpy

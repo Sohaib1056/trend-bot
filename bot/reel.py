@@ -131,10 +131,60 @@ def _pixabay_videos(post, want=3, queries=None, context=None, seen=None, max_jud
                 print(f"[reel] clip {h['id']} for '{q}' ({v.get('width')}x{v.get('height')}, {h.get('duration')}s)")
             except Exception as e:
                 print(f"[reel] clip {h.get('id')} failed: {e}")
+    for q in queries:  # owner, 12-19: more real moving footage: Pexels' free videos (same key as the photos)
+        if len(clips) < want and judged < max_judge and q.strip():
+            got, j = _pexels_videos(q, want - len(clips), headline, seen, context, max_judge - judged)
+            clips += got
+            judged += j
     for q in queries:  # Pixabay short: free Wikimedia Commons videos
         if len(clips) < want and q.strip():
             clips += _commons_videos(q, want - len(clips), headline, seen)
     return clips
+
+
+def _pexels_videos(q, want, headline, seen, context=None, max_judge=4):
+    """Free Pexels stock clips (free licence, no credit needed), checked by the judge like the Pixabay ones.
+    Returns ([(path, seconds)], clips judged)."""
+    from .ai import judge_image
+    key = config.PEXELS_API_KEY
+    if not key or want <= 0 or max_judge <= 0:
+        return [], 0
+    try:
+        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
+                         params={"query": q[:100], "per_page": 10, "size": "medium"})
+        vids = [v for v in r.json().get("videos", []) if v.get("duration", 0) >= 3 and f"px{v['id']}" not in seen]
+    except Exception as e:
+        print(f"[reel] Pexels video search failed for '{q}': {e}")
+        return [], 0
+    out, judged = [], 0
+    for v in vids[:4]:
+        if len(out) >= want or judged >= max_judge or len(out) >= 2:
+            break
+        seen.add(f"px{v['id']}")
+        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("link")
+                 and 1280 <= max(f.get("width") or 0, f.get("height") or 0) <= 2160]
+        if not files:
+            continue
+        # vertical first, then the size closest to full HD (4K files are slow to download and cut)
+        f = min(files, key=lambda f: ((f.get("height") or 0) <= (f.get("width") or 1),
+                                      abs(max(f.get("width") or 0, f.get("height") or 0) - 1920)))
+        try:
+            judged += 1
+            score = judge_image(_download(v["image"]), headline, broll=True) if v.get("image") else None
+            if score is not None and (score[0] < (7 if context else 6) or score[1] < 6):
+                print(f"[reel] Pexels clip {v['id']} for '{q}' rejected by the judge")
+                continue
+            path = os.path.join(CLIP_DIR, f"px{v['id']}.mp4")
+            if not os.path.exists(path):
+                data = requests.get(f["link"], timeout=90)
+                data.raise_for_status()
+                with open(path, "wb") as fh:
+                    fh.write(data.content)
+            out.append((path, v.get("duration", 0)))
+            print(f"[reel] Pexels clip {v['id']} for '{q}' ({f.get('width')}x{f.get('height')}, {v.get('duration')}s)")
+        except Exception as e:
+            print(f"[reel] Pexels clip {v.get('id')} failed: {e}")
+    return out, judged
 
 
 SPACE = re.compile(r"\b(space|rocket|launch|nasa|starship|spacex|mars|moon|orbit|astronaut|satellite|starlink|iss)\b", re.I)
@@ -669,6 +719,94 @@ MOVES = [(1.00, 1.16, 0.5, 0.35), (1.16, 1.02, 0.5, 0.3), (1.08, 1.18, 0.3, 0.3)
 FACE_MOVES = [(1.00, 1.12), (1.12, 1.02), (1.04, 1.16)]  # slow push-in / pull-out, face stays in place
 
 
+# ------------------------------------------------------------------ 3D motion (owner, 12-19)
+# Owner: Reels should move like real video, not a slideshow. A free AI depth model (Depth Anything V2 Small,
+# Apache-2.0, 27 MB, runs on the GitHub runner's CPU) sees what is near and what is far in a photo; the camera move
+# then pushes near things (a face, a rocket, a car) more than the background, like a real camera shot. The photo
+# itself is never changed (no AI-made pictures, no deepfake): only how the camera moves over it. Same framing as
+# before (the owner's 27f613f look). Any problem -> the plain Ken Burns move, never a lost Reel.
+DEPTH_MODEL = "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx"
+DEPTH_ON = os.getenv("REEL_3D", "true").strip().lower() not in ("0", "false", "no", "off")
+DEPTH_PUSH, DEPTH_SWAY, MESH = 0.08, 0.03, 20  # near things grow 8% more; a 3% sideways parallax; 20px warp cells
+_DEPTH = {"session": None, "failed": False}
+
+
+def _depth_session():
+    if _DEPTH["session"] is not None or _DEPTH["failed"] or not DEPTH_ON:
+        return _DEPTH["session"]
+    try:
+        import onnxruntime as ort
+        cache = os.path.join(os.path.expanduser("~"), ".cache", "depth")
+        os.makedirs(cache, exist_ok=True)
+        target = os.path.join(cache, "depth-anything-v2-small-q.onnx")
+        if not os.path.exists(target):
+            with requests.get(DEPTH_MODEL, stream=True, timeout=120) as r:
+                r.raise_for_status()
+                with open(target + ".part", "wb") as f:
+                    for chunk in r.iter_content(1 << 20):
+                        f.write(chunk)
+            os.replace(target + ".part", target)
+        _DEPTH["session"] = ort.InferenceSession(target, providers=["CPUExecutionProvider"])
+        print("[reel] 3D motion: depth model ready")
+    except Exception as e:
+        _DEPTH["failed"] = True
+        print(f"[reel] 3D motion off for this run ({e}) -> normal zoom")
+    return _DEPTH["session"]
+
+
+def _depth_map(img):
+    """0 = far, 1 = near, for every pixel of img (numpy float32), or None."""
+    sess = _depth_session()
+    if sess is None:
+        return None
+    try:
+        import numpy as np
+        w = 518
+        h = max(14, int(round(img.height * w / img.width / 14)) * 14)
+        x = np.asarray(img.convert("RGB").resize((w, h), Image.BICUBIC), dtype=np.float32) / 255.0
+        x = (x - np.array([0.485, 0.456, 0.406], np.float32)) / np.array([0.229, 0.224, 0.225], np.float32)
+        out = sess.run(None, {"pixel_values": x.transpose(2, 0, 1)[None].astype(np.float32)})[0][0]
+        d = (out - out.min()) / max(1e-6, float(out.max() - out.min()))
+        dm = Image.fromarray((d * 255).astype(np.uint8)).resize(img.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(6))
+        return np.asarray(dm, dtype=np.float32) / 255.0
+    except Exception as e:
+        print(f"[reel] depth failed ({e}) -> normal zoom for this picture")
+        return None
+
+
+def _moving_views(canvas, rects):
+    """The camera windows `rects` [(left, top, w, h) per frame] of canvas, in 3D when the depth model works."""
+    dep = _depth_map(canvas) if len(rects) >= 3 else None  # a single still (the cover) needs no 3D
+    if dep is None:
+        for r in rects:
+            yield _view(canvas, *r)
+        return
+    import numpy as np
+    from PIL import ImageTransform
+    H, W = dep.shape
+    gys = np.arange(0, RH + MESH, MESH, dtype=np.float32)
+    gxs = np.arange(0, RW + MESH, MESH, dtype=np.float32)
+    uy, ux = np.meshgrid(gys / RH - 0.5, gxs / RW - 0.5, indexing="ij")  # -0.5..0.5 across the frame
+    zoom_in = len(rects) < 2 or rects[-1][2] <= rects[0][2]
+    n = len(rects)
+    for i, (left, top, w, h) in enumerate(rects):
+        t = i / max(1, n - 1)
+        e = t * t * (3 - 2 * t)
+        p = e if zoom_in else 1 - e  # the camera moving in (or back out): near things lead the move
+        cx, cy = left + w / 2, top + h / 2
+        d = dep[np.clip((cy + uy * h).astype(np.int32), 0, H - 1), np.clip((cx + ux * w).astype(np.int32), 0, W - 1)]
+        s = 1 + DEPTH_PUSH * p * d
+        sx = np.clip(cx + ux * w / s + DEPTH_SWAY * w * (e - 0.5) * (d - 0.5), 0, W - 1)
+        sy = np.clip(cy + uy * h / s, 0, H - 1)
+        mesh = []
+        for r in range(len(gys) - 1):
+            for c in range(len(gxs) - 1):
+                mesh.append(((int(gxs[c]), int(gys[r]), int(min(gxs[c + 1], RW)), int(min(gys[r + 1], RH))),
+                             (float(sx[r, c]), float(sy[r, c]), float(sx[r + 1, c]), float(sy[r + 1, c]),
+                              float(sx[r + 1, c + 1]), float(sy[r + 1, c + 1]), float(sx[r, c + 1]), float(sy[r, c + 1]))))
+        yield canvas.transform((RW, RH), ImageTransform.MeshTransform(mesh), Image.BICUBIC)
+
+
 def _face_frames(img, n, face_y, move):
     """Person photo with the face held at FACE_Y: clear of the headline card above and the subtitles below.
     A blurred copy of the photo fills any space above it when the face sits high in the picture."""
@@ -685,13 +823,15 @@ def _face_frames(img, n, face_y, move):
     canvas = Image.blend(canvas, Image.new("RGB", canvas.size, (8, 8, 12)), 0.45)
     canvas.paste(pic, (0, pad))
     fy = pad + face_y * pic.height
+    rects = []
     for i in range(n):
         z = z0 + (z1 - z0) * (i / max(1, n - 1))
         cw, ch = RW / z, RH / z
         top = fy - FACE_Y / RH * ch
         top = max(pad - ch * 0.30, min(top, canvas.height - ch))  # never more than 30% blurred band
         left = (canvas.width - cw) / 2
-        yield _view(canvas, left, top, cw, ch)
+        rects.append((left, top, cw, ch))
+    yield from _moving_views(canvas, rects)
 
 
 
@@ -707,10 +847,12 @@ def _photo_frames(img, n, move):
         big.paste(fg, ((bw - fg.width) // 2, int(bh * 0.40) - fg.height // 2))  # centred a bit high, above the subtitles
     else:
         big = _cover(img, bw, bh)
+    rects = []
     for i in range(n):
         z = z0 + (z1 - z0) * (i / max(1, n - 1))
         cw, ch = RW * 1.2 / z, RH * 1.2 / z
-        yield _view(big, (big.width - cw) * fx, (big.height - ch) * fy, cw, ch)
+        rects.append(((big.width - cw) * fx, (big.height - ch) * fy, cw, ch))
+    yield from _moving_views(big, rects)
 
 
 def _view(img, left, top, w, h):

@@ -423,6 +423,10 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
 - **12-19 Views ideas**: cover picks a picture not used on the last 14 covers (8x8 average-hash
   `record['cover_pic']`, `reel._pic_hash`); first comment = a one-word 'Yes or No' / 'this or that' question.
   Trending test ended (Elon reels 1,058 vs trending 659 FB avg).
+- **12-19 3D motion + Pexels clips**: photo and face scenes move in 3D (Depth Anything V2 Small, Apache-2.0,
+  27 MB ONNX on CPU, `reel._moving_views`: same Ken Burns framing, near things push 8% more + 3% sideways parallax,
+  PIL mesh warp); any error -> plain zoom; `REEL_3D=false` turns it off. Pexels free video clips searched after
+  Pixabay (`reel._pexels_videos`, same PEXELS_API_KEY). requirements: onnxruntime.
 
 ## 9. Known gotchas (for whoever edits the code)
 
