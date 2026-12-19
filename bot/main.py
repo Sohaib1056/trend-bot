@@ -1076,7 +1076,10 @@ def main():
         fmt = choose_format(state)
         video = None
         if fmt in ("reel", "both") and p.get("_photo") is not None:
+            p["_recent_covers"] = [r["cover_pic"] for r in state["posted"][-14:] if r.get("cover_pic")]
             video = reel.make_reel(p, p["_photo"], img.replace(".jpg", ".mp4"))
+            if p.get("_cover_hash"):  # which picture the cover used: the next covers use other ones
+                record["cover_pic"] = p["_cover_hash"]
         record["format"] = "reel" if video and fmt == "reel" else ("both" if video and fmt == "both" else "photo")
         if video and p.get("_reel_credits"):  # extra photos used in the Reel need attribution too
             caption += "\n📷 Also: " + "; ".join(p["_reel_credits"])

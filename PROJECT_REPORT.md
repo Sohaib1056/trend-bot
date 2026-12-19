@@ -420,6 +420,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   11:05 PM his fresh news), 31 Dec 2026 recap + Times Square countdown, 1 Jan New Year celebrations. Greeting in the
   voice + caption, holiday hashtags first, `record['holiday']` so no story repeats; nothing found -> normal Elon slot.
   Owner chose to push without samples; first real check 24 Dec 6:05 PM ET.
+- **12-19 Views ideas**: cover picks a picture not used on the last 14 covers (8x8 average-hash
+  `record['cover_pic']`, `reel._pic_hash`); first comment = a one-word 'Yes or No' / 'this or that' question.
+  Trending test ended (Elon reels 1,058 vs trending 659 FB avg).
 
 ## 9. Known gotchas (for whoever edits the code)
 

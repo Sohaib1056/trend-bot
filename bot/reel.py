@@ -900,6 +900,18 @@ def _cover_text(post):
     return text[:6] if post.get("cover") else text[:14]  # the whole headline, never cut mid-sentence
 
 
+def _pic_hash(img):
+    """A tiny fingerprint of a picture (8x8 average hash): the same photo gives (almost) the same number."""
+    small = img.convert("L").resize((8, 8), Image.BILINEAR)
+    px = list(small.getdata())
+    avg = sum(px) / len(px)
+    return sum(1 << i for i, v in enumerate(px) if v > avg)
+
+
+def _seen_cover(h, recent):
+    return any(bin(h ^ int(r)).count("1") <= 10 for r in recent)
+
+
 def make_cover(post, scenes, photo, path):
     """Owner, 12-11: the picture shown before the Reel plays (feed, profile grid, YouTube), made to stop the scroll:
     the Reel's most expressive face (judge's 'emotion' score), darker edges so the eye goes to the face, the
@@ -907,16 +919,36 @@ def make_cover(post, scenes, photo, path):
     Instagram's 3:4 grid crop (y 240-1680). Returns the jpg path, or None (then each platform shows its own frame)."""
     try:
         pics = [(kind, item) for kind, item, _ in scenes if kind in ("face", "photo")]
-        faces = [it for k, it in pics if k == "face"]
-        if faces:  # the most striking face; ties keep the Reel's first picture
-            best = max(faces, key=lambda it: getattr(it[0], "info", {}).get("emotion", 0) or 0)
-            base = next(_face_frames(best[0], 1, best[1], (1.06, 1.06)))
-        elif pics:
-            base = next(_photo_frames(pics[0][1], 1, (1.08, 1.08, 0.5, 0.35)))
-        elif photo is not None:
-            base = next(_photo_frames(photo, 1, (1.08, 1.08, 0.5, 0.35)))
+        # owner, 12-19: a different picture on every cover (the same Elon photo was on 3 covers in a row): the most
+        # striking face first, then the story's other photos, skipping any picture used on the last covers
+        faces = sorted([it for k, it in pics if k == "face"],
+                       key=lambda it: -(getattr(it[0], "info", {}).get("emotion", 0) or 0))
+        order = [("face", it[0], it) for it in faces] + [("photo", it, it) for k, it in pics if k == "photo"]
+        if photo is not None:
+            order.append(("photo", photo, photo))
+        recent = post.get("_recent_covers") or []
+        fresh = []
+        for kind, im, it in order:
+            try:
+                h = _pic_hash(im)
+            except Exception:
+                continue
+            if not _seen_cover(h, recent) and all(h != x[3] for x in fresh):
+                fresh.append((kind, im, it, h))
+        if fresh:
+            kind, im, it, h = fresh[0]
+        elif order:  # every picture was on a recent cover: the best one anyway
+            kind, im, it = order[0]
+            h = _pic_hash(im)
+            print("[reel] cover: every picture was used on a recent cover -> the best one anyway")
         else:
             return None
+        post["_cover_hash"] = str(h)
+        if kind == "face":
+            base = next(_face_frames(it[0], 1, it[1], (1.06, 1.06)))
+        else:
+            base = next(_photo_frames(im, 1, (1.08, 1.08, 0.5, 0.35)))
+        print(f"[reel] cover picture: {kind}" + (" (new, not on the last covers)" if fresh else ""))
         base = ImageEnhance.Brightness(base).enhance(1.04)
         img = base.convert("RGBA")
         # vignette: darker edges pull the eye to the face

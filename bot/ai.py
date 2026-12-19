@@ -81,7 +81,7 @@ Return JSON exactly in this shape:
   "key": "short-lowercase-slug-of-topic",
   "topic": "topic name",
   "badge": "exactly one of: AI, TECH, POLITICS, BUSINESS, CELEBRITY, SPORTS, TV & FILM, MUSIC, GAMING, SHOPPING, VIRAL, SCIENCE",
-  "first_comment": "one short question the page itself will comment under the post to spark replies, asking viewers of every age (18-65) for their opinion or experience (max 15 words, 1 emoji, e.g. 'Would you trust a car with no driver? 👇' or 'Genius or reckless? 🤔')",
+  "first_comment": "one short question the page itself will comment under the post to spark replies, asking viewers of every age (18-65) for their opinion, answerable in ONE word so anyone replies in a second: a 'Yes or No' or 'this or that' choice (max 12 words, 1 emoji, e.g. 'Yes or No: would you ride in a Cybercab? 👇', 'Genius or reckless? 🤔', 'Would you buy one, yes or no? 🚗')",
   "share_groups": ["2-3 short Facebook group search terms where fans of this exact topic hang out, e.g. 'Manchester City fans', 'Premier League fans'"],
   "headline": "6-10 words in normal sentence case (NOT all caps). It is the poster title and the Reel title, so on its own it must say what happened and make people stop scrolling; written like the big viral news pages (Pubity, Pop Base). Use the PERSONALITY + MONEY + CLASH formula: lead with the famous person's name (not the company), then the most dramatic true angle - a big dollar figure, a rivalry or clash (X vs Y, slams, fires back, warns), a shock move or a surprising statement - and leave a little curiosity while still saying what happened (never invent or exaggerate). No emoji. Wrap the 1-3 most striking words in *asterisks* for a highlighter, e.g. 'Elon Musk just *fired back* at Sam Altman over OpenAI', 'Jensen Huang's fortune *jumps $20 billion* in one day'",
   "subtext": "max 14 words, one supporting line for the poster with the key fact",
@@ -599,7 +599,8 @@ def edit_reel(post, facts, reel=True, long=False):
               "person names in query or photo.\n"
               "- Audience: every American adult aged 18-65 (most viewers today are 40-65): plain, clear words, no "
               "slang, but exciting and modern; the question asks for their opinion or experience in a few words.\n"
-              "- first_comment: one short question asking their opinion or experience (max 15 words, 1 emoji).\n"
+              "- first_comment: one short opinion question answerable in ONE word, a 'Yes or No' or 'this or that' "
+              "choice (max 12 words, 1 emoji), e.g. 'Yes or No: would you ride in a Cybercab? 👇'.\n"
               "- caption: 80-140 words, first line a strong hook with 1-2 emojis, short paragraphs, only the FACTS, "
               "ends with ONE natural question; no engagement bait ('share this', 'tag a friend', 'like if').\n"
               "- Use ONLY the FACTS, with the same strength: 'offers buyouts' is not 'fires', 'plans' is not "
