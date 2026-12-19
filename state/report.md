@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-19 22:13 UTC_
+_Updated 2026-12-19 23:03 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (819.1), BUSINESS (723.5), CELEBRITY (647.6)
+Best categories: TECH (823.1), BUSINESS (712.6), CELEBRITY (647.6)
 Weakest categories: SPORTS (195.5), MUSIC (110.4)
-Format: reel (741.7, 181 posts), photo (550.1, 68 posts)
-Best posting slots (UTC): 02:00 (1081.6), 20:00 (765.6), 22:00 (737.4)
-Best faces on this page (avg views per post): Elon Musk 2272 (227 posts), Deontay Wilder 1013 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 718 (2 posts), Sam Altman 805 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (739.7, 181 posts), photo (550.1, 68 posts)
+Best posting slots (UTC): 02:00 (1081.6), 20:00 (765.6), 22:00 (717.8)
+Best faces on this page (avg views per post): Elon Musk 2269 (227 posts), Deontay Wilder 1013 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 718 (2 posts), Sam Altman 805 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 9.2 s on average
-Instagram last 7 days, per post: views 128, likes 16, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 233 views per Short (33 Shorts)
+Instagram last 7 days, per post: views 126, likes 15, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 226 views per Short (34 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T22:17 | reel | BUSINESS | Elon Musk drops $100B from $1T in six months | 52 | 2 | 0 | 0 | 7.0 | 8/2/1/0/0 | 0 | 14.4 |
 | 2026-12-19T20:08 | reel | TECH | Elon Musk sells $29,990 car you cannot drive | 5 | 2 | 0 | 0 | 0.0 | 0/0/1/0/0 | 0 | 5.0 |
 | 2026-12-19T05:09 | photo | BUSINESS | Elon Musk refunds $317 after Cybertruck warning check | 486 | 40 | 24 | 5 |  | 53/14/3/0/2 |  | 255.2 |
 | 2026-12-19T04:08 | reel | TECH | Jensen Huang forced back by Congress pressure | 698 | 18 | 13 | 0 | 7.0 | 120/5/2/2/0 | 237 | 214.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-14T02:16 | reel | BUSINESS | Elon Musk’s Tesla stock just dropped 15 percent in a week | 957 | 46 | 12 | 0 | 8.0 | 201/20/10/0/0 | 239 | 319.4 |
 | 2026-12-14T00:07 | photo | TECH | Elon Musk's Cybertruck takes #1 spot in J.D. Power reliability ranking | 951 | 49 | 25 | 9 |  | 43/12/8/2/0 |  | 369.2 |
 | 2026-12-13T23:08 | reel | BUSINESS | Mark Zuckerberg passes Larry Page to become world's third-richest | 687 | 12 | 2 | 0 | 8.3 | 128/1/1/0/0 | 70 | 167.4 |
-| 2026-12-13T22:18 | reel | CELEBRITY | Elon Musk named shadow president amid 2026 controversy | 631 | 14 | 13 | 0 | 7.4 | 115/15/6/3/0 | 291 | 193.2 |
