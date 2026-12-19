@@ -606,6 +606,9 @@ def main():
         return 0
     meta.check_connection()
     live = [p for p in state["posted"] if not p.get("dry_run")]  # test runs must not use up topics
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    poster.RECENT = {k for r in live if r.get("time", "") >= week_ago for k in r.get("photos", [])}
+    print(f"[main] photo memory: {len(poster.RECENT)} pictures shown in the last 7 days")
     done_keys = {p["key"] for p in live}
     done_topics = {norm(p.get("topic", "")) for p in live}
     if state.get("pending"):  # the kept post (save_pending) is not written again as a new post
@@ -1006,6 +1009,7 @@ def main():
                     followers = meta.page_followers() or 0
                 p["_followers"] = followers or None
             img = poster.make_poster(p, os.path.join(config.OUTPUT_DIR, f"{stamp}-{p['key']}.jpg"))
+            p["_photos_used"] = list(poster.USED)  # which pictures this post shows (owner, 12-19: photo memory)
             p["_img"] = img
             if not p.get("_person"):  # owner's rule: the picture must show the person -> try the next story first
                 print(f"[main] no real photo of {p.get('wiki_title') or 'a famous person'} for '{p['headline'][:50]}' "
@@ -1077,10 +1081,12 @@ def main():
         video = None
         if fmt in ("reel", "both") and p.get("_photo") is not None:
             p["_recent_covers"] = [r["cover_pic"] for r in state["posted"][-14:] if r.get("cover_pic")]
+            poster.USED[:] = p.get("_photos_used", [])  # this post's poster photo; the Reel adds its scenes
             video = reel.make_reel(p, p["_photo"], img.replace(".jpg", ".mp4"))
             if p.get("_cover_hash"):  # which picture the cover used: the next covers use other ones
                 record["cover_pic"] = p["_cover_hash"]
         record["format"] = "reel" if video and fmt == "reel" else ("both" if video and fmt == "both" else "photo")
+        record["photos"] = list(dict.fromkeys((p.get("_photos_used") or []) + (poster.USED if video else [])))[:30]  # photo memory
         if video and p.get("_reel_credits"):  # extra photos used in the Reel need attribution too
             caption += "\n📷 Also: " + "; ".join(p["_reel_credits"])
             ig_caption += "\n📷 Also: " + "; ".join(p["_reel_credits"])

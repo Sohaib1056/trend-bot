@@ -196,6 +196,132 @@ def _handle():
     return config.PAGE_NAME.upper()
 
 
+# ---------------------------------------------------------- photo memory (owner, 12-19)
+# Owner: "why the same old pictures in many Reels?" Every Elon post opened on Wikipedia's one lead photo and the
+# searches returned the same top photos every day. Now the bot remembers the photos of the last 7 days
+# (record['photos'] in posted.json) and prefers pictures it has not shown; the old ones are used only when there is
+# nothing new.
+RECENT = set()  # photo keys used in the last 7 days (main sets it before writing posts)
+USED = []       # photo keys used by the post being made (main saves them in its record)
+STOP_WORDS = {"elon", "musk", "with", "from", "that", "this", "after", "over", "into", "about", "says", "said", "will",
+              "have", "just", "what", "their", "they", "more", "than", "year", "years", "first", "photo", "image"}
+
+
+def photo_key(name):
+    """One key per picture, whatever the source or size: 'File:X (cropped).jpg', '.../1920px-X.jpg' -> 'x'."""
+    name = urllib.parse.unquote(str(name or "")).split("?", 1)[0].rsplit("/", 1)[-1]
+    name = re.sub(r"^\d+px-", "", name)
+    return re.sub(r"\s*\([^)]*\)|\.\w+$|^file:", "", name.lower().replace("_", " ")).strip()
+
+
+def is_recent(name):
+    k = photo_key(name)
+    return bool(k) and k in RECENT
+
+
+def note_used(name):
+    k = photo_key(name)
+    if k and k not in USED:
+        USED.append(k)
+
+
+def story_words(headline):
+    return {w for w in re.findall(r"[a-z0-9]{4,}", headline.lower())} - STOP_WORDS
+
+
+def fresh_first(items, title_of, headline):
+    """Pictures the page has not shown lately first, then the ones whose title matches the story best."""
+    words = story_words(headline)
+    return sorted(items, key=lambda x: (is_recent(title_of(x)),
+                                        -len(words & set(re.findall(r"[a-z0-9]{4,}", title_of(x).lower())))))
+
+
+def nasa_photos(query, want=3, must=""):
+    """NASA's image library (public domain, often big and sharp): [(img, credit, key)], newest first."""
+    out = []
+    try:
+        items = requests.get("https://images-api.nasa.gov/search", timeout=20,
+                             params={"q": query, "media_type": "image"}).json()["collection"]["items"]
+    except Exception as e:
+        print(f"[poster] NASA image search for '{query}' failed: {e}")
+        return out
+    items = [it for it in items if (it.get("data") or [{}])[0].get("nasa_id")
+             and (not must or must.lower() in ((it["data"][0].get("title") or "") + " "
+                                                + (it["data"][0].get("description") or "")).lower())]
+    items.sort(key=lambda it: it["data"][0].get("date_created", ""), reverse=True)  # newest first (not 2005 photos)
+    items = sorted(items, key=lambda it: is_recent(it["data"][0]["nasa_id"]))  # then fresh before shown lately
+    for it in items[:want * 3]:
+        if len(out) >= want:
+            break
+        d = it["data"][0]
+        try:
+            files = requests.get(it["href"].replace(" ", "%20"), timeout=20).json()
+            url = next((f for size in ("~large.jpg", "~medium.jpg", "~orig.jpg") for f in files if f.endswith(size)), None)
+            if not url:
+                continue
+            im = _download(url.replace(" ", "%20").replace("http://", "https://"))
+            im.info["nasa_id"] = d["nasa_id"]
+            if min(im.size) < 700:
+                continue
+            who = (d.get("photographer") or d.get("secondary_creator") or "NASA")[:40]
+            out.append((im, f"{who}, public domain, via NASA", d["nasa_id"]))
+            print(f"[poster] NASA photo for '{query}': {d.get('title', '')[:60]}")
+        except Exception as e:
+            print(f"[poster] NASA photo {d.get('nasa_id')} failed: {e}")
+    return out
+
+
+def fresh_person_photo(name, headline):
+    """A photo of the person the page has NOT shown in the last 7 days: Wikimedia Commons (free licences), then
+    NASA (public domain), then Openverse (Flickr...), best story match first; the judge must see a clear face.
+    Returns (img, credit, key) or None."""
+    from .ai import judge_image
+    last = name.split()[-1].lower()
+    cands = []  # (title, loader)
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=WIKI_UA, timeout=25, params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": f'"{name}" filetype:bitmap', "gsrlimit": 50,
+            "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1920})
+        for p in (r.json().get("query") or {}).get("pages", {}).values():
+            title, ii = p.get("title", ""), (p.get("imageinfo") or [{}])[0]
+            lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
+            if (last in title.lower() and title.lower().endswith((".jpg", ".jpeg")) and not COMMONS_SKIP.search(title)
+                    and min(ii.get("width", 0), ii.get("height", 0)) >= 900
+                    and lic.lower().startswith(FREE_LICENSE) and "non-free" not in lic.lower()):
+                artist = re.sub(r"<[^>]+>", "", ii.get("extmetadata", {}).get("Artist", {}).get("value", "")).strip()[:40]
+                cands.append((title, ii.get("thumburl") or ii["url"], f"📷 Photo: {artist or 'Wikimedia Commons'}, {lic}, "
+                                                                     "via Wikimedia Commons"))
+    except Exception as e:
+        print(f"[poster] Commons photos of '{name}' failed: {e}")
+    fresh = [c for c in fresh_first(cands, lambda c: c[0], headline) if not is_recent(c[0])]
+    tried = 0
+    for title, url, credit in fresh:
+        if tried >= 4:
+            break
+        tried += 1
+        try:
+            im = _download(url, WIKI_UA)
+            score = judge_image(im, headline)
+            if score is None or score[0] < 6 or score[1] < 6 or (len(score) > 2 and score[2] is None):
+                print(f"[poster] fresh photo {title[5:50]} rejected (no clear face / off-topic)")
+                continue
+            im.info["wm_file"] = title[5:]
+            print(f"[poster] fresh photo of {name}: {title[5:70]}")
+            return im, credit, title
+        except Exception as e:
+            print(f"[poster] fresh photo {title[5:40]} failed: {e}")
+    for im, credit, nid in nasa_photos(name, want=2, must=last):  # NASA: public domain, e.g. Elon at SpaceX events
+        if is_recent(nid):
+            continue
+        score = judge_image(im, headline)
+        if score is not None and score[0] >= 6 and score[1] >= 6 and (len(score) < 3 or score[2] is not None):
+            return im, "📷 Photo: " + credit, nid
+    for im, credit, face in openverse_person(name, headline, 1, skip_recent=True):
+        return im, credit, im.info.get("ov_url", "")
+    return None
+
+
 # ---------------------------------------------------------- image sources
 def _download(url, headers=None, timeout=60):
     for attempt in range(3):  # Wikimedia answers 429 'too many requests' at busy times: wait and retry
@@ -389,7 +515,7 @@ def _wm_thumb(url, width):
     return f"{base}/thumb/{a}/{ab}/{name}/{width}px-{name}"
 
 
-def openverse_person(name, headline, want=1, skip=()):
+def openverse_person(name, headline, want=1, skip=(), skip_recent=False):
     """Free-licensed photos of a famous person from Openverse (Flickr, Wikimedia and more; no key needed).
     Only photos whose title/tags name the person and where the judge sees a face. Returns [(img, credit, face_y)]."""
     from .ai import judge_image
@@ -406,6 +532,9 @@ def openverse_person(name, headline, want=1, skip=()):
     good = [x for x in results if last in (x.get("title", "") + " " + " ".join(t.get("name", "") for t in x.get("tags") or [])).lower()
             and min(x.get("width") or 0, x.get("height") or 0) >= 600 and x.get("url") not in skip]
     good.sort(key=lambda x: (x.get("source") == "wikimedia", (x.get("width") or 0) > (x.get("height") or 0)))
+    good = fresh_first(good, lambda x: x.get("url") or "", headline)  # pictures not shown lately first
+    if skip_recent:
+        good = [x for x in good if not is_recent(x.get("url"))]
     out, judged = [], 0
     for x in good:
         if len(out) >= want or judged >= 5:
@@ -425,6 +554,8 @@ def openverse_person(name, headline, want=1, skip=()):
             lic = x.get("license", "")
             lic = "public domain" if lic in ("cc0", "pdm") else f"CC {lic.upper()} {x.get('license_version', '')}".strip()
             credit = f"📷 Photo: {(x.get('creator') or 'unknown')[:40]}, {lic}, via {x.get('source', 'Openverse').title()}"
+            im.info["ov_url"] = x["url"]
+            note_used(x["url"])
             out.append((im, credit, score[2] if score and len(score) > 2 else None))
             print(f"[poster] Openverse photo of {name}: {x.get('title', '')[:50]} ({x.get('source')}, {lic})")
         except Exception as e:
@@ -491,7 +622,20 @@ def get_background(post):
     by the AI image judge (relevance to the headline + photo quality)."""
     from .ai import judge_image
     post["_extras"] = []  # other good images, reused as extra scenes in the Reel
+    USED.clear()
     real, credit = _wikimedia_photo(post.get("wiki_title"), ROLE_HINT.get((post.get("badge") or "").upper(), ""))
+    if real is not None and is_recent(real.info.get("wm_file", "")):  # owner, 12-19: not the same face every day
+        try:
+            got = fresh_person_photo(post["wiki_title"], post["headline"].replace("*", ""))
+        except Exception as e:
+            print(f"[poster] fresh photo search failed: {e}")
+            got = None
+        if got:
+            real, credit = got[0], got[1]
+        else:
+            print(f"[poster] no fresh photo of {post['wiki_title']} -> the usual Wikipedia photo")
+    if real is not None:
+        note_used(real.info.get("wm_file") or real.info.get("ov_url") or real.info.get("nasa_id") or "")
     if real is None and post.get("wiki_title"):  # Wikipedia had no usable photo (or was busy): try Openverse
         got = openverse_person(post["wiki_title"], post["headline"].replace("*", ""))
         if got:

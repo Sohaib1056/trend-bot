@@ -25,7 +25,7 @@ from . import config
 from .growth import FOLLOW_PROMISE
 from .poster import (COMMONS_SKIP, FREE_LICENSE, MARKER, INK, PAD, PINK, ORANGE, YELLOW, WHITE, WIKI_UA,
                      BROWSER_UA, _cloudflare_image, _cover, _download, _enhance, _fit, _font, _hgradient, _logo,
-                     _wm_thumb, openverse_person,
+                     _wm_thumb, openverse_person, fresh_first, is_recent, nasa_photos, note_used,
                      _paste_rounded, _tokens, _vfade)
 
 RW, RH = 1080, 1920
@@ -278,6 +278,7 @@ def _person_photos(post, want=3, used=()):
             "gsrsearch": f'"{name}" filetype:bitmap', "gsrlimit": 30,
             "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": PHOTO_W})
         pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        pages = fresh_first(pages, lambda p: p.get("title", ""), post["headline"].replace("*", ""))  # owner, 12-19
     except Exception as e:
         print(f"[reel] Commons search for '{name}' failed: {e}")
         pages = []
@@ -304,6 +305,7 @@ def _person_photos(post, want=3, used=()):
                 continue
             artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40] or "Wikimedia Commons"
             used.add(_base_file(title))
+            note_used(title)
             out.append((im, f"{artist}, {lic}, via Wikimedia Commons", score[2] if score else None))
             print(f"[reel] extra photo of {name}: {title[:60]}")
         except Exception as e:
@@ -333,6 +335,7 @@ def _real_photo(query, line, seen):
         return None
     good = [x for x in results if min(x.get("width") or 0, x.get("height") or 0) >= 900 and x.get("url") not in seen
             and not COMMONS_SKIP.search(x.get("title") or "")]
+    good = fresh_first(good, lambda x: x.get("url") or "", line)  # owner, 12-19: pictures not shown lately first
     for x in good[:3]:
         seen.add(x["url"])
         url = _wm_thumb(x["url"], PHOTO_W) if x.get("source") == "wikimedia" and (x.get("width") or 0) > PHOTO_W else x["url"]
@@ -348,6 +351,7 @@ def _real_photo(query, line, seen):
             lic = x.get("license", "")
             lic = "public domain" if lic in ("cc0", "pdm") else f"CC {lic.upper()} {x.get('license_version', '')}".strip()
             print(f"[reel] real photo for '{query}': {(x.get('title') or '')[:50]} ({x.get('source')})")
+            note_used(x["url"])
             return im, f"{(x.get('creator') or 'unknown')[:40]}, {lic}, via {(x.get('source') or 'Openverse').title()}"
         except Exception as e:
             print(f"[reel] photo for '{query}' failed: {e}")
@@ -358,6 +362,23 @@ def _real_photo(query, line, seen):
 NOT_A_SCENE = re.compile(r"trends?\b|graph|statistic|percent|survey|census|by (race|age|state|year)|population|"
                          r"locator|location|document|letter|plaque|table|timeline", re.I)
 _WIKI_MEDIA = {}  # article title -> its free photos, so several lines about the same thing share one lookup
+
+
+def _nasa_scene(query, line, seen):
+    """A NASA photo (public domain) of what a space line names, e.g. 'Starship launch'; judged like the others.
+    Returns (img, credit) or None."""
+    from .ai import judge_image
+    for im, credit, nid in nasa_photos(query, want=2):
+        if nid in seen:
+            continue
+        seen.add(nid)
+        score = judge_image(im, line)
+        if score is None or score[0] < 6 or score[1] < 7:
+            print(f"[reel] NASA photo {nid} for '{query}' rejected by the judge")
+            continue
+        note_used(nid)
+        return im, credit
+    return None
 
 
 def _wiki_photos(title, line, seen, skip="", tries=3):
@@ -388,7 +409,7 @@ def _wiki_photos(title, line, seen, skip="", tries=3):
         # photos whose file name matches the article (e.g. 'Tesla Cybertruck.jpg') first
         items.sort(key=lambda x: -len(words & set(re.findall(r"[a-z0-9]+", x[0].lower()))))
         _WIKI_MEDIA[title] = items
-    for name, url, credit in _WIKI_MEDIA[title]:
+    for name, url, credit in fresh_first(_WIKI_MEDIA[title], lambda x: x[0], line):  # not shown lately first
         if tries <= 0:
             break
         if url in seen or _base_file(name) in seen or (skip and skip in name.lower()):
@@ -401,7 +422,8 @@ def _wiki_photos(title, line, seen, skip="", tries=3):
             if score is not None and (score[0] < 5 or score[1] < 7):  # professional-looking only
                 print(f"[reel] Wikipedia photo {name[5:55]} rejected by the judge")
                 continue
-            print(f"[reel] real photo from '{title}': {name[5:65]}")
+            print(f"[reel] real photo from '{title}': {name[5:65]}" + (" (shown lately)" if is_recent(name) else ""))
+            note_used(name)
             return im, credit
         except Exception as e:
             print(f"[reel] photo {name[5:45]} failed: {e}")
@@ -611,6 +633,8 @@ def _planned_scenes(post, photo, words, duration):
         if query:  # real footage of the action
             tries.append(("video", lambda: new_clip(query, lambda: _pixabay_videos(
                 post, want=3, queries=[query], context=line, seen=seen, max_judge=4))))
+        if q and SPACE.search(q + " " + line):  # owner, 12-19: NASA's public-domain photos for space lines
+            tries.append(("photo", lambda: new_photo(lambda: _nasa_scene(q, line, seen))))
         if q:  # a real photo (Openverse) of the thing the line names
             tries.append(("photo", lambda: new_photo(lambda: _real_photo(q, line, seen))))
         # owner, 11-11: moving footage like a professional Reel, not a slideshow of photos: a clip that fits the

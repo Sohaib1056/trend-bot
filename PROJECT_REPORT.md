@@ -427,6 +427,10 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   27 MB ONNX on CPU, `reel._moving_views`: same Ken Burns framing, near things push 8% more + 3% sideways parallax,
   PIL mesh warp); any error -> plain zoom; `REEL_3D=false` turns it off. Pexels free video clips searched after
   Pixabay (`reel._pexels_videos`, same PEXELS_API_KEY). requirements: onnxruntime.
+- **12-19 Fresh photos**: photo memory (`record['photos']`, `poster.RECENT` = last 7 days, `poster.photo_key`);
+  the Wikipedia lead face is swapped for a fresh one (`poster.fresh_person_photo`: Commons search ranked by story
+  words, NASA public-domain images newest first, Openverse) when shown lately; scene searches put unseen pictures
+  first (`fresh_first`); NASA photos for space lines (`reel._nasa_scene`).
 
 ## 9. Known gotchas (for whoever edits the code)
 
