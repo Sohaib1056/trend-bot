@@ -1,16 +1,16 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-20 00:06 UTC_
+_Updated 2026-12-20 02:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (822.8), BUSINESS (713.3), CELEBRITY (647.8)
+Best categories: TECH (815.7), BUSINESS (714.5), CELEBRITY (696.2)
 Weakest categories: SPORTS (195.7), MUSIC (110.4)
-Format: reel (736.6, 182 posts), photo (556.1, 67 posts)
-Best posting slots (UTC): 02:00 (1082.1), 20:00 (768.2), 22:00 (718.4)
-Best faces on this page (avg views per post): Elon Musk 2269 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 718 (2 posts), Sam Altman 805 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (739.6, 181 posts), photo (548.3, 68 posts)
+Best posting slots (UTC): 02:00 (1104.3), 20:00 (768.2), 22:00 (720.5)
+Best faces on this page (avg views per post): Elon Musk 2267 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 718 (2 posts), Sam Altman 805 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 9.2 s on average
-Instagram last 7 days, per post: views 122, likes 16, comments 6, shares 2, saved 1
+Instagram last 7 days, per post: views 122, likes 15, comments 6, shares 2, saved 1
 YouTube Shorts last 7 days: 233 views per Short (33 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
@@ -19,8 +19,9 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20T00:08 | photo | TECH | Elon Musk bought SolarCity for $2 billion, sparking lawsuit | 44 | 5 | 2 | 0 |  | 24/5/2/0/1 |  | 24.8 |
 | 2026-12-19T23:04 | reel | TECH | Elon Musk promises gigabit Starlink on commercial planes | 0 | 0 | 0 | 0 | 0.0 | 0/0/1/0/0 |  | 0.0 |
-| 2026-12-19T22:17 | reel | BUSINESS | Elon Musk drops $100B from $1T in six months | 52 | 2 | 0 | 0 | 7.0 | 8/2/1/0/0 | 0 | 14.4 |
+| 2026-12-19T22:17 | reel | BUSINESS | Elon Musk drops $100B from $1T in six months | 274 | 7 | 8 | 0 | 8.2 | 26/5/1/0/0 | 0 | 92.8 |
 | 2026-12-19T20:08 | reel | TECH | Elon Musk sells $29,990 car you cannot drive | 161 | 6 | 9 | 0 | 8.9 | 23/8/2/0/0 | 180 | 71.2 |
 | 2026-12-19T05:09 | photo | BUSINESS | Elon Musk refunds $317 after Cybertruck warning check | 574 | 41 | 25 | 5 |  | 57/15/3/0/2 |  | 277.8 |
 | 2026-12-19T04:08 | reel | TECH | Jensen Huang forced back by Congress pressure | 748 | 19 | 13 | 0 | 7.2 | 120/5/2/2/0 | 265 | 226.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-14T22:20 | reel | SCIENCE | Elon Musk’s Falcon 9 boosts payload by 46% | 1396 | 71 | 22 | 0 | 8.7 | 43/10/7/0/0 | 0 | 487.2 |
 | 2026-12-14T20:08 | reel | TECH | Elon Musk's robotaxi Superchargers cause share surge | 1834 | 93 | 20 | 0 | 9.4 | 223/32/10/0/1 | 387 | 612.8 |
 | 2026-12-14T02:16 | reel | BUSINESS | Elon Musk’s Tesla stock just dropped 15 percent in a week | 957 | 46 | 12 | 0 | 8.0 | 201/20/10/0/0 | 239 | 319.4 |
-| 2026-12-14T00:07 | photo | TECH | Elon Musk's Cybertruck takes #1 spot in J.D. Power reliability ranking | 951 | 49 | 25 | 9 |  | 43/12/8/2/0 |  | 369.2 |
