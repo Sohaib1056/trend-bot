@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-20 20:07 UTC_
+_Updated 2026-12-20 22:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (821.1), BUSINESS (702.8), CELEBRITY (696.9)
+Best categories: TECH (821.1), CELEBRITY (696.9), BUSINESS (693.0)
 Weakest categories: SPORTS (196.9), MUSIC (110.4)
-Format: reel (739.9, 181 posts), photo (546.2, 68 posts)
-Best posting slots (UTC): 02:00 (1083.7), 20:00 (770.6), 22:00 (723.0)
-Best faces on this page (avg views per post): Elon Musk 2263 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 719 (2 posts), Sam Altman 806 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.3 s on average
-Instagram last 7 days, per post: views 132, likes 17, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 227 views per Short (34 Shorts)
+Format: reel (732.4, 181 posts), photo (546.2, 68 posts)
+Best posting slots (UTC): 02:00 (1083.7), 20:00 (751.8), 22:00 (704.3)
+Best faces on this page (avg views per post): Elon Musk 2248 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 719 (2 posts), Sam Altman 806 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 9.4 s on average
+Instagram last 7 days, per post: views 131, likes 17, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 224 views per Short (34 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20T20:11 | reel | BUSINESS | Elon Musk spends $4.8 million on protection, Zuckerberg $25 million | 105 | 5 | 2 | 0 | 12.6 | 168/21/3/0/0 | 204 | 37.0 |
 | 2026-12-20T05:08 | photo | AI | Elon Musk's Tesla cars get Grok AI assistant | 760 | 71 | 37 | 9 |  | 110/23/8/2/0 |  | 411.0 |
 | 2026-12-20T04:09 | reel | BUSINESS | Elon Musk's Tesla Earns 9× Waymo profit per ride | 599 | 34 | 13 | 0 | 9.5 | 173/9/3/2/1 | 132 | 226.8 |
 | 2026-12-20T02:08 | reel | BUSINESS | Elon Musk says Optimus could be 80% of Tesla revenue | 574 | 43 | 12 | 0 | 8.8 | 191/15/5/0/0 | 234 | 236.8 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-15T04:09 | reel | AI | Dario Amodei admits Anthropic doesn't know AI workings | 627 | 18 | 6 | 0 | 19.4 | 96/4/1/0/0 | 48 | 179.4 |
 | 2026-12-15T02:11 | reel | POLITICS | Elon Musk's DOGE plan to delete itself | 955 | 53 | 17 | 0 | 9.2 | 230/30/11/2/1 | 145 | 348.0 |
 | 2026-12-15T00:07 | photo | BUSINESS | Elon Musk's Tesla loses takeover premium, trades at 200x earnings | 1152 | 49 | 16 | 9 |  | 63/13/5/0/0 |  | 382.4 |
-| 2026-12-14T23:10 | reel | TECH | Elon Musk calls Nvidia chips the best while building own | 635 | 28 | 6 | 0 | 7.9 | 197/27/8/1/3 | 22 | 201.0 |
