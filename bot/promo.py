@@ -5,6 +5,7 @@ Runs after main() in every run (slot or hourly backup) and does nothing outside 
 never block or replace a normal post. Each platform is retried in later runs of the window if it failed.
 """
 import os
+import time
 from datetime import datetime, timezone
 
 from . import config, meta
@@ -51,6 +52,8 @@ PROMOS = [
         "start": "2026-12-22T20:10+00:00",
         "end": "2026-12-23T04:00+00:00",
         "video": "promo/khalisghar-salt-importers.mp4",
+        # owner, 12-22: post it 10 minutes after the 20:00 UTC slot's post (waits inside the run, max 15 min)
+        "after_slot": "20", "delay_min": 10,
         "caption": (
             "🧂 Salt importers & distributors in the USA: looking for a trusted salt supplier from Pakistan?\n\n"
             "KhalisGhar exports Himalayan pink salt, rock salt and other natural & edible salts, mined in "
@@ -68,6 +71,24 @@ PROMOS = [
 ]
 
 
+def _wait_for_delay(state, promo, start, now):
+    """True when it is time (waits up to 15 min inside the run); False = a later run will post it."""
+    from datetime import timedelta
+    for p in reversed(state.get("posted", [])):
+        if p.get("slot") == promo["after_slot"]:
+            t = datetime.fromisoformat(p["time"])
+            if start - timedelta(hours=1) <= t < start + timedelta(hours=3):
+                target = t + timedelta(minutes=promo.get("delay_min", 10))
+                wait = (target - datetime.now(timezone.utc)).total_seconds()
+                if wait > 15 * 60:
+                    return False
+                if wait > 0 and not config.DRY_RUN:
+                    print(f"[promo] waiting {int(wait)} s")
+                    time.sleep(wait)
+                return True
+    return True  # the slot's post is missing: do not hold the promo back
+
+
 def run(state, save, now=None):
     """Post any promo whose time has come. Never raises."""
     now = now or datetime.now(timezone.utc)
@@ -78,6 +99,9 @@ def run(state, save, now=None):
             if not (start <= now < end):
                 continue
             rec = done.setdefault(promo["key"], {})
+            if promo.get("after_slot") and not (rec.get("facebook") and rec.get("instagram")):
+                if not _wait_for_delay(state, promo, start, now):
+                    continue
             video = promo["video"]
             if not os.path.exists(video):
                 print(f"[promo] {promo['key']}: video {video} missing")
