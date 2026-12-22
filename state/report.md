@@ -1,16 +1,16 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-22 20:06 UTC_
+_Updated 2026-12-22 22:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (776.9), CELEBRITY (697.4), SCIENCE (649.0)
-Weakest categories: SPORTS (198.7), MUSIC (110.4)
-Format: reel (682.0, 181 posts), photo (547.4, 68 posts)
-Best posting slots (UTC): 02:00 (1026.8), 20:00 (728.0), 22:00 (653.1)
-Best faces on this page (avg views per post): Elon Musk 2143 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 719 (2 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 8.7 s on average
-Instagram last 7 days, per post: views 135, likes 18, comments 6, shares 2, saved 1
+Best categories: TECH (770.4), CELEBRITY (697.4), SCIENCE (649.0)
+Weakest categories: TV & FILM (181.8), MUSIC (110.4)
+Format: reel (679.7, 181 posts), photo (547.4, 68 posts)
+Best posting slots (UTC): 02:00 (1026.8), 20:00 (710.1), 22:00 (658.6)
+Best faces on this page (avg views per post): Elon Musk 2136 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Mark Zuckerberg 719 (2 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 8.5 s on average
+Instagram last 7 days, per post: views 132, likes 17, comments 6, shares 2, saved 1
 YouTube Shorts last 7 days: 244 views per Short (35 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22T20:08 | reel | TECH | Elon Musk's Starship completes orbit, returns safely | 145 | 1 | 0 | 0 | 4.5 | 53/2/4/0/0 | 5 | 31.0 |
 | 2026-12-22T05:15 | photo | TECH | Elon Musk's new Roadster costs $250,000 for founders | 154 | 4 | 10 | 2 |  | 24/2/4/0/0 |  | 74.8 |
 | 2026-12-22T04:11 | reel | TECH | Elon Musk sells $120M stock in Boring Company | 544 | 3 | 0 | 0 | 5.2 | 105/1/2/0/0 | 0 | 114.8 |
 | 2026-12-22T02:12 | reel | TECH | Trump accounts surge $13 billion after Musk SpaceX gift | 346 | 6 | 0 | 0 | 6.4 | 353/46/12/2/1 | 1 | 81.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-17T04:09 | reel | TECH | Google pays $1 B, lets schools opt out of AI | 538 | 23 | 8 | 0 | 8.3 | 93/2/1/0/0 | 49 | 177.6 |
 | 2026-12-17T02:08 | reel | TECH | Elon Musk Tesla Cybercab drives onto Miami Beachwalk | 1476 | 76 | 16 | 0 | 12.4 | 246/30/15/3/2 | 77 | 495.2 |
 | 2026-12-17T00:15 | photo | CELEBRITY | Elon Musk grew up in South Africa before fame | 1425 | 69 | 24 | 21 |  | 62/16/5/0/0 |  | 501.0 |
-| 2026-12-16T23:09 | reel | VIRAL | Barack Obama sent his assistant's dating text and it worked | 542 | 10 | 2 | 0 | 7.3 | 73/3/2/0/0 | 945 | 134.4 |
