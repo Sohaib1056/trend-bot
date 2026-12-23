@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-23 20:07 UTC_
+_Updated 2026-12-23 22:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (767.4), CELEBRITY (697.4), SCIENCE (649.0)
+Best categories: TECH (761.1), CELEBRITY (697.4), SCIENCE (649.0)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: reel (677.8, 181 posts), photo (546.3, 68 posts)
-Best posting slots (UTC): 02:00 (1018.1), 20:00 (725.6), 05:00 (648.5)
-Best faces on this page (avg views per post): Elon Musk 2130 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 8.7 s on average
-Instagram last 7 days, per post: views 138, likes 17, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 277 views per Short (35 Shorts)
+Format: reel (676.9, 181 posts), photo (546.3, 68 posts)
+Best posting slots (UTC): 02:00 (1018.1), 20:00 (707.9), 22:00 (659.3)
+Best faces on this page (avg views per post): Elon Musk 2127 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 8.6 s on average
+Instagram last 7 days, per post: views 134, likes 17, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 250 views per Short (35 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 99 | 5 | 1 | 0 | 6.0 | 68/6/2/0/1 | 30 | 32.8 |
 | 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 399 | 32 | 27 | 4 |  | 49/9/3/0/0 |  | 230.8 |
 | 2026-12-23T04:11 | reel | TECH | Elon Musk Cybertruck tuner proposes Portal Axles | 482 | 52 | 9 | 0 | 13.8 | 48/7/1/0/1 | 235 | 227.4 |
 | 2026-12-23T02:08 | reel | VIRAL | Elon Musk’s Optimus prototype walked onto stage in 2022 | 390 | 14 | 5 | 0 | 6.2 | 119/6/1/3/1 | 47 | 121.0 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-18T04:09 | reel | TECH | Howard Lutnick Grilled Over Nvidia AI Chip China Diversion | 663 | 16 | 9 | 0 | 7.7 | 54/1/1/0/1 | 215 | 191.6 |
 | 2026-12-18T02:08 | reel | VIRAL | Elon Musk's 2008 bankruptcy near miss saved both companies | 713 | 39 | 9 | 0 | 9.6 | 214/32/10/7/3 | 320 | 247.6 |
 | 2026-12-18T00:07 | photo | TECH | Elon Musk: Superintelligence robots only path to avoid bankruptcy | 881 | 61 | 31 | 5 |  | 47/8/6/7/1 |  | 397.2 |
-| 2026-12-17T23:09 | reel | SPORTS | Bucky Irving denies CTE, says he’s not playing | 571 | 13 | 2 | 0 | 7.5 | 125/2/1/0/0 | 574 | 146.2 |
