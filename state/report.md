@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-23 23:07 UTC_
+_Updated 2026-12-24 00:07 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (757.6), CELEBRITY (697.4), SCIENCE (649.0)
+Best categories: TECH (757.6), CELEBRITY (697.4), BUSINESS (604.1)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: reel (674.5, 181 posts), photo (547.2, 68 posts)
+Format: reel (670.8, 182 posts), photo (550.8, 67 posts)
 Best posting slots (UTC): 02:00 (1018.4), 20:00 (708.0), 05:00 (649.1)
-Best faces on this page (avg views per post): Elon Musk 2124 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 8.6 s on average
-Instagram last 7 days, per post: views 131, likes 17, comments 6, shares 2, saved 1
-YouTube Shorts last 7 days: 247 views per Short (35 Shorts)
+Best faces on this page (avg views per post): Elon Musk 2120 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 8.7 s on average
+Instagram last 7 days, per post: views 129, likes 16, comments 6, shares 2, saved 1
+YouTube Shorts last 7 days: 220 views per Short (35 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23T23:12 | reel | SCIENCE | Elon Musk's Neuralink: 23‑mm chip records pig brain | 25 | 1 | 0 | 0 | 9.8 | 3/0/1/0/0 | 1 | 7.0 |
 | 2026-12-23T22:08 | reel | TECH | Elon Musk earned $22 million from Zip2 sale | 37 | 2 | 0 | 0 | 10.6 | 40/4/2/0/0 | 61 | 11.4 |
 | 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 99 | 5 | 1 | 0 | 6.0 | 68/6/2/0/1 | 30 | 32.8 |
 | 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 480 | 33 | 27 | 4 |  | 50/9/3/0/0 |  | 249.0 |
@@ -46,7 +47,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-20T04:09 | reel | BUSINESS | Elon Musk's Tesla Earns 9× Waymo profit per ride | 737 | 39 | 19 | 0 | 9.4 | 180/9/3/2/1 | 270 | 282.4 |
 | 2026-12-20T02:08 | reel | BUSINESS | Elon Musk says Optimus could be 80% of Tesla revenue | 825 | 52 | 17 | 0 | 10.3 | 210/16/5/4/0 | 344 | 320.0 |
 | 2026-12-20T00:08 | photo | TECH | Elon Musk bought SolarCity for $2 billion, sparking lawsuit | 468 | 41 | 22 | 3 |  | 103/24/3/0/2 |  | 247.6 |
-| 2026-12-19T23:04 | reel | TECH | Elon Musk promises gigabit Starlink on commercial planes | 719 | 28 | 14 | 0 | 9.0 | 148/4/1/0/0 | 80 | 241.8 |
+| 2026-12-19T23:04 | reel | TECH | Elon Musk promises gigabit Starlink on commercial planes | 720 | 28 | 14 | 0 | 9.0 | 148/4/1/0/0 | 80 | 242.0 |
 | 2026-12-19T22:17 | reel | BUSINESS | Elon Musk drops $100B from $1T in six months | 593 | 23 | 9 | 0 | 8.6 | 57/11/6/0/0 | 1 | 191.6 |
 | 2026-12-19T20:08 | reel | TECH | Elon Musk sells $29,990 car you cannot drive | 779 | 11 | 11 | 0 | 11.0 | 41/16/7/0/0 | 313 | 210.8 |
 | 2026-12-19T05:09 | photo | BUSINESS | Elon Musk refunds $317 after Cybertruck warning check | 922 | 60 | 29 | 7 |  | 86/21/3/0/2 |  | 397.4 |
@@ -54,8 +55,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-19T02:11 | reel | TECH | Elon Musk secures $40 Million chip grant for Texas factory | 651 | 35 | 20 | 0 | 7.4 | 169/14/8/1/3 | 343 | 260.2 |
 | 2026-12-19T00:17 | photo | TECH | Elon Musk put $100 million into a brain chip | 412 | 24 | 4 | 4 |  | 87/17/7/0/1 |  | 148.4 |
 | 2026-12-18T23:07 | reel | TECH | Google slashes coding costs with Gemini Helium | 295 | 3 | 10 | 0 | 6.7 | 139/5/2/1/0 | 69 | 95.0 |
-| 2026-12-18T22:09 | reel | BUSINESS | Elon Musk plans monthly share donations with SpaceX | 893 | 52 | 18 | 0 | 8.3 | 281/50/13/0/2 | 441 | 336.6 |
-| 2026-12-18T21:59 | reel | TECH | Elon Musk's Starship Flight 16 targets historic double landing | 1513 | 52 | 18 | 0 | 10.0 | 232/41/16/1/4 | 276 | 460.6 |
-| 2026-12-18T05:09 | photo | POLITICS | Elon Musk faces Congress over misbehaving cybercabs | 1174 | 48 | 18 | 4 |  | 85/17/7/0/1 |  | 390.8 |
+| 2026-12-18T22:09 | reel | BUSINESS | Elon Musk plans monthly share donations with SpaceX | 896 | 52 | 18 | 0 | 8.3 | 281/50/13/0/2 | 441 | 337.2 |
+| 2026-12-18T21:59 | reel | TECH | Elon Musk's Starship Flight 16 targets historic double landing | 1514 | 52 | 18 | 0 | 10.0 | 232/41/16/1/4 | 276 | 460.8 |
+| 2026-12-18T05:09 | photo | POLITICS | Elon Musk faces Congress over misbehaving cybercabs | 1174 | 48 | 18 | 3 |  | 86/18/7/0/1 |  | 390.8 |
 | 2026-12-18T04:09 | reel | TECH | Howard Lutnick Grilled Over Nvidia AI Chip China Diversion | 663 | 16 | 9 | 0 | 7.7 | 54/1/1/0/1 | 215 | 191.6 |
-| 2026-12-18T02:08 | reel | VIRAL | Elon Musk's 2008 bankruptcy near miss saved both companies | 713 | 39 | 9 | 0 | 9.6 | 214/32/10/7/3 | 320 | 247.6 |
