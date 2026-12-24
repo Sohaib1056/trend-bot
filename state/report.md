@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-24 04:07 UTC_
+_Updated 2026-12-24 05:07 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: TECH (746.2), CELEBRITY (697.4), BUSINESS (596.1)
+Best categories: TECH (743.6), CELEBRITY (697.4), BUSINESS (596.1)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: reel (661.4, 181 posts), photo (544.2, 68 posts)
-Best posting slots (UTC): 02:00 (1009.6), 20:00 (709.1), 05:00 (649.5)
-Best faces on this page (avg views per post): Elon Musk 2098 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (658.2, 182 posts), photo (546.9, 67 posts)
+Best posting slots (UTC): 02:00 (1009.7), 20:00 (709.5), 05:00 (657.6)
+Best faces on this page (avg views per post): Elon Musk 2094 (227 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 8.3 s on average
-Instagram last 7 days, per post: views 130, likes 16, comments 5, shares 2, saved 1
-YouTube Shorts last 7 days: 228 views per Short (34 Shorts)
+Instagram last 7 days, per post: views 128, likes 16, comments 5, shares 2, saved 1
+YouTube Shorts last 7 days: 233 views per Short (33 Shorts)
 Top posts: Elon Musk cancels Cybertruck to make room for robotaxis (18577.2) | Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6)
 ```
 
@@ -19,21 +19,22 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24T04:11 | reel | TECH | Elon Musk ousted from PayPal after software clash | 74 | 1 | 0 | 0 | 7.2 | 2/0/1/0/0 |  | 16.8 |
 | 2026-12-24T02:10 | reel | VIRAL | Elon Musk unveils Optimus, could surpass car sales | 253 | 0 | 8 | 0 | 6.8 | 26/3/1/0/0 |  | 74.6 |
 | 2026-12-24T00:11 | photo | BUSINESS | Elon Musk says Tesla hits 2 million cars per year | 156 | 11 | 3 | 2 |  | 24/5/4/0/1 |  | 68.2 |
 | 2026-12-23T23:12 | reel | SCIENCE | Elon Musk's Neuralink: 23‑mm chip records pig brain | 257 | 4 | 7 | 0 | 6.4 | 8/0/1/0/0 | 1 | 80.4 |
-| 2026-12-23T22:08 | reel | TECH | Elon Musk earned $22 million from Zip2 sale | 298 | 4 | 0 | 0 | 5.6 | 209/21/4/1/4 | 61 | 67.6 |
-| 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 273 | 7 | 1 | 0 | 5.8 | 152/14/5/1/1 | 144 | 71.6 |
-| 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 515 | 34 | 28 | 4 |  | 51/9/3/0/0 |  | 261.0 |
-| 2026-12-23T04:11 | reel | TECH | Elon Musk Cybertruck tuner proposes Portal Axles | 611 | 68 | 14 | 0 | 14.1 | 53/8/1/0/1 | 289 | 300.2 |
-| 2026-12-23T02:08 | reel | VIRAL | Elon Musk’s Optimus prototype walked onto stage in 2022 | 500 | 14 | 6 | 0 | 6.9 | 132/9/3/3/1 | 61 | 146.0 |
-| 2026-12-23T00:12 | photo | AI | Elon Musk becomes first trillionaire as net worth hits $919 billion | 847 | 36 | 27 | 5 |  | 78/9/5/21/1 |  | 328.4 |
-| 2026-12-22T23:10 | reel | TECH | Elon Musk calls med school pointless, Neuralink hires MD | 757 | 51 | 25 | 0 | 11.3 | 215/35/8/1/1 | 522 | 328.4 |
-| 2026-12-22T22:07 | reel | TECH | Elon Musk: Model Y battery nearly impossible to repair | 593 | 36 | 13 | 0 | 8.6 | 239/25/6/0/0 | 377 | 229.6 |
-| 2026-12-22T20:08 | reel | TECH | Elon Musk's Starship completes orbit, returns safely | 544 | 11 | 5 | 0 | 7.8 | 148/9/7/5/0 | 81 | 145.8 |
-| 2026-12-22T05:15 | photo | TECH | Elon Musk's new Roadster costs $250,000 for founders | 190 | 4 | 10 | 2 |  | 41/2/4/0/0 |  | 82.0 |
-| 2026-12-22T04:11 | reel | TECH | Elon Musk sells $120M stock in Boring Company | 632 | 3 | 0 | 0 | 5.5 | 128/4/2/0/0 | 2 | 132.4 |
-| 2026-12-22T02:12 | reel | TECH | Trump accounts surge $13 billion after Musk SpaceX gift | 449 | 10 | 0 | 0 | 7.1 | 427/52/15/14/1 | 2 | 109.8 |
+| 2026-12-23T22:08 | reel | TECH | Elon Musk earned $22 million from Zip2 sale | 330 | 6 | 0 | 0 | 5.8 | 209/21/4/1/4 | 61 | 78.0 |
+| 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 354 | 7 | 1 | 0 | 5.9 | 159/16/5/1/1 | 144 | 87.8 |
+| 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 555 | 36 | 28 | 4 |  | 51/9/3/0/0 |  | 273.0 |
+| 2026-12-23T04:11 | reel | TECH | Elon Musk Cybertruck tuner proposes Portal Axles | 677 | 71 | 15 | 0 | 14.2 | 53/8/1/0/1 | 289 | 322.4 |
+| 2026-12-23T02:08 | reel | VIRAL | Elon Musk’s Optimus prototype walked onto stage in 2022 | 505 | 14 | 6 | 0 | 7.2 | 132/9/3/3/1 | 61 | 147.0 |
+| 2026-12-23T00:12 | photo | AI | Elon Musk becomes first trillionaire as net worth hits $919 billion | 865 | 37 | 32 | 5 |  | 78/9/5/21/1 |  | 349.0 |
+| 2026-12-22T23:10 | reel | TECH | Elon Musk calls med school pointless, Neuralink hires MD | 765 | 52 | 25 | 0 | 11.3 | 215/35/8/1/1 | 522 | 332.0 |
+| 2026-12-22T22:07 | reel | TECH | Elon Musk: Model Y battery nearly impossible to repair | 614 | 39 | 14 | 0 | 8.7 | 239/25/6/0/0 | 377 | 242.8 |
+| 2026-12-22T20:08 | reel | TECH | Elon Musk's Starship completes orbit, returns safely | 548 | 11 | 5 | 0 | 7.8 | 148/9/7/5/0 | 81 | 146.6 |
+| 2026-12-22T05:15 | photo | TECH | Elon Musk's new Roadster costs $250,000 for founders | 193 | 4 | 10 | 2 |  | 41/2/4/0/0 |  | 82.6 |
+| 2026-12-22T04:11 | reel | TECH | Elon Musk sells $120M stock in Boring Company | 633 | 3 | 0 | 0 | 5.5 | 128/4/2/0/0 | 2 | 132.6 |
+| 2026-12-22T02:12 | reel | TECH | Trump accounts surge $13 billion after Musk SpaceX gift | 450 | 10 | 0 | 0 | 7.1 | 427/52/15/14/1 | 2 | 110.0 |
 | 2026-12-22T00:12 | photo | TECH | Elon Musk pushes Optimus production to late July | 1370 | 63 | 22 | 4 |  | 44/11/2/0/0 |  | 472.0 |
 | 2026-12-21T23:09 | reel | BUSINESS | Elon Musk gifts $308 SpaceX stock to babies | 383 | 8 | 11 | 0 | 8.9 | 81/12/8/0/1 | 27 | 125.6 |
 | 2026-12-21T22:10 | reel | BUSINESS | Elon Musk's Cybertruck fetches $115,000 offers, $18,000 profit | 509 | 7 | 0 | 0 | 7.1 | 41/11/7/0/1 | 239 | 115.8 |
@@ -45,9 +46,9 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-20T23:11 | reel | TECH | Elon Musk's SpaceX Develops Affordable Rockets | 910 | 46 | 6 | 0 | 9.0 | 201/25/6/0/1 | 377 | 292.0 |
 | 2026-12-20T22:08 | reel | TECH | Elon Musk Starship Launch Scrubbed Over Pad Fuel Leak | 1128 | 33 | 14 | 0 | 8.2 | 267/28/6/1/4 | 329 | 333.6 |
 | 2026-12-20T20:11 | reel | BUSINESS | Elon Musk spends $4.8 million on protection, Zuckerberg $25 million | 626 | 13 | 10 | 0 | 8.6 | 259/31/6/0/2 | 953 | 181.2 |
-| 2026-12-20T05:08 | photo | AI | Elon Musk's Tesla cars get Grok AI assistant | 2920 | 190 | 55 | 19 |  | 197/40/11/2/0 |  | 1135.0 |
+| 2026-12-20T05:08 | photo | AI | Elon Musk's Tesla cars get Grok AI assistant | 2920 | 190 | 55 | 19 |  | 203/42/11/2/0 |  | 1135.0 |
 | 2026-12-20T04:09 | reel | BUSINESS | Elon Musk's Tesla Earns 9× Waymo profit per ride | 742 | 39 | 19 | 0 | 9.5 | 180/9/3/2/1 | 270 | 283.4 |
-| 2026-12-20T02:08 | reel | BUSINESS | Elon Musk says Optimus could be 80% of Tesla revenue | 830 | 52 | 17 | 0 | 10.3 | 210/16/5/4/0 | 344 | 321.0 |
+| 2026-12-20T02:08 | reel | BUSINESS | Elon Musk says Optimus could be 80% of Tesla revenue | 830 | 52 | 17 | 0 | 10.3 | 211/16/5/4/0 | 344 | 321.0 |
 | 2026-12-20T00:08 | photo | TECH | Elon Musk bought SolarCity for $2 billion, sparking lawsuit | 468 | 41 | 22 | 3 |  | 103/24/3/0/2 |  | 247.6 |
 | 2026-12-19T23:04 | reel | TECH | Elon Musk promises gigabit Starlink on commercial planes | 727 | 28 | 14 | 0 | 9.1 | 148/4/1/0/0 | 80 | 243.4 |
 | 2026-12-19T22:17 | reel | BUSINESS | Elon Musk drops $100B from $1T in six months | 594 | 23 | 9 | 0 | 8.6 | 57/11/6/0/0 | 1 | 191.8 |
@@ -56,6 +57,5 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-19T04:08 | reel | TECH | Jensen Huang forced back by Congress pressure | 1017 | 30 | 17 | 0 | 7.6 | 126/6/2/2/0 | 407 | 314.4 |
 | 2026-12-19T02:11 | reel | TECH | Elon Musk secures $40 Million chip grant for Texas factory | 652 | 35 | 20 | 0 | 7.4 | 169/14/8/1/3 | 343 | 260.4 |
 | 2026-12-19T00:17 | photo | TECH | Elon Musk put $100 million into a brain chip | 412 | 24 | 4 | 4 |  | 87/17/7/0/1 |  | 148.4 |
-| 2026-12-18T23:07 | reel | TECH | Google slashes coding costs with Gemini Helium | 295 | 3 | 10 | 0 | 6.7 | 139/5/2/1/0 | 69 | 95.0 |
-| 2026-12-18T22:09 | reel | BUSINESS | Elon Musk plans monthly share donations with SpaceX | 896 | 52 | 18 | 0 | 8.3 | 281/50/13/0/2 | 441 | 337.2 |
-| 2026-12-18T21:59 | reel | TECH | Elon Musk's Starship Flight 16 targets historic double landing | 1514 | 52 | 18 | 0 | 10.0 | 232/41/16/1/4 | 276 | 460.8 |
+| 2026-12-18T23:07 | reel | TECH | Google slashes coding costs with Gemini Helium | 296 | 3 | 10 | 0 | 6.7 | 139/5/2/1/0 | 69 | 95.2 |
+| 2026-12-18T22:09 | reel | BUSINESS | Elon Musk plans monthly share donations with SpaceX | 897 | 52 | 18 | 0 | 8.3 | 281/50/13/0/2 | 441 | 337.4 |
