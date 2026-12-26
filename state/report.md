@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-26 04:06 UTC_
+_Updated 2026-12-26 05:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: SCIENCE (649.5), BUSINESS (588.8), CELEBRITY (581.1)
+Best categories: BUSINESS (596.8), CELEBRITY (581.1), TECH (552.9)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (538.5, 68 posts), reel (535.7, 181 posts)
-Best posting slots (UTC): 20:00 (672.1), 05:00 (644.4), 22:00 (577.7)
-Best faces on this page (avg views per post): Elon Musk 1686 (225 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 8.3 s on average
-Instagram last 7 days, per post: views 126, likes 15, comments 5, shares 2, saved 1
-YouTube Shorts last 7 days: 277 views per Short (34 Shorts)
+Format: photo (539.4, 68 posts), reel (535.3, 181 posts)
+Best posting slots (UTC): 20:00 (672.1), 05:00 (644.4), 22:00 (578.1)
+Best faces on this page (avg views per post): Elon Musk 1687 (225 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 8.1 s on average
+Instagram last 7 days, per post: views 123, likes 15, comments 5, shares 2, saved 1
+YouTube Shorts last 7 days: 266 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,10 +19,11 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-26T04:08 | reel | SCIENCE | NYC wettest Christmas Eve shatters travel records | 83 | 0 | 0 | 0 | 1.9 | 4/0/1/0/0 | 40 | 16.6 |
 | 2026-12-26T02:12 | reel | TECH | Elon Musk calls congressman traitor in viral video | 1 | 1 | 0 | 0 | 0.0 | 1/0/1/0/0 | 0 | 2.2 |
-| 2026-12-26T00:11 | photo | POLITICS | Elon Musk joined Trump’s new federal agency | 130 | 12 | 5 | 2 |  | 21/2/2/0/0 |  | 71.0 |
-| 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 307 | 2 | 0 | 0 | 8.6 | 154/0/2/0/0 | 282 | 65.4 |
-| 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 256 | 6 | 2 | 0 | 3.3 | 139/4/3/0/0 | 94 | 69.2 |
+| 2026-12-26T00:11 | photo | POLITICS | Elon Musk joined Trump’s new federal agency | 272 | 24 | 10 | 2 |  | 21/2/2/0/0 |  | 138.4 |
+| 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 344 | 3 | 1 | 0 | 8.5 | 154/0/2/0/0 | 282 | 77.8 |
+| 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 271 | 6 | 2 | 0 | 4.1 | 139/4/3/0/0 | 94 | 72.2 |
 | 2026-12-25T05:09 | photo | TECH | Elon Musk unveils four new Tesla models for 2027 | 420 | 38 | 19 | 5 |  | 34/6/3/0/0 |  | 223.0 |
 | 2026-12-25T04:09 | reel | CELEBRITY | Santa Claus tracked by military radar for 71st year | 409 | 6 | 4 | 0 | 4.3 | 74/0/1/0/0 | 45 | 105.8 |
 | 2026-12-25T02:09 | reel | VIRAL | Elon Musk just bought Twitter for $44B | 708 | 51 | 25 | 0 | 9.2 | 177/20/5/0/0 | 786 | 318.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-20T23:11 | reel | TECH | Elon Musk's SpaceX Develops Affordable Rockets | 977 | 52 | 6 | 0 | 8.7 | 207/27/7/0/2 | 377 | 317.4 |
 | 2026-12-20T22:08 | reel | TECH | Elon Musk Starship Launch Scrubbed Over Pad Fuel Leak | 1152 | 34 | 15 | 0 | 8.1 | 269/30/6/1/4 | 329 | 343.4 |
 | 2026-12-20T20:11 | reel | BUSINESS | Elon Musk spends $4.8 million on protection, Zuckerberg $25 million | 675 | 14 | 10 | 0 | 8.7 | 268/32/7/0/2 | 953 | 193.0 |
-| 2026-12-20T05:08 | photo | AI | Elon Musk's Tesla cars get Grok AI assistant | 2928 | 191 | 55 | 19 |  | 209/43/11/2/0 |  | 1138.6 |
