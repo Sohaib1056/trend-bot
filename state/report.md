@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-26 05:05 UTC_
+_Updated 2026-12-26 20:07 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: BUSINESS (596.8), CELEBRITY (581.1), TECH (552.9)
+Best categories: BUSINESS (591.6), CELEBRITY (590.3), TECH (556.0)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (539.4, 68 posts), reel (535.3, 181 posts)
-Best posting slots (UTC): 20:00 (672.1), 05:00 (644.4), 22:00 (578.1)
-Best faces on this page (avg views per post): Elon Musk 1687 (225 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 8.1 s on average
-Instagram last 7 days, per post: views 123, likes 15, comments 5, shares 2, saved 1
-YouTube Shorts last 7 days: 266 views per Short (34 Shorts)
+Format: photo (544.1, 68 posts), reel (538.3, 181 posts)
+Best posting slots (UTC): 20:00 (674.1), 05:00 (645.7), 22:00 (580.8)
+Best faces on this page (avg views per post): Elon Musk 1696 (225 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 8.4 s on average
+Instagram last 7 days, per post: views 125, likes 15, comments 5, shares 2, saved 1
+YouTube Shorts last 7 days: 305 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,30 +19,31 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-26T04:08 | reel | SCIENCE | NYC wettest Christmas Eve shatters travel records | 83 | 0 | 0 | 0 | 1.9 | 4/0/1/0/0 | 40 | 16.6 |
-| 2026-12-26T02:12 | reel | TECH | Elon Musk calls congressman traitor in viral video | 1 | 1 | 0 | 0 | 0.0 | 1/0/1/0/0 | 0 | 2.2 |
-| 2026-12-26T00:11 | photo | POLITICS | Elon Musk joined Trump’s new federal agency | 272 | 24 | 10 | 2 |  | 21/2/2/0/0 |  | 138.4 |
-| 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 344 | 3 | 1 | 0 | 8.5 | 154/0/2/0/0 | 282 | 77.8 |
-| 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 271 | 6 | 2 | 0 | 4.1 | 139/4/3/0/0 | 94 | 72.2 |
-| 2026-12-25T05:09 | photo | TECH | Elon Musk unveils four new Tesla models for 2027 | 420 | 38 | 19 | 5 |  | 34/6/3/0/0 |  | 223.0 |
-| 2026-12-25T04:09 | reel | CELEBRITY | Santa Claus tracked by military radar for 71st year | 409 | 6 | 4 | 0 | 4.3 | 74/0/1/0/0 | 45 | 105.8 |
-| 2026-12-25T02:09 | reel | VIRAL | Elon Musk just bought Twitter for $44B | 708 | 51 | 25 | 0 | 9.2 | 177/20/5/0/0 | 786 | 318.6 |
-| 2026-12-25T00:11 | photo | CELEBRITY | Elon Musk becomes Royal Society Fellow in 2018 | 1515 | 76 | 23 | 7 |  | 68/12/4/0/1 |  | 530.0 |
-| 2026-12-24T23:09 | reel | CELEBRITY | Kate Middleton launches royal wreath‑making rally at Westminster Abbey | 552 | 17 | 11 | 0 | 7.4 | 6/1/1/0/0 | 764 | 177.4 |
-| 2026-12-24T22:08 | reel | TECH | Elon Musk's Tesla gets Grok messaging update | 652 | 31 | 13 | 0 | 12.1 | 171/16/4/1/1 | 312 | 231.4 |
-| 2026-12-24T20:09 | reel | TECH | Elon Musk's Cybertruck asks $97K as used prices surge | 603 | 33 | 13 | 0 | 10.3 | 30/10/3/0/1 | 150 | 225.6 |
-| 2026-12-24T05:14 | photo | TECH | Elon Musk appointed to lead Trump’s DOGE | 446 | 36 | 19 | 4 |  | 89/17/5/1/1 |  | 224.2 |
-| 2026-12-24T04:11 | reel | TECH | Elon Musk ousted from PayPal after software clash | 339 | 5 | 8 | 0 | 7.0 | 125/4/1/7/0 | 42 | 101.8 |
-| 2026-12-24T02:10 | reel | VIRAL | Elon Musk unveils Optimus, could surpass car sales | 533 | 6 | 11 | 0 | 8.3 | 176/22/5/0/1 | 700 | 151.6 |
-| 2026-12-24T00:11 | photo | BUSINESS | Elon Musk says Tesla hits 2 million cars per year | 381 | 22 | 5 | 6 |  | 73/18/7/35/2 |  | 141.2 |
-| 2026-12-23T23:12 | reel | SCIENCE | Elon Musk's Neuralink: 23‑mm chip records pig brain | 402 | 9 | 7 | 0 | 7.2 | 15/2/1/0/0 | 56 | 119.4 |
-| 2026-12-23T22:08 | reel | TECH | Elon Musk earned $22 million from Zip2 sale | 507 | 18 | 0 | 0 | 6.0 | 247/26/4/1/4 | 657 | 137.4 |
-| 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 775 | 26 | 2 | 0 | 7.6 | 176/21/6/1/1 | 288 | 213.0 |
-| 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 728 | 42 | 29 | 4 |  | 52/10/3/0/0 |  | 322.6 |
-| 2026-12-23T04:11 | reel | TECH | Elon Musk Cybertruck tuner proposes Portal Axles | 811 | 85 | 20 | 0 | 13.4 | 55/9/1/0/1 | 364 | 392.2 |
-| 2026-12-23T02:08 | reel | VIRAL | Elon Musk’s Optimus prototype walked onto stage in 2022 | 523 | 16 | 7 | 0 | 7.4 | 135/10/3/3/1 | 73 | 157.6 |
-| 2026-12-23T00:12 | photo | AI | Elon Musk becomes first trillionaire as net worth hits $919 billion | 1141 | 43 | 34 | 6 |  | 82/10/5/21/1 |  | 422.2 |
-| 2026-12-22T23:10 | reel | TECH | Elon Musk calls med school pointless, Neuralink hires MD | 805 | 57 | 25 | 0 | 11.0 | 226/38/8/1/1 | 710 | 350.0 |
+| 2026-12-26T05:09 | photo | BUSINESS | Elon Musk bans ElonJet, blocks reporters | 461 | 27 | 11 | 6 |  | 27/10/4/0/1 |  | 185.2 |
+| 2026-12-26T04:08 | reel | SCIENCE | NYC wettest Christmas Eve shatters travel records | 450 | 4 | 2 | 0 | 5.2 | 43/0/1/0/0 | 153 | 104.0 |
+| 2026-12-26T02:12 | reel | TECH | Elon Musk calls congressman traitor in viral video | 507 | 38 | 15 | 0 | 7.7 | 48/10/3/0/0 | 625 | 222.4 |
+| 2026-12-26T00:11 | photo | POLITICS | Elon Musk joined Trump’s new federal agency | 852 | 49 | 16 | 5 |  | 47/7/2/0/1 |  | 322.4 |
+| 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 625 | 12 | 2 | 0 | 8.1 | 161/0/2/0/0 | 456 | 155.0 |
+| 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 466 | 11 | 2 | 0 | 9.2 | 143/4/3/0/0 | 104 | 121.2 |
+| 2026-12-25T05:09 | photo | TECH | Elon Musk unveils four new Tesla models for 2027 | 505 | 42 | 22 | 5 |  | 36/6/3/0/0 |  | 257.0 |
+| 2026-12-25T04:09 | reel | CELEBRITY | Santa Claus tracked by military radar for 71st year | 459 | 8 | 4 | 0 | 4.9 | 86/0/1/0/0 | 56 | 119.8 |
+| 2026-12-25T02:09 | reel | VIRAL | Elon Musk just bought Twitter for $44B | 740 | 56 | 25 | 0 | 9.1 | 184/21/5/0/0 | 937 | 335.0 |
+| 2026-12-25T00:11 | photo | CELEBRITY | Elon Musk becomes Royal Society Fellow in 2018 | 1751 | 87 | 26 | 8 |  | 70/13/4/0/1 |  | 608.2 |
+| 2026-12-24T23:09 | reel | CELEBRITY | Kate Middleton launches royal wreath‑making rally at Westminster Abbey | 565 | 20 | 11 | 0 | 7.5 | 6/1/1/0/0 | 946 | 186.0 |
+| 2026-12-24T22:08 | reel | TECH | Elon Musk's Tesla gets Grok messaging update | 691 | 36 | 14 | 0 | 12.0 | 171/16/4/1/1 | 351 | 252.2 |
+| 2026-12-24T20:09 | reel | TECH | Elon Musk's Cybertruck asks $97K as used prices surge | 632 | 37 | 14 | 0 | 10.7 | 33/10/3/0/1 | 154 | 242.4 |
+| 2026-12-24T05:14 | photo | TECH | Elon Musk appointed to lead Trump’s DOGE | 454 | 36 | 19 | 4 |  | 95/17/5/1/1 |  | 225.8 |
+| 2026-12-24T04:11 | reel | TECH | Elon Musk ousted from PayPal after software clash | 342 | 6 | 8 | 0 | 7.1 | 125/4/1/7/0 | 42 | 104.4 |
+| 2026-12-24T02:10 | reel | VIRAL | Elon Musk unveils Optimus, could surpass car sales | 538 | 7 | 11 | 0 | 8.4 | 183/22/5/0/1 | 708 | 154.6 |
+| 2026-12-24T00:11 | photo | BUSINESS | Elon Musk says Tesla hits 2 million cars per year | 396 | 24 | 5 | 6 |  | 83/19/9/35/2 |  | 148.2 |
+| 2026-12-23T23:12 | reel | SCIENCE | Elon Musk's Neuralink: 23‑mm chip records pig brain | 407 | 10 | 7 | 0 | 7.2 | 15/2/1/0/0 | 56 | 122.4 |
+| 2026-12-23T22:08 | reel | TECH | Elon Musk earned $22 million from Zip2 sale | 519 | 19 | 0 | 0 | 6.0 | 247/26/4/1/4 | 657 | 141.8 |
+| 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 794 | 29 | 2 | 0 | 7.5 | 177/21/6/1/1 | 291 | 222.8 |
+| 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 738 | 43 | 29 | 4 |  | 52/10/3/0/0 |  | 326.6 |
+| 2026-12-23T04:11 | reel | TECH | Elon Musk Cybertruck tuner proposes Portal Axles | 831 | 86 | 20 | 0 | 13.1 | 55/9/1/0/1 | 364 | 398.2 |
+| 2026-12-23T02:08 | reel | VIRAL | Elon Musk’s Optimus prototype walked onto stage in 2022 | 525 | 16 | 7 | 0 | 7.4 | 135/10/3/3/1 | 73 | 158.0 |
+| 2026-12-23T00:12 | photo | AI | Elon Musk becomes first trillionaire as net worth hits $919 billion | 1153 | 43 | 34 | 6 |  | 82/10/5/21/1 |  | 424.6 |
+| 2026-12-22T23:10 | reel | TECH | Elon Musk calls med school pointless, Neuralink hires MD | 812 | 57 | 25 | 0 | 11.0 | 228/38/8/1/1 | 710 | 351.4 |
 | 2026-12-22T22:07 | reel | TECH | Elon Musk: Model Y battery nearly impossible to repair | 747 | 46 | 20 | 0 | 8.8 | 244/27/6/0/0 | 449 | 301.4 |
 | 2026-12-22T20:08 | reel | TECH | Elon Musk's Starship completes orbit, returns safely | 559 | 11 | 5 | 0 | 7.8 | 149/10/7/5/0 | 101 | 148.8 |
 | 2026-12-22T05:15 | photo | TECH | Elon Musk's new Roadster costs $250,000 for founders | 197 | 4 | 10 | 2 |  | 43/3/4/0/0 |  | 83.4 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-21T00:08 | photo | BUSINESS | Elon Musk's Tesla shares spike 4.6% in a day | 356 | 20 | 12 | 3 |  | 74/14/7/0/0 |  | 153.2 |
 | 2026-12-20T23:11 | reel | TECH | Elon Musk's SpaceX Develops Affordable Rockets | 977 | 52 | 6 | 0 | 8.7 | 207/27/7/0/2 | 377 | 317.4 |
 | 2026-12-20T22:08 | reel | TECH | Elon Musk Starship Launch Scrubbed Over Pad Fuel Leak | 1152 | 34 | 15 | 0 | 8.1 | 269/30/6/1/4 | 329 | 343.4 |
-| 2026-12-20T20:11 | reel | BUSINESS | Elon Musk spends $4.8 million on protection, Zuckerberg $25 million | 675 | 14 | 10 | 0 | 8.7 | 268/32/7/0/2 | 953 | 193.0 |
