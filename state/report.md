@@ -1,16 +1,16 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-27 00:07 UTC_
+_Updated 2026-12-27 02:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: BUSINESS (579.9), TECH (557.6), CELEBRITY (545.8)
+Best categories: BUSINESS (570.9), TECH (559.2), CELEBRITY (545.8)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (544.6, 68 posts), reel (529.6, 181 posts)
+Format: photo (539.1, 68 posts), reel (529.6, 181 posts)
 Best posting slots (UTC): 20:00 (665.0), 05:00 (646.1), 22:00 (559.8)
-Best faces on this page (avg views per post): Elon Musk 1676 (225 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 1671 (225 posts), Deontay Wilder 1015 (1 posts), Satya Nadella 1088 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 8.2 s on average
-Instagram last 7 days, per post: views 123, likes 15, comments 4, shares 2, saved 1
+Instagram last 7 days, per post: views 121, likes 14, comments 4, shares 2, saved 1
 YouTube Shorts last 7 days: 299 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-27T00:09 | photo | BUSINESS | Elon Musk delivers Tesla electric semis to waiting truckers | 0 | 1 | 0 | 0 |  | 6/0/1/0/0 |  | 2.0 |
 | 2026-12-26T23:13 | reel | AI | Elon Musk unveils Grok 3 with 200,000 GPUs | 58 | 3 | 1 | 0 | 8.6 | 9/0/1/0/0 | 0 | 20.6 |
 | 2026-12-26T22:09 | reel | CELEBRITY | Elon Musk gift sparks 1 million Trump account claims | 153 | 4 | 2 | 0 | 6.7 | 8/1/1/0/0 | 3 | 44.6 |
 | 2026-12-26T20:09 | reel | BUSINESS | Elon Musk’s Cybertruck nets sizable Texas landscaping deal | 233 | 5 | 1 | 0 | 6.1 | 104/10/3/0/2 | 114 | 59.6 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-21T20:10 | reel | TECH | Elon Musk holds Canadian citizenship | 864 | 10 | 9 | 0 | 10.5 | 211/19/7/0/1 | 150 | 219.8 |
 | 2026-12-21T05:12 | photo | AI | ChatGPT AI showdown with Gemini, Claude, Grok in 2027 | 448 | 25 | 21 | 5 |  | 50/11/4/0/0 |  | 208.6 |
 | 2026-12-21T04:08 | reel | BUSINESS | Elon Musk's Tesla spends $25 B in Texas since 2020 | 564 | 18 | 10 | 0 | 7.1 | 234/32/8/5/2 | 0 | 178.8 |
-| 2026-12-21T02:09 | reel | TECH | Elon Musk warns of China’s solar surge | 396 | 6 | 11 | 0 | 6.0 | 36/4/4/0/0 | 43 | 124.2 |
