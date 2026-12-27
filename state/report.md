@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-27 20:07 UTC_
+_Updated 2026-12-27 22:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: BUSINESS (568.0), CELEBRITY (561.5), TECH (556.4)
+Best categories: BUSINESS (570.8), CELEBRITY (561.5), TECH (552.1)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (539.2, 68 posts), reel (531.0, 181 posts)
-Best posting slots (UTC): 20:00 (669.5), 05:00 (643.0), 22:00 (563.9)
-Best faces on this page (avg views per post): Elon Musk 1673 (226 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 8.5 s on average
-Instagram last 7 days, per post: views 122, likes 14, comments 4, shares 2, saved 1
-YouTube Shorts last 7 days: 300 views per Short (34 Shorts)
+Format: photo (539.2, 68 posts), reel (529.1, 181 posts)
+Best posting slots (UTC): 20:00 (660.5), 05:00 (643.0), 22:00 (563.9)
+Best faces on this page (avg views per post): Elon Musk 1669 (226 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 750 (4 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 8.4 s on average
+Instagram last 7 days, per post: views 118, likes 13, comments 4, shares 2, saved 1
+YouTube Shorts last 7 days: 272 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-27T20:09 | reel | TECH | BYD gives free for life city navigation to 3 million drivers | 153 | 3 | 2 | 0 | 9.0 | 66/4/2/0/0 | 0 | 42.6 |
 | 2026-12-27T05:08 | photo | TECH | Elon Musk marks Starship first double catch | 603 | 51 | 19 | 2 |  | 30/2/2/0/2 |  | 285.6 |
 | 2026-12-27T04:10 | reel | BUSINESS | Elon Musk's 2004 bet turned $6.35M into billions | 406 | 15 | 4 | 0 | 9.8 | 156/13/3/0/1 | 236 | 123.2 |
 | 2026-12-27T02:12 | reel | TECH | Elon Musk's Model S Delivered 10,050 Units in 2013 | 379 | 8 | 1 | 0 | 6.8 | 114/6/1/0/0 | 43 | 94.8 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-22T02:12 | reel | TECH | Trump accounts surge $13 billion after Musk SpaceX gift | 457 | 11 | 0 | 0 | 7.1 | 434/53/15/14/1 | 2 | 113.4 |
 | 2026-12-22T00:12 | photo | TECH | Elon Musk pushes Optimus production to late July | 1513 | 66 | 23 | 4 |  | 49/12/2/0/0 |  | 509.6 |
 | 2026-12-21T23:09 | reel | BUSINESS | Elon Musk gifts $308 SpaceX stock to babies | 391 | 8 | 11 | 0 | 8.9 | 92/17/8/0/1 | 32 | 127.2 |
-| 2026-12-21T22:10 | reel | BUSINESS | Elon Musk's Cybertruck fetches $115,000 offers, $18,000 profit | 525 | 8 | 0 | 0 | 7.1 | 42/12/7/0/1 | 249 | 121.0 |
