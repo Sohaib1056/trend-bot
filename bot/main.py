@@ -836,7 +836,11 @@ def main():
         for q in new:
             if q.get("wiki_title") != star and star.lower() in (q["headline"] + " " + q.get("topic", "")).lower():
                 q["wiki_title"] = star
-            if q.get("wiki_title") == star:
+            terms = [t.lower() for t in trends.STAR_TERMS.get(star, [star])] + [w.lower() for w in star.split()] + [
+                "starship", "falcon", "grok", "xai", "optimus", "cybercab", "model y", "model 3", "model s", "model x",
+                "boring company", "gigafactory", "starbase", "dogecoin", "doge", "twitter", " x ", "x's", "x to "]
+            on_topic = any(t in q["headline"].lower() for t in terms)  # 12-27: a BYD headline passed on wiki_title alone
+            if q.get("wiki_title") == star and on_topic:
                 keep.append(q)
             else:
                 print(f"[main] star slot: dropping '{q['headline'][:60]}' (not about {star})")
