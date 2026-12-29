@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-29 02:06 UTC_
+_Updated 2026-12-29 04:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (563.8), BUSINESS (562.1), TECH (554.8)
+Best categories: CELEBRITY (563.8), TECH (555.3), BUSINESS (554.9)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (543.2, 68 posts), reel (522.1, 181 posts)
+Format: photo (543.2, 68 posts), reel (518.1, 181 posts)
 Best posting slots (UTC): 05:00 (670.9), 20:00 (663.5), 22:00 (548.1)
-Best faces on this page (avg views per post): Elon Musk 1663 (227 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 848 (3 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 1656 (227 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 848 (3 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 8.6 s on average
-Instagram last 7 days, per post: views 112, likes 12, comments 4, shares 2, saved 1
-YouTube Shorts last 7 days: 276 views per Short (34 Shorts)
+Instagram last 7 days, per post: views 104, likes 11, comments 4, shares 2, saved 1
+YouTube Shorts last 7 days: 285 views per Short (33 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,8 +19,9 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-29T02:08 | reel | BUSINESS | Elon Musk's satellite grip sparks global clash with democracies | 294 | 13 | 2 | 0 | 6.4 | 16/4/2/0/0 |  | 90.8 |
 | 2026-12-29T00:11 | photo | TECH | Elon Musk's Cybertruck design inspired by James Bond | 45 | 1 | 0 | 0 |  | 8/0/1/0/0 |  | 11.0 |
-| 2026-12-28T23:07 | reel | TECH | Elon Musk’s SpaceX closes record 2026 with final launch | 154 | 7 | 2 | 0 | 6.9 | 2/0/1/0/0 | 52 | 50.8 |
+| 2026-12-28T23:07 | reel | TECH | Elon Musk’s SpaceX closes record 2026 with final launch | 326 | 12 | 4 | 0 | 8.0 | 25/2/3/0/0 | 52 | 101.2 |
 | 2026-12-28T22:10 | reel | BUSINESS | Elon Musk's foundation holds $14 billion in assets | 221 | 2 | 0 | 0 | 6.6 | 37/3/3/0/0 | 0 | 48.2 |
 | 2026-12-28T20:09 | reel | TECH | Elon Musk says SpaceX video games could train Optimus robots | 327 | 6 | 1 | 0 | 5.0 | 50/3/1/0/0 | 68 | 80.4 |
 | 2026-12-28T05:09 | photo | TECH | Elon Musk's Cybercab drives itself to charge | 372 | 29 | 12 | 1 |  | 34/9/5/0/1 |  | 171.4 |
@@ -53,9 +54,8 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-24T05:14 | photo | TECH | Elon Musk appointed to lead Trump’s DOGE | 472 | 37 | 19 | 4 |  | 103/18/6/1/1 |  | 231.4 |
 | 2026-12-24T04:11 | reel | TECH | Elon Musk ousted from PayPal after software clash | 345 | 6 | 8 | 0 | 7.0 | 130/5/1/7/0 | 42 | 105.0 |
 | 2026-12-24T02:10 | reel | VIRAL | Elon Musk unveils Optimus, could surpass car sales | 541 | 7 | 11 | 0 | 8.4 | 189/22/5/0/1 | 709 | 155.2 |
-| 2026-12-24T00:11 | photo | BUSINESS | Elon Musk says Tesla hits 2 million cars per year | 409 | 24 | 5 | 6 |  | 101/23/9/35/2 |  | 150.8 |
+| 2026-12-24T00:11 | photo | BUSINESS | Elon Musk says Tesla hits 2 million cars per year | 409 | 24 | 5 | 6 |  | 103/24/9/35/2 |  | 150.8 |
 | 2026-12-23T23:12 | reel | SCIENCE | Elon Musk's Neuralink: 23‑mm chip records pig brain | 413 | 10 | 7 | 0 | 9.2 | 17/2/1/0/0 | 56 | 123.6 |
 | 2026-12-23T22:08 | reel | TECH | Elon Musk earned $22 million from Zip2 sale | 525 | 19 | 0 | 0 | 6.1 | 258/28/5/1/4 | 659 | 143.0 |
 | 2026-12-23T20:09 | reel | TECH | Elon Musk delivers first Cybercab to private buyer | 836 | 31 | 2 | 0 | 7.5 | 180/20/6/1/1 | 291 | 235.2 |
 | 2026-12-23T05:09 | photo | TECH | Elon Musk's SpaceX catches V3 Booster, Deploys 24 Satellites | 741 | 43 | 27 | 4 |  | 58/11/3/0/0 |  | 321.2 |
-| 2026-12-23T04:11 | reel | TECH | Elon Musk Cybertruck tuner proposes Portal Axles | 833 | 86 | 20 | 0 | 13.1 | 57/11/1/0/1 | 364 | 398.6 |
