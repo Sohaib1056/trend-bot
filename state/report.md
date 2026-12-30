@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-30 22:06 UTC_
+_Updated 2026-12-30 23:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (565.1), POLITICS (546.3), BUSINESS (545.3)
+Best categories: CELEBRITY (565.1), BUSINESS (545.3), TECH (518.7)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: reel (497.7, 181 posts), photo (495.5, 68 posts)
-Best posting slots (UTC): 20:00 (656.1), 05:00 (608.7), 22:00 (548.4)
-Best faces on this page (avg views per post): Elon Musk 1564 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
-Facebook Reels last 7 days: people watch 9.3 s on average
-Instagram last 7 days, per post: views 113, likes 13, comments 4, shares 1, saved 1
-YouTube Shorts last 7 days: 258 views per Short (34 Shorts)
+Format: photo (495.5, 68 posts), reel (494.7, 181 posts)
+Best posting slots (UTC): 20:00 (656.1), 05:00 (608.7), 22:00 (533.0)
+Best faces on this page (avg views per post): Elon Musk 1556 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Facebook Reels last 7 days: people watch 9.5 s on average
+Instagram last 7 days, per post: views 108, likes 12, comments 4, shares 1, saved 1
+YouTube Shorts last 7 days: 239 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,10 +19,11 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-30T22:07 | reel | POLITICS | Sundar Pichai, Elon Musk, Sam Altman face AI hearing | 56 | 6 | 0 | 0 | 11.8 | 19/2/1/0/0 | 2 | 23.2 |
 | 2026-12-30T20:10 | reel | AI | Elon Musk loses Anthropic AI after lifting models | 41 | 0 | 0 | 0 | 8.4 | 12/1/1/0/0 | 7 | 8.2 |
-| 2026-12-30T05:15 | photo | SCIENCE | Elon Musk's Dragon 2 first U.S. crew launch | 73 | 1 | 2 | 3 |  | 5/0/1/0/0 |  | 28.6 |
-| 2026-12-30T04:11 | reel | TECH | Elon Musk's robot will do anything humans refuse | 412 | 10 | 11 | 0 | 7.6 | 165/24/5/3/2 | 95 | 135.4 |
-| 2026-12-30T02:10 | reel | VIRAL | Elon Musk's fourth Falcon 1 survives implosion | 402 | 16 | 3 | 0 | 8.6 | 131/13/2/2/3 | 111 | 121.4 |
+| 2026-12-30T05:15 | photo | SCIENCE | Elon Musk's Dragon 2 first U.S. crew launch | 77 | 1 | 2 | 3 |  | 5/0/1/0/0 |  | 29.4 |
+| 2026-12-30T04:11 | reel | TECH | Elon Musk's robot will do anything humans refuse | 435 | 10 | 11 | 0 | 7.7 | 165/24/5/3/2 | 95 | 140.0 |
+| 2026-12-30T02:10 | reel | VIRAL | Elon Musk's fourth Falcon 1 survives implosion | 435 | 18 | 3 | 0 | 9.4 | 131/13/2/2/3 | 111 | 132.0 |
 | 2026-12-30T00:08 | photo | BUSINESS | Elon Musk's first startup had 200,000 users | 352 | 20 | 5 | 2 |  | 30/7/3/1/0 |  | 131.4 |
 | 2026-12-29T23:08 | reel | TECH | Elon Musk record delivery target fuels robotaxi hopes | 488 | 23 | 4 | 0 | 8.1 | 187/30/7/0/3 | 85 | 155.6 |
 | 2026-12-29T22:09 | reel | TECH | Tesla sends FSD v14.3.13 to Europe now | 451 | 2 | 0 | 0 | 11.1 | 158/21/4/7/2 | 166 | 94.2 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-25T04:09 | reel | CELEBRITY | Santa Claus tracked by military radar for 71st year | 495 | 8 | 5 | 0 | 5.4 | 87/1/1/0/0 | 59 | 130.0 |
 | 2026-12-25T02:09 | reel | VIRAL | Elon Musk just bought Twitter for $44B | 788 | 58 | 25 | 0 | 9.9 | 197/24/5/0/0 | 950 | 348.6 |
 | 2026-12-25T00:11 | photo | CELEBRITY | Elon Musk becomes Royal Society Fellow in 2018 | 1947 | 95 | 26 | 8 |  | 74/15/4/0/1 |  | 663.4 |
-| 2026-12-24T23:09 | reel | CELEBRITY | Kate Middleton launches royal wreath‑making rally at Westminster Abbey | 605 | 20 | 12 | 0 | 7.5 | 8/2/1/0/0 | 946 | 197.0 |
