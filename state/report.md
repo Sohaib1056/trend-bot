@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-29 23:06 UTC_
+_Updated 2026-12-30 00:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (565.0), BUSINESS (554.0), SCIENCE (549.1)
+Best categories: CELEBRITY (565.1), BUSINESS (554.0), SCIENCE (549.2)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (531.6, 68 posts), reel (518.6, 181 posts)
+Format: photo (531.6, 68 posts), reel (502.5, 181 posts)
 Best posting slots (UTC): 20:00 (661.4), 05:00 (645.5), 22:00 (545.5)
-Best faces on this page (avg views per post): Elon Musk 1645 (228 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 820 (2 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 1610 (228 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Jensen Huang 820 (2 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 9.0 s on average
-Instagram last 7 days, per post: views 110, likes 13, comments 4, shares 2, saved 1
-YouTube Shorts last 7 days: 284 views per Short (34 Shorts)
+Instagram last 7 days, per post: views 105, likes 12, comments 4, shares 2, saved 1
+YouTube Shorts last 7 days: 263 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-29T23:08 | reel | TECH | Elon Musk record delivery target fuels robotaxi hopes | 15 | 0 | 0 | 0 | 0.0 | 6/2/1/0/0 | 1 | 3.0 |
 | 2026-12-29T22:09 | reel | TECH | Tesla sends FSD v14.3.13 to Europe now | 60 | 1 | 0 | 0 | 3.0 | 3/0/1/0/0 | 8 | 14.0 |
 | 2026-12-29T20:09 | reel | TECH | Elon Musk stock spikes after moon internet approval | 245 | 2 | 0 | 0 | 7.8 | 32/4/1/0/0 | 0 | 53.0 |
 | 2026-12-29T05:09 | photo | BUSINESS | Elon Musk wants to stop making new Teslas | 162 | 7 | 0 | 1 |  | 30/6/3/0/1 |  | 49.4 |
@@ -46,16 +47,15 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-26T04:08 | reel | SCIENCE | NYC wettest Christmas Eve shatters travel records | 597 | 6 | 4 | 0 | 6.4 | 58/1/1/0/0 | 156 | 143.4 |
 | 2026-12-26T02:12 | reel | TECH | Elon Musk calls congressman traitor in viral video | 1005 | 51 | 16 | 0 | 9.9 | 58/10/3/0/0 | 727 | 351.0 |
 | 2026-12-26T00:11 | photo | POLITICS | Elon Musk joined Trump’s new federal agency | 1070 | 61 | 17 | 7 |  | 58/10/3/0/1 |  | 393.0 |
-| 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 755 | 16 | 3 | 0 | 8.0 | 175/3/2/0/0 | 514 | 192.0 |
-| 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 486 | 12 | 2 | 0 | 8.9 | 151/6/3/0/0 | 121 | 127.2 |
+| 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 757 | 16 | 3 | 0 | 8.0 | 175/3/2/0/0 | 514 | 192.4 |
+| 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 487 | 12 | 2 | 0 | 8.9 | 151/6/3/0/0 | 121 | 127.4 |
 | 2026-12-25T05:09 | photo | TECH | Elon Musk unveils four new Tesla models for 2027 | 567 | 46 | 24 | 5 |  | 39/8/3/1/0 |  | 283.4 |
-| 2026-12-25T04:09 | reel | CELEBRITY | Santa Claus tracked by military radar for 71st year | 491 | 8 | 5 | 0 | 5.3 | 87/1/1/0/0 | 59 | 129.2 |
+| 2026-12-25T04:09 | reel | CELEBRITY | Santa Claus tracked by military radar for 71st year | 494 | 8 | 5 | 0 | 5.4 | 87/1/1/0/0 | 59 | 129.8 |
 | 2026-12-25T02:09 | reel | VIRAL | Elon Musk just bought Twitter for $44B | 784 | 58 | 25 | 0 | 9.9 | 196/23/5/0/0 | 950 | 347.8 |
 | 2026-12-25T00:11 | photo | CELEBRITY | Elon Musk becomes Royal Society Fellow in 2018 | 1947 | 95 | 27 | 8 |  | 74/15/4/0/1 |  | 666.4 |
-| 2026-12-24T23:09 | reel | CELEBRITY | Kate Middleton launches royal wreath‑making rally at Westminster Abbey | 603 | 20 | 12 | 0 | 7.5 | 8/2/1/0/0 | 946 | 196.6 |
-| 2026-12-24T22:08 | reel | TECH | Elon Musk's Tesla gets Grok messaging update | 722 | 38 | 14 | 0 | 12.0 | 179/16/4/1/1 | 364 | 262.4 |
+| 2026-12-24T23:09 | reel | CELEBRITY | Kate Middleton launches royal wreath‑making rally at Westminster Abbey | 604 | 20 | 12 | 0 | 7.5 | 8/2/1/0/0 | 946 | 196.8 |
+| 2026-12-24T22:08 | reel | TECH | Elon Musk's Tesla gets Grok messaging update | 723 | 38 | 14 | 0 | 12.0 | 179/16/4/1/1 | 364 | 262.6 |
 | 2026-12-24T20:09 | reel | TECH | Elon Musk's Cybertruck asks $97K as used prices surge | 670 | 37 | 14 | 0 | 10.9 | 35/10/3/0/1 | 155 | 250.0 |
 | 2026-12-24T05:14 | photo | TECH | Elon Musk appointed to lead Trump’s DOGE | 478 | 38 | 19 | 4 |  | 103/18/6/1/1 |  | 234.6 |
-| 2026-12-24T04:11 | reel | TECH | Elon Musk ousted from PayPal after software clash | 345 | 6 | 8 | 0 | 7.0 | 130/5/1/7/0 | 42 | 105.0 |
-| 2026-12-24T02:10 | reel | VIRAL | Elon Musk unveils Optimus, could surpass car sales | 542 | 7 | 11 | 0 | 8.4 | 189/22/5/0/1 | 709 | 155.4 |
-| 2026-12-24T00:11 | photo | BUSINESS | Elon Musk says Tesla hits 2 million cars per year | 411 | 24 | 5 | 6 |  | 107/24/9/35/2 |  | 151.2 |
+| 2026-12-24T04:11 | reel | TECH | Elon Musk ousted from PayPal after software clash | 346 | 6 | 8 | 0 | 7.0 | 130/5/1/7/0 | 42 | 105.2 |
+| 2026-12-24T02:10 | reel | VIRAL | Elon Musk unveils Optimus, could surpass car sales | 543 | 7 | 11 | 0 | 8.4 | 189/22/5/0/1 | 709 | 155.6 |
