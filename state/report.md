@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2026-12-31 04:06 UTC_
+_Updated 2026-12-31 05:05 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (565.2), BUSINESS (546.2), TECH (511.6)
+Best categories: CELEBRITY (565.2), BUSINESS (546.2), TECH (507.7)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: photo (491.0, 68 posts), reel (488.5, 181 posts)
+Format: photo (491.0, 68 posts), reel (487.7, 181 posts)
 Best posting slots (UTC): 20:00 (658.3), 05:00 (612.5), 22:00 (534.9)
-Best faces on this page (avg views per post): Elon Musk 1541 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Best faces on this page (avg views per post): Elon Musk 1535 (230 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 9.2 s on average
-Instagram last 7 days, per post: views 107, likes 12, comments 4, shares 1, saved 1
-YouTube Shorts last 7 days: 220 views per Short (34 Shorts)
+Instagram last 7 days, per post: views 105, likes 12, comments 4, shares 1, saved 1
+YouTube Shorts last 7 days: 225 views per Short (33 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,6 +19,7 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-31T04:12 | reel | TECH | Elon Musk’s Starlink: 11,150 satellites, 13.6 million users | 169 | 6 | 0 | 0 | 6.1 | 2/0/1/0/0 |  | 45.8 |
 | 2026-12-31T02:14 | reel | TECH | Elon Musk's Neuralink lets paralyzed woman create art | 8 | 0 | 0 | 0 | 0.0 | 0/0/1/0/0 | 0 | 1.6 |
 | 2026-12-31T00:10 | photo | TECH | Elon Musk Cybertruck Stranded on Donner Pass with 13% Battery | 93 | 7 | 11 | 0 |  | 23/5/2/0/0 |  | 65.6 |
 | 2026-12-30T23:07 | reel | SCIENCE | Elon Musk bets humans on Mars by 2026 | 254 | 3 | 0 | 0 | 7.1 | 144/16/4/0/1 | 0 | 56.8 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-26T00:11 | photo | POLITICS | Elon Musk joined Trump’s new federal agency | 1073 | 62 | 17 | 7 |  | 58/10/3/0/1 |  | 395.6 |
 | 2026-12-25T22:08 | reel | BUSINESS | Elon Musk says giving away billions is hard—and a CEO agrees | 761 | 16 | 3 | 0 | 8.0 | 180/5/4/2/1 | 514 | 193.2 |
 | 2026-12-25T20:09 | reel | TECH | Elon Musk adds manual parking spot to Tesla FSD 15.2 | 497 | 13 | 2 | 0 | 9.0 | 154/7/3/0/0 | 121 | 131.4 |
-| 2026-12-25T05:09 | photo | TECH | Elon Musk unveils four new Tesla models for 2027 | 569 | 47 | 24 | 5 |  | 39/8/3/1/0 |  | 285.8 |
