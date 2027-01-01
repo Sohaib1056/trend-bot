@@ -390,6 +390,8 @@ def _real_photo(query, line, seen):
         return None
     good = [x for x in results if min(x.get("width") or 0, x.get("height") or 0) >= 900 and x.get("url") not in seen
             and not COMMONS_SKIP.search(x.get("title") or "")]
+    if _STORY["things"]:  # a story about one product: only photos named after it (975: a toy robot for Optimus)
+        good = [x for x in good if any(_core(t) and _core(t) <= _words_of(x.get("title") or "") for t in _STORY["things"])]
     good = fresh_first(good, lambda x: x.get("url") or "", line)  # owner, 12-19: pictures not shown lately first
     for x in good[:3]:
         seen.add(x["url"])
