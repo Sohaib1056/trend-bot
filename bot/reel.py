@@ -748,7 +748,8 @@ def _planned_scenes(post, photo, words, duration):
                 kind = kd
                 break
         if kind is None and not late:  # another professional real photo: the story's articles, then the star's world
-            pool = [w for w in wikis + world if w.lower() != main.lower()]
+            # a story about one product never borrows another one (975: a Cybertruck at the end of a robot Reel)
+            pool = [w for w in dict.fromkeys(wikis + (subjects or world)) if w.lower() != main.lower()]
             for w in sorted(pool, key=lambda w: shown[w])[:4]:  # a different article each time (not 5x Cybertruck)
                 if time.monotonic() > deadline:
                     break

@@ -588,7 +588,9 @@ def _review(post, facts, reel=True, long=False):
               "filler like 'this is huge' or 'people are talking')?\n"
               "facts: does the headline, narration and caption say EXACTLY what the FACTS say, with the same strength? "
               "Give 0-4 for any invented or changed fact: 'offers buyouts' written as 'fires', 'plans' as 'launches', "
-              "a claim or rumour stated as confirmed, 'could' as 'will', wrong numbers or names.\n"
+              "a claim or rumour stated as confirmed, 'could' as 'will', wrong numbers or names. A specific claim the "
+              "FACTS do not state counts as invented even when it sounds likely ('played a match' written as 'scored a "
+              "goal'): never more than 4 then.\n"
               'Reply JSON only: {"hook": n, "clarity": n, "sense": n, "facts": n, '
               '"problems": "exactly what is weak, in one or two sentences"}')
     data = _ask(prompt)
