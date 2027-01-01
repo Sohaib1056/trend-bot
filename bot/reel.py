@@ -21,7 +21,7 @@ import time
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-from . import config
+from . import config, kinetic
 from .growth import FOLLOW_PROMISE
 from .poster import (COMMONS_SKIP, FREE_LICENSE, MARKER, INK, PAD, PINK, ORANGE, YELLOW, WHITE, WIKI_UA,
                      BROWSER_UA, _cloudflare_image, _cover, _download, _enhance, _fit, _font, _hgradient, _logo,
@@ -433,7 +433,7 @@ def _wiki_photos(title, line, seen, skip="", tries=3):
 def _good_still(im, line):
     """Every scene must look good: an AI picture is used only if the judge rates it sharp and fitting."""
     from .ai import judge_image
-    score = judge_image(im, line, broll=True)
+    score = judge_image(im, line, broll=True, ai=True)
     if score is not None and (score[0] < 5 or score[1] < 7):
         print(f"[reel] AI picture for '{line[:40]}' rejected by the judge (quality {score[1]})")
         return False
@@ -444,9 +444,9 @@ def _ai_images(post, n):
     """Extra AI scenes (different angles of the story) when real footage is short."""
     base = post.get("image_prompt") or post.get("image_query") or ""
     out = []
-    for k, angle in enumerate(("dramatic close-up detail shot of", "wide cinematic establishing shot of",
-                               "dynamic low-angle shot of")[:n]):
-        im = _cloudflare_image(f"{angle} {base}", abs(hash(post["key"])) % 100000 + 17 * (k + 1))
+    for k, angle in enumerate(("close-up detail of", "wide view of", "low-angle view of")[:n]):
+        im = _cloudflare_image(f"{angle} {base}", abs(hash(post["key"])) % 100000 + 17 * (k + 1),
+                               size=(768, 1344))
         if im is not None:
             out.append(im)
     return out
@@ -831,8 +831,8 @@ def _moving_views(canvas, rects):
         yield canvas.transform((RW, RH), ImageTransform.MeshTransform(mesh), Image.BICUBIC)
 
 
-def _face_frames(img, n, face_y, move):
-    """Person photo with the face held at FACE_Y: clear of the headline card above and the subtitles below.
+def _face_frames(img, n, face_y, move, at=FACE_Y):
+    """Person photo with the face held at `at`: clear of the headline card above and the subtitles below.
     A blurred copy of the photo fills any space above it when the face sits high in the picture."""
     z0, z1 = move
     face_y = 0.33 if face_y is None else face_y  # head-and-shoulders portraits: face in the upper third
@@ -851,7 +851,7 @@ def _face_frames(img, n, face_y, move):
     for i in range(n):
         z = z0 + (z1 - z0) * (i / max(1, n - 1))
         cw, ch = RW / z, RH / z
-        top = fy - FACE_Y / RH * ch
+        top = fy - at / RH * ch
         top = max(pad - ch * 0.30, min(top, canvas.height - ch))  # never more than 30% blurred band
         left = (canvas.width - cw) / 2
         rects.append((left, top, cw, ch))
@@ -1232,6 +1232,14 @@ def make_reel(post, photo, path):
             scenes = [(k, it, per) for k, it in plain]
             scenes[-1] = (scenes[-1][0], scenes[-1][1], int(duration * FPS) - per * (len(plain) - 1))
         track = _music()
+        plan = sfx = None
+        if kinetic.ON and chunks:  # owner, 2027-01-01: the kinetic style; any problem -> the classic look
+            try:
+                plan = kinetic.Plan(post, scenes, duration, chunks, follow_at)
+                sfx = plan.sound(path.replace(".mp4", "-sfx.wav"))
+            except Exception as e:
+                print(f"[reel] kinetic style failed ({e}) -> classic style")
+                plan = sfx = None
         cmd = [exe, "-y", "-loglevel", "error",
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{RW}x{RH}", "-r", str(FPS), "-i", "-"]
         if track:
@@ -1241,22 +1249,40 @@ def make_reel(post, photo, path):
         fades = f"afade=t=in:d=0.3,afade=t=out:st={duration - 1.2:.2f}:d=1.2"
         if vsecs:
             ms = int(VOICE_AT * 1000)
-            cmd += ["-i", voice, "-filter_complex",
+            extra = ["-i", sfx] if sfx else []
+            mix = "[3:a]apad[s];[m][v][s]amix=inputs=3" if sfx else "[m][v]amix=inputs=2"
+            cmd += ["-i", voice, *extra, "-filter_complex",
                     f"[1:a]volume=0.22,{fades}[m];[2:a]adelay={ms}|{ms},volume=1.5[v];"
-                    f"[m][v]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+                    f"{mix}:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
         else:
             cmd += ["-af", f"{fades},volume=0.8", "-map", "0:v", "-map", "1:a"]
         cmd += ["-t", f"{duration:.2f}",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
                 "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", path]
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        for buf in _frames(post, scenes, exe, duration, chunks, follow_at):
-            proc.stdin.write(buf)
-        proc.stdin.close()
-        if proc.wait() != 0:
-            raise RuntimeError(f"ffmpeg exit code {proc.returncode}")
-        print(f"[reel] rendered {os.path.basename(path)}, {duration:.0f}s, {'voice + ' if vsecs else ''}"
+
+        def encode(frames):
+            proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+            try:
+                for buf in frames:
+                    proc.stdin.write(buf)
+            finally:
+                proc.stdin.close()
+                code = proc.wait()
+            if code != 0:
+                raise RuntimeError(f"ffmpeg exit code {code}")
+
+        try:
+            encode(plan.frames(exe) if plan else _frames(post, scenes, exe, duration, chunks, follow_at))
+        except Exception as e:
+            if plan is None:
+                raise
+            print(f"[reel] kinetic style failed ({e}) -> classic style")
+            plan = None
+            encode(_frames(post, scenes, exe, duration, chunks, follow_at))
+        if sfx and os.path.exists(sfx):
+            os.remove(sfx)
+        print(f"[reel] rendered {os.path.basename(path)}, {duration:.0f}s, {'kinetic, ' if plan else ''}{'voice + ' if vsecs else ''}"
               f"{'music: ' + os.path.basename(track) if track else 'no music'}")
         post["_cover"] = make_cover(post, scenes, photo, path.replace(".mp4", "-cover.jpg"))
         return path

@@ -335,13 +335,26 @@ def _download(url, headers=None, timeout=60):
         return Image.open(io.BytesIO(r.content)).convert("RGB")
 
 
+# words that make an AI picture look like a glossy render instead of a photo
+AI_LOOK = re.compile(r"\b(hyper-?realistic|photo-?realistic|ultra-?detailed|high[- ]contrast|cinematic|dramatic|epic|vibrant|"
+                     r"vivid|stunning|masterpiece|8k|4k|hdr|3d render|digital art|illustration)\b,?\s*", re.I)
+
+
+def _photo_prompt(prompt):
+    """Describes the scene the way a news photographer would have shot it (owner, 2027-01-01: AI pictures must look real)."""
+    scene = AI_LOOK.sub("", prompt).strip(" ,.")[:1400]
+    return (f"A candid, unedited news photograph: {scene}. Taken by a press photographer on a full-frame DSLR with a 35mm "
+            f"lens, natural available light, true-to-life muted colors, realistic skin, fabric and surface texture, "
+            f"correct proportions, slight film grain, ordinary real-world imperfections. Vertical photo, main subject "
+            f"large in the upper half of the frame. No recognizable real person. No text, letters, logos or watermark.")
+
+
 def _ai_image(prompt, seed):
     key = os.getenv("POLLINATIONS_API_KEY", "").strip()
     if not key or not prompt:
         return None
     try:
-        full = (f"{prompt}, dramatic cinematic lighting, vibrant colors, high detail, "
-                f"professional editorial photo, no text, no letters, no watermark")
+        full = _photo_prompt(prompt)
         url = (f"https://gen.pollinations.ai/image/{urllib.parse.quote(full)}"
                f"?width=1080&height=1350&seed={seed}&nologo=true&model="
                f"{os.getenv('POLLINATIONS_MODEL', 'flux')}")
@@ -370,32 +383,35 @@ def _stock_photo(query):
     return None
 
 
-def _cloudflare_image(prompt, seed):
-    """Free: ~170 FLUX images/day on Cloudflare's free Workers AI plan."""
+def _cloudflare_image(prompt, seed, size=(896, 1120)):
+    """Free AI picture that should pass for a real photo (owner, 2027-01-01). FLUX.2 klein-4b draws it in the right
+    shape (4:5 posts, 9:16 Reels) instead of a square that gets cropped and blown up; about 107 neurons a picture,
+    nearly the same as FLUX.1 schnell (96), which stays as the backup."""
     acc, tok = os.getenv("CF_ACCOUNT_ID", "").strip(), os.getenv("CF_API_TOKEN", "").strip()
     if not acc or not tok or not prompt:
         return None
-    full = (f"{prompt}. Vertical portrait composition, main subject large and in the upper half of the frame, "
-            f"cinematic editorial photograph, dramatic lighting, rich vibrant colors, sharp focus, high detail, "
-            f"professional magazine cover quality. No text, no letters, no words, no watermark, no logo.")
-    # FLUX schnell: cheap enough for ~170 images/day on the free plan (bigger models used up the quota in 2-3 images)
-    try:
-        r = requests.post(
-            f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell",
-            headers={"Authorization": f"Bearer {tok}"},
-            json={"prompt": full[:2000], "steps": 8}, timeout=120)
-        data = r.json()
-        if r.status_code != 200 or not data.get("success", True):
-            raise RuntimeError(f"HTTP {r.status_code}: {str(data)[:300]}")
-        img_b64 = (data.get("result") or {}).get("image")
-        if not img_b64:
-            raise RuntimeError(f"no image in response: {str(data)[:200]}")
-        im = Image.open(io.BytesIO(base64.b64decode(img_b64))).convert("RGB")
-        print("[poster] background: Cloudflare FLUX AI image")
-        return im
-    except Exception as e:
-        print(f"[poster] Cloudflare AI image failed: {e}")
-        return None
+    full = _photo_prompt(prompt)
+    w, h = size
+    fields = {"prompt": full, "width": str(w), "height": str(h), "seed": str(seed)}
+    models = [("flux-2-klein-4b", {"files": {k: (None, v) for k, v in fields.items()}}),  # takes only multipart forms
+              ("flux-1-schnell", {"json": {"prompt": full, "steps": 8}})]
+    for model, body in models:
+        try:
+            r = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/{model}",
+                headers={"Authorization": f"Bearer {tok}"}, timeout=120, **body)
+            data = r.json()
+            if r.status_code != 200 or not data.get("success", True):
+                raise RuntimeError(f"HTTP {r.status_code}: {str(data)[:300]}")
+            img_b64 = (data.get("result") or {}).get("image")
+            if not img_b64:
+                raise RuntimeError(f"no image in response: {str(data)[:200]}")
+            im = Image.open(io.BytesIO(base64.b64decode(img_b64))).convert("RGB")
+            print(f"[poster] background: Cloudflare {model} AI image {im.width}x{im.height}")
+            return im
+        except Exception as e:
+            print(f"[poster] Cloudflare {model} failed: {e}")
+    return None
 
 
 def _pixabay_photos(query, limit=3):
@@ -644,16 +660,23 @@ def get_background(post):
         post["_credit"] = credit
         post["_person"] = True
         return real
-    best, best_score = None, -1
+    best, best_score, unseen = None, -1, None
     for im, credit, source in _candidates(post):
-        score = judge_image(im, post["headline"].replace("*", ""))
+        ai = source == "AI image"
+        score = judge_image(im, post["headline"].replace("*", ""), ai=ai)
         if score is None:  # judge unavailable: keep the best judged one so far, else take this one
             if best is not None:
                 break
+            if ai:  # nobody checked that it looks real: a real stock photo goes first
+                unseen = im
+                continue
             post["_credit"] = credit
             print(f"[poster] background: {source} (judge unavailable)")
             return im
         rel, qual = score[:2]
+        if ai and qual < 7:  # owner, 2027-01-01: an AI picture must look like a real photo
+            print(f"[poster] AI image rejected: does not look real enough (quality {qual:.0f})")
+            continue
         total = rel * 2 + qual
         print(f"[poster] candidate from {source}: score {total:.0f}/30")
         if rel >= 6 and qual >= 6 and credit is None and source != "AI image":  # real no-attribution photos only (reused in Reels)
@@ -668,7 +691,9 @@ def get_background(post):
         post["_credit"] = best_credit
         print(f"[poster] background: {best_source} (best available, score {best_score:.0f}/30)")
         return best
-    return None
+    if unseen is not None:
+        print("[poster] background: AI image (judge unavailable, no stock photo)")
+    return unseen
 
 
 # --------------------------------------------------------------- templates

@@ -87,7 +87,7 @@ Return JSON exactly in this shape:
   "subtext": "max 14 words, one supporting line for the poster with the key fact",
   "cover": "the Reel's cover photo text, 3-6 words in ALL CAPS that create SUSPENSE so people stop and open the Reel: tease the most surprising TRUE detail but keep the answer for the Reel (a curiosity gap), always with a real name, number or thing from the story, e.g. 'ELON'S *$10 BILLION* MISTAKE?', 'TESLA OWNERS WON'T LIKE *THIS*', 'HE SAID *WHAT* ABOUT NASA?', 'SPACEX JUST BROKE *THIS* RECORD'. Never false, never a promise the Reel does not keep, never empty bait like 'YOU WON'T BELIEVE IT' (Facebook cuts the reach of misleading covers). Wrap the 1-2 key words in *asterisks*, no emoji",
   "wiki_title": "exact English Wikipedia article title of the ONE main famous PERSON in the story (e.g. 'Sam Altman', 'Jensen Huang', 'Donald Trump'). If the story is about a company or product, use its famous leader ONLY if the snippets name them. Empty string only if no famous person is involved. Stories with a famous face do much better, so prefer them.",
-  "image_prompt": "one vivid sentence describing a professional, photorealistic, high-contrast scene that explains the story at a glance - its actual subject matter (its sport, venue, objects, setting - e.g. tennis upset -> a tennis racket on a clay court under stadium lights; TV casting news -> a film set with a director's chair and cameras), with the main subject large in the upper half of the frame (no text, no real person's face, no logos)",
+  "image_prompt": "one plain, concrete sentence describing a real moment a news photographer could have shot, that explains the story at a glance (everyday light and colors, real materials, nothing futuristic, glowing or exaggerated) - its actual subject matter (its sport, venue, objects, setting - e.g. tennis upset -> a tennis racket on a clay court under stadium lights; TV casting news -> a film set with a director's chair and cameras), with the main subject large in the upper half of the frame (no text, no real person's face, no logos)",
   "template": "one of viral, breaking, frame (viral = celebrity/entertainment/viral moments, breaking = news/sports/events, frame = tech/lifestyle/products)",
   "caption": "80-140 words. First line = strong hook with 1-2 emojis. Short paragraphs. Explain what happened using only given facts, in plain words, and say in one line what it means for ordinary Americans when the facts show it. End with ONE natural question asking for their opinion or experience. No engagement bait (Facebook cuts the reach of posts that say 'share this', 'tag a friend', 'like if', 'send this to a friend', 'comment YES').",
   "hashtags": ["5-8 hashtags without #, MOST SEARCHED FIRST: the famous name, then the company/product and the event exactly as people type them right now (trending words from the topics above when they fit, e.g. 'ElonMusk', 'Tesla', 'Cybertruck', 'SpaceX', 'Starship'), then one broad tag; add ONE word trending today (from the topics or most looked-up people above) ONLY when it is part of this story - an unrelated trending tag gets the post's reach cut; Facebook uses the first 4, Instagram the first 4"],
@@ -353,11 +353,11 @@ def write_posts(candidates, already_posted, n, performance="", special=""):
 _EMOTION = {"last": None}
 
 
-def judge_image(img, headline, broll=False):
+def judge_image(img, headline, broll=False, ai=False):
     """Judge a photo (see _judge_image). Also keeps how expressive the person's face is in img.info["emotion"]
     (0-10, from the same answer, no extra call), so the Reel cover can take the most striking face."""
     _EMOTION["last"] = None
-    res = _judge_image(img, headline, broll)
+    res = _judge_image(img, headline, broll, ai)
     if res is not None and _EMOTION["last"] is not None:
         try:
             img.info["emotion"] = _EMOTION["last"]
@@ -366,9 +366,10 @@ def judge_image(img, headline, broll=False):
     return res
 
 
-def _judge_image(img, headline, broll=False):
+def _judge_image(img, headline, broll=False, ai=False):
     """Ask Gemini (vision) how well a background photo fits the headline and how good it looks.
     broll=True: a stock video frame used as B-roll, judged on theme and mood, not on showing the exact story.
+    ai=True: an AI-generated picture, which must also pass for a real photo.
     Returns (relevance 0-10, quality 0-10, face_y 0-1 or None), or None if no judge is available."""
     if not config.GEMINI_API_KEY and not config.GROQ_API_KEY:
         return None
@@ -387,6 +388,10 @@ def _judge_image(img, headline, broll=False):
         task = (f'A Facebook news page will use this photo as the background of a poster with the headline: "{headline}".\n'
                 "Score it like a strict photo editor of a big viral news page.\n"
                 "relevance: 0-10, does the photo clearly match the story (its person, sport, place, product or event)?\n")
+    if ai:
+        task += ("This picture was made by AI. Look for what gives it away: waxy skin, wrong hands or faces, melted or "
+                 "impossible objects, garbled letters, a glossy 3D-render or painted look, unreal light or colors. If a "
+                 "normal viewer would notice it is not a real photo, quality must be 4 or less.\n")
     prompt = (task +
               "quality: 0-10, is it sharp, well lit, professional and eye-catching (not blurry, dull, amateur or cluttered)?\n"
               "face_y: vertical position of the centre of the main person's face, from 0.0 (top edge of the photo) "

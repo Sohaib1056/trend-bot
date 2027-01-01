@@ -431,6 +431,12 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   the Wikipedia lead face is swapped for a fresh one (`poster.fresh_person_photo`: Commons search ranked by story
   words, NASA public-domain images newest first, Openverse) when shown lately; scene searches put unseen pictures
   first (`fresh_first`); NASA photos for space lines (`reel._nasa_scene`).
+- **2027-01-01 Kinetic Reel style** (owner's approved demo, `bot/kinetic.py`): spoken words build up in stacked lines with
+  the key words large and yellow, the person cut out (MODNet, Apache-2.0, 7 MB ONNX) in front of a big year/name on the
+  brand gradient, count-up numbers, pink-orange tint on a 'fail' word, gradient wipes, soft sound hits, photos fill the
+  whole screen. `REEL_STYLE=classic` = the old look; any error falls back to it. Text stays above y=1330.
+- **2027-01-01 Realistic AI pictures**: FLUX.2 klein-4b (~107 neurons, right shape) with FLUX.1 schnell as backup, a plain
+  news-photo prompt (`poster._photo_prompt`), and the judge rejects pictures that look AI-made (quality < 7).
 
 ## 9. Known gotchas (for whoever edits the code)
 
