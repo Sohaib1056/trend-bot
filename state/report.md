@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2027-01-01 22:06 UTC_
+_Updated 2027-01-01 23:06 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (562.1), TECH (506.2), BUSINESS (434.6)
+Best categories: CELEBRITY (565.2), TECH (502.2), POLITICS (432.4)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: reel (480.7, 181 posts), photo (387.2, 68 posts)
-Best posting slots (UTC): 20:00 (616.6), 22:00 (539.0), 02:00 (462.4)
-Best faces on this page (avg views per post): Elon Musk 1417 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts), Kate Middleton 606 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (467.5, 181 posts), photo (387.3, 68 posts)
+Best posting slots (UTC): 20:00 (616.6), 22:00 (472.8), 02:00 (462.6)
+Best faces on this page (avg views per post): Elon Musk 1386 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts), Kate Middleton 606 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 8.8 s on average
-Instagram last 7 days, per post: views 110, likes 13, comments 4, shares 2, saved 1
-YouTube Shorts last 7 days: 175 views per Short (34 Shorts)
+Instagram last 7 days, per post: views 107, likes 12, comments 4, shares 1, saved 1
+YouTube Shorts last 7 days: 160 views per Short (34 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Elon Musk's Tesla gets green light in Italy (4538.2) | Musk promises interactive Optimus video in two months (4003.6)
 ```
 
@@ -19,13 +19,14 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01T22:10 | reel | TECH | Elon Musk’s X.com drew 200,000 customers in months | 12 | 0 | 0 | 0 | 5.8 | 6/1/1/0/0 | 0 | 2.4 |
 | 2027-01-01T20:14 | reel | TECH | Elon Musk's Neuralink founded 2016 with eight scientists | 82 | 2 | 1 | 0 | 6.6 | 25/1/1/0/0 | 4 | 23.4 |
-| 2027-01-01T05:15 | photo | AI | Elon Musk launches Grok 5 beta with 50% discount | 285 | 20 | 12 | 3 |  | 32/4/1/0/0 |  | 139.0 |
-| 2027-01-01T04:09 | reel | VIRAL | Mamdani presses button as 1 million crowd crushes NYC | 484 | 12 | 5 | 0 | 4.1 | 26/0/1/0/0 | 80 | 135.8 |
-| 2027-01-01T02:10 | reel | BUSINESS | Elon Musk's Vegas Loop opens, offering underground rides | 772 | 20 | 5 | 0 | 7.9 | 10/0/1/0/0 | 40 | 209.4 |
-| 2027-01-01T00:09 | photo | TECH | Elon Musk: Tesla's Flying Roadster won't be legal | 302 | 19 | 12 | 4 |  | 38/6/2/0/0 |  | 140.4 |
-| 2026-12-31T23:10 | reel | CELEBRITY | NYC clears 50 tons of confetti in eight hours | 2388 | 8 | 9 | 0 | 6.3 | 42/0/1/0/0 | 17 | 520.6 |
-| 2026-12-31T22:17 | reel | BUSINESS | Elon Musk briefly becomes trillionaire in June 2026 | 540 | 21 | 10 | 0 | 9.4 | 176/21/6/0/3 | 149 | 180.0 |
+| 2027-01-01T05:15 | photo | AI | Elon Musk launches Grok 5 beta with 50% discount | 298 | 20 | 12 | 3 |  | 32/4/1/0/0 |  | 141.6 |
+| 2027-01-01T04:09 | reel | VIRAL | Mamdani presses button as 1 million crowd crushes NYC | 515 | 13 | 5 | 0 | 4.4 | 26/0/1/0/0 | 80 | 144.0 |
+| 2027-01-01T02:10 | reel | BUSINESS | Elon Musk's Vegas Loop opens, offering underground rides | 798 | 20 | 5 | 0 | 8.1 | 10/0/1/0/0 | 40 | 214.6 |
+| 2027-01-01T00:09 | photo | TECH | Elon Musk: Tesla's Flying Roadster won't be legal | 310 | 20 | 12 | 4 |  | 38/6/2/0/0 |  | 144.0 |
+| 2026-12-31T23:10 | reel | CELEBRITY | NYC clears 50 tons of confetti in eight hours | 2580 | 9 | 9 | 0 | 6.3 | 42/0/1/0/0 | 17 | 561.0 |
+| 2026-12-31T22:17 | reel | BUSINESS | Elon Musk briefly becomes trillionaire in June 2026 | 637 | 21 | 10 | 0 | 9.4 | 176/21/6/0/3 | 149 | 199.4 |
 | 2026-12-31T20:08 | reel | TECH | Elon Musk’s Tesla Model 3 gets $4,950 Pirelli track kit | 653 | 9 | 9 | 0 | 7.2 | 150/20/5/4/0 | 140 | 175.6 |
 | 2026-12-31T05:07 | photo | TECH | Elon Musk’s $20 B AI Bet Sparks $20 B Future | 1094 | 68 | 21 | 3 |  | 54/10/3/0/0 |  | 423.8 |
 | 2026-12-31T04:12 | reel | TECH | Elon Musk’s Starlink: 11,150 satellites, 13.6 million users | 930 | 58 | 11 | 0 | 8.3 | 187/23/4/7/1 | 304 | 335.0 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-27T05:08 | photo | TECH | Elon Musk marks Starship first double catch | 5762 | 291 | 53 | 17 |  | 43/6/2/1/2 |  | 1899.4 |
 | 2026-12-27T04:10 | reel | BUSINESS | Elon Musk's 2004 bet turned $6.35M into billions | 631 | 36 | 7 | 0 | 8.7 | 187/22/6/32/1 | 341 | 219.2 |
 | 2026-12-27T02:12 | reel | TECH | Elon Musk's Model S Delivered 10,050 Units in 2013 | 474 | 10 | 2 | 0 | 9.4 | 125/6/1/0/0 | 74 | 120.8 |
-| 2026-12-27T00:09 | photo | BUSINESS | Elon Musk delivers Tesla electric semis to waiting truckers | 156 | 7 | 1 | 1 |  | 44/4/1/0/0 |  | 51.2 |
