@@ -193,6 +193,9 @@ def add_facts(cands, n=4):
             c["facts"] = trends.article_facts(c["news"][0]["title"] if c["news"] else c["topic"])
 
 
+MIN_SCRIPT = 6  # the editor's score below which another story is looked for first (owner, 2027-01-01)
+
+
 def facts_for(p, cands):
     """Everything the bot knows about the post's topic, as text for the AI editor."""
     mine = set(norm(p.get("topic", "") + " " + p["headline"].replace("*", "")).split())
@@ -868,12 +871,13 @@ def main():
     made, i, faceless, repeats, retries = 0, 0, [], [], 0
     similar = []  # stories skipped only as 'like an older one': the last resort before an empty slot
     weak, edits, fact_tries = [], 0, 0  # scripts scored under 8, scripts checked, extra star facts asked for
+    good = lambda: any(s >= MIN_SCRIPT for s, _ in weak)  # a script good enough to post when none reaches 8
     max_facts, world_tries = (5 if all_star else 3), 0
     while made < config.POSTS_PER_RUN:
         if i < len(posts):
             p = posts[i]
             i += 1
-        elif star and retries < 2 and not weak:  # no usable star post yet: ask the AI again (the facts topic always works)
+        elif star and retries < 2 and not good():  # no usable star post yet: ask the AI again (the facts topic always works)
             retries += 1
             print(f"[main] no new {star} post yet -> asking the AI again ({retries}/2)")
             got = write_posts(candidates, already, config.POSTS_PER_RUN + 2, performance, special +
@@ -885,7 +889,7 @@ def main():
             posts += star_only(got)
             repeats = []
             continue
-        elif weak:  # no script scored 8+: post the best-scored one (never an empty slot)
+        elif good():  # no script scored 8+: post the best-scored one
             weak.sort(key=lambda x: -x[0])
             score, p = weak.pop(0)
             print(f"[main] no script scored 8+ -> posting the best one ({score:.0f}/10): {p['headline'][:60]}")
@@ -955,6 +959,10 @@ def main():
         elif faceless:  # no story had a real photo of its person: post the best one anyway (never skip a slot)
             p = faceless.pop(0)
             print(f"[main] no story with a real face photo -> posting '{p['headline'][:60]}' with its best image")
+        elif weak and not made:  # every other source is used up: never an empty slot, but the last choice
+            weak.sort(key=lambda x: -x[0])
+            score, p = weak.pop(0)
+            print(f"[main] nothing better found anywhere -> weak script after all ({score:.0f}/10): {p['headline'][:60]}")
         elif similar and not made:  # 12-02 7:05 PM ET slot went empty: every story was 'like an old one' and the
             p = similar.pop(0)      # AI quota was out. Never skip a slot: the first 'similar' (not identical) one
             p["_similar_ok"] = True
@@ -988,7 +996,7 @@ def main():
                 if not any(q is p for q in similar):
                     similar.append(p)  # kept as the very last resort, so the slot is never empty
                 continue
-            if not p.get("_edited") and edits < 3:
+            if not p.get("_edited") and edits < 6:
                 # a strict AI editor scores the post (Reels: hook, clarity, sense, facts; photos: facts - the
                 # headline must say exactly what the reports say) and gets weak or inaccurate ones rewritten
                 p["_edited"], edits = True, edits + 1
@@ -997,7 +1005,12 @@ def main():
                 if score is not None and score < 8:
                     print(f"[main] editor: weak script ({score:.0f}/10) -> trying the next story first")
                     weak.append((score, p))
+                    if score < MIN_SCRIPT:
+                        repeats.append(p["headline"].replace("*", ""))  # the next request asks for another story
                     continue
+            if ai.own_voice(p):  # 'I tried it' is a reporter's experience, never the page's
+                print(f"[main] skipping {p['key']}: the page claims it did this itself ('{ai.own_voice(p)}...')")
+                continue
             words = p["headline"] + " " + p["caption"] + " " + str(p.get("voiceover", ""))
             if norm(p.get("topic", "")).endswith(" facts"):  # encyclopedia facts are the PAST, never 'just' news
                 fix_past_tense(p)

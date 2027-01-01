@@ -12,6 +12,7 @@ Music: a random track from assets/music/ (royalty-free), quieter under the voice
 import base64
 import collections
 import glob
+import io
 import os
 import random
 import re
@@ -72,6 +73,51 @@ def _with_alpha(layer, a):
     return out
 
 
+_STORY = {"text": "", "things": ()}  # what this Reel is about: every scene is judged against the story, not only its own line
+
+
+def _judge(im, line, thing=""):
+    """The judge's score for one scene of this Reel (see ai.judge_image)."""
+    from .ai import judge_image
+    return judge_image(im, line, broll=True, story=_STORY["text"] or line, thing=thing)
+
+
+def _clip_frame(path, start, width=540):
+    """One frame of a clip as it will be seen, or None."""
+    import imageio_ffmpeg
+    try:
+        out = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-ss", str(start), "-i", path,
+                              "-frames:v", "1", "-vf", f"scale={width}:-2", "-f", "image2pipe", "-c:v", "png", "-"],
+                             capture_output=True, timeout=60).stdout
+        return Image.open(io.BytesIO(out)).convert("RGB") if out else None
+    except Exception:
+        return None
+
+
+def _clip_start(duration):
+    return 1.0 if duration >= 5 else 0.0  # skip slow fade-ins
+
+
+def _clip_ok(path, duration, line, need):
+    """Judges the frame the Reel will really show: a thumbnail can come from another part of the clip (dry run 973: a
+    'car interior' thumbnail, but only clouds on screen)."""
+    im = _clip_frame(path, _clip_start(duration) + 0.7)
+    score = _judge(im, line) if im is not None else None
+    return score is None or (score[0] >= need and score[1] >= 6)
+
+
+def _bars(im):
+    """Black bars baked into a clip's top and bottom: (first, last) picture row as fractions, (0, 1) when there are none."""
+    w, h = im.size
+    rows = [im.crop((0, y, w, y + 1)).convert("L").getextrema()[1] for y in range(h)]
+    top = next((y for y, v in enumerate(rows) if v > 24), 0)
+    bottom = next((y for y, v in enumerate(reversed(rows)) if v > 24), 0)
+    # a letterbox is even: a dark sky or a black floor alone is part of the picture
+    if min(top, bottom) < h * 0.03 or abs(top - bottom) > h * 0.04 or top + bottom > h * 0.5:
+        return 0.0, 1.0
+    return (top + 2) / h, (h - bottom - 2) / h
+
+
 # ------------------------------------------------------------------ footage
 def _pixabay_videos(post, want=3, queries=None, context=None, seen=None, max_judge=9):
     """Real stock video clips for the story, each checked by the AI judge (via its thumbnail).
@@ -115,7 +161,8 @@ def _pixabay_videos(post, want=3, queries=None, context=None, seen=None, max_jud
                 continue
             try:
                 judged += 1
-                score = judge_image(_download(v["thumbnail"]), headline, broll=True) if v.get("thumbnail") else None
+                thumb = _download(v["thumbnail"]) if v.get("thumbnail") else None
+                score = None if thumb is None else _judge(thumb, headline) if context else judge_image(thumb, headline, broll=True)
                 # a line's clip must clearly show what the line says (12-03: 5-6 let a vintage car into a Tesla chip
                 # Reel and a stranger on a rooftop into a Starship one)
                 if score is not None and (score[0] < (7 if context else 6) or score[1] < 6):
@@ -127,6 +174,10 @@ def _pixabay_videos(post, want=3, queries=None, context=None, seen=None, max_jud
                     data.raise_for_status()
                     with open(path, "wb") as f:
                         f.write(data.content)
+                if context and not _clip_ok(path, h.get("duration", 0), headline, 7):
+                    judged += 1
+                    print(f"[reel] clip {h['id']} for '{q}' rejected by the judge (the part on screen)")
+                    continue
                 clips.append((path, h.get("duration", 0)))
                 taken += 1
                 print(f"[reel] clip {h['id']} for '{q}' ({v.get('width')}x{v.get('height')}, {h.get('duration')}s)")
@@ -171,7 +222,8 @@ def _pexels_videos(q, want, headline, seen, context=None, max_judge=4):
                                       abs(max(f.get("width") or 0, f.get("height") or 0) - 1920)))
         try:
             judged += 1
-            score = judge_image(_download(v["image"]), headline, broll=True) if v.get("image") else None
+            thumb = _download(v["image"]) if v.get("image") else None
+            score = None if thumb is None else _judge(thumb, headline) if context else judge_image(thumb, headline, broll=True)
             if score is not None and (score[0] < (7 if context else 6) or score[1] < 6):
                 print(f"[reel] Pexels clip {v['id']} for '{q}' rejected by the judge")
                 continue
@@ -181,6 +233,10 @@ def _pexels_videos(q, want, headline, seen, context=None, max_judge=4):
                 data.raise_for_status()
                 with open(path, "wb") as fh:
                     fh.write(data.content)
+            if context and not _clip_ok(path, v.get("duration", 0), headline, 7):
+                judged += 1
+                print(f"[reel] Pexels clip {v['id']} for '{q}' rejected by the judge (the part on screen)")
+                continue
             out.append((path, v.get("duration", 0)))
             print(f"[reel] Pexels clip {v['id']} for '{q}' ({f.get('width')}x{f.get('height')}, {v.get('duration')}s)")
         except Exception as e:
@@ -192,9 +248,8 @@ SPACE = re.compile(r"\b(space|rocket|launch|nasa|starship|spacex|mars|moon|orbit
 
 
 def _judge_clip(thumb_url, context, headers=None):
-    from .ai import judge_image
     try:
-        score = judge_image(_download(thumb_url, headers), context, broll=True)
+        score = _judge(_download(thumb_url, headers), context)
     except Exception:
         return True  # no thumbnail to check: accept
     return score is None or (score[0] >= 6 and score[1] >= 6)
@@ -323,7 +378,6 @@ _OPENVERSE = {"down": False}  # Openverse often times out: after one failure, sk
 def _real_photo(query, line, seen):
     """A real, free-licensed photo (Openverse: Flickr, Wikimedia...) of the exact thing a line names, e.g. 'Tesla
     Roadster' or 'Falcon 9 launch'; the judge must find it on-topic and good-looking. Returns (img, credit) or None."""
-    from .ai import judge_image
     if _OPENVERSE["down"]:
         return None
     try:
@@ -342,7 +396,7 @@ def _real_photo(query, line, seen):
         url = _wm_thumb(x["url"], PHOTO_W) if x.get("source") == "wikimedia" and (x.get("width") or 0) > PHOTO_W else x["url"]
         try:
             im = _download(url, WIKI_UA if x.get("source") == "wikimedia" else BROWSER_UA)
-            score = judge_image(im, line)
+            score = _judge(im, line)
             if score is None:  # 12-07: with every judge busy a random Flickr portrait went into an Elon Reel
                 print(f"[reel] no judge free -> not using an unchecked Openverse photo for '{query}'")
                 return None
@@ -365,15 +419,40 @@ NOT_A_SCENE = re.compile(r"trends?\b|graph|statistic|percent|survey|census|by (r
 _WIKI_MEDIA = {}  # article title -> its free photos, so several lines about the same thing share one lookup
 
 
+# words that do not say WHICH product it is
+_COMMON = {"tesla", "spacex", "model", "company", "social", "network", "robot", "chatbot", "second", "generation", "texas"}
+
+
+def _words_of(text):
+    return set(re.findall(r"[a-z0-9]{4,}", text.lower()))
+
+
+def _core(title):
+    """The words that name the thing: 'Tesla Cybercab' -> {cybercab}; empty for a whole company ('Tesla, Inc.')."""
+    return _words_of(title) - _COMMON
+
+
+def _is_star_thing(title):
+    from .trends import STAR_WORLD
+    return any(title.lower() == t.lower() for ts in STAR_WORLD.values() for t in ts)
+
+
+def _subjects(text, star):
+    """The star's products the story itself names, most mentioned first: their real photos carry the Reel."""
+    from .trends import STAR_WORLD
+    words = collections.Counter(re.findall(r"[a-z0-9]{4,}", text.lower().replace("'s", "")))
+    found = [t for t in STAR_WORLD.get(star, []) if _core(t) and all(words[w] for w in _core(t))]
+    return sorted(found, key=lambda t: -min(words[w] for w in _core(t)))
+
+
 def _nasa_scene(query, line, seen):
     """A NASA photo (public domain) of what a space line names, e.g. 'Starship launch'; judged like the others.
     Returns (img, credit) or None."""
-    from .ai import judge_image
     for im, credit, nid in nasa_photos(query, want=2):
         if nid in seen:
             continue
         seen.add(nid)
-        score = judge_image(im, line)
+        score = _judge(im, line)
         if score is None or score[0] < 6 or score[1] < 7:
             print(f"[reel] NASA photo {nid} for '{query}' rejected by the judge")
             continue
@@ -386,7 +465,6 @@ def _wiki_photos(title, line, seen, skip="", tries=3):
     """A real photo of exactly what a line names, from the photos in its Wikipedia article (e.g. 'SpaceX Starship',
     'Greg Abbott', 'Tesla Cybertruck'): free licences only, big enough, judged on-topic and good-looking.
     `skip` = the main person's last name: their face is shown once, at the start. Returns (img, credit) or None."""
-    from .ai import judge_image
     if title not in _WIKI_MEDIA:
         try:
             r = requests.get("https://en.wikipedia.org/w/api.php", headers=WIKI_UA, timeout=25, params={
@@ -418,9 +496,12 @@ def _wiki_photos(title, line, seen, skip="", tries=3):
         seen.update((url, _base_file(name)))
         tries -= 1
         try:
-            im = _download(url, WIKI_UA)
-            score = judge_image(im, line)
-            if score is not None and (score[0] < 5 or score[1] < 7):  # professional-looking only
+            im = _download(url, WIKI_UA, attempts=2)  # a busy photo: take the next one (973 lost ~100 s waiting)
+            score = _judge(im, line, title)
+            # a photo whose file name names the story's own product ('Tesla Cybercab Rear.jpg') IS that product: only
+            # its quality counts (973: seven real Cybercab photos were thrown out as 'car not cybercab')
+            sure = title in _STORY["things"] and _core(title) and _core(title) <= _words_of(name)
+            if score is not None and (score[1] < 6 if sure else score[0] < 5 or score[1] < 7):
                 print(f"[reel] Wikipedia photo {name[5:55]} rejected by the judge")
                 continue
             print(f"[reel] real photo from '{title}': {name[5:65]}" + (" (shown lately)" if is_recent(name) else ""))
@@ -601,6 +682,11 @@ def _planned_scenes(post, photo, words, duration):
     from .trends import STAR_WORLD  # the star's world (rockets, cars, robots...): professional photos for any line
     story = (post["headline"] + " " + str(post.get("voiceover", ""))).lower()
     world = sorted(STAR_WORLD.get(main, []), key=lambda t: not any(w in story for w in re.findall(r"[a-z0-9]{4,}", t.lower())))
+    _STORY["text"] = post["headline"].replace("*", "")
+    subjects = _subjects(post["headline"].replace("*", "") + " " + str(post.get("voiceover", "")), main)
+    _STORY["things"] = tuple(subjects + [w for w in wikis if _is_star_thing(w)])
+    if subjects:
+        print(f"[reel] the story shows: {', '.join(subjects)}")
     seen, clips_cache, out, stills, credits, used = set(), {}, [], {}, [], set()
     # 12-14: a story with no real pictures (a cat on a Cybercab) made the run judge 150+ photos for 15 minutes and
     # used up the free judge quota; after SEARCH_SECS the remaining scenes reuse the scenes already found
@@ -638,11 +724,17 @@ def _planned_scenes(post, photo, words, duration):
             tries.append(("photo", lambda: new_photo(lambda: _nasa_scene(q, line, seen))))
         if q:  # a real photo (Openverse) of the thing the line names
             tries.append(("photo", lambda: new_photo(lambda: _real_photo(q, line, seen))))
+        # the story's own product: its real photos, before a stock clip of some other car or rocket
+        own = [w for w in subjects if w.lower() != wiki.lower()]
+        if own:
+            w = min(own, key=lambda w: shown[w])
+            tries.insert(1 if _is_star_thing(wiki) else 0, ("photo", lambda: new_photo(lambda: _wiki_photos(w, line, seen, skip))))
+            shown[w] += 1
         # owner, 11-11: moving footage like a professional Reel, not a slideshow of photos: a clip that fits the
         # line (the judge checks it) comes first, a photo only when there is none. 12-03: but when the line names
         # a real thing (wiki: 'SpaceX Starship', 'Tesla Cybertruck'), its own real photo comes first: a generic
         # stock clip showed a different rocket in a Starship Reel
-        if not (wiki and wiki.lower() != main.lower()):
+        if not own and not (wiki and wiki.lower() != main.lower()):
             tries.sort(key=lambda t: t[0] != "video")
         kind = item = None
         if k == 0 and people:  # owner's rule: the person's face once, at the start; then real scenes
@@ -667,11 +759,17 @@ def _planned_scenes(post, photo, words, duration):
                     break
         if kind is None:  # 12-03: no generic 'story' stock clips any more (rooftops, deserts, strangers): show a
             # scene of this Reel that fitted its line again, never right after itself and never the face
-            again = [x for x in out[1:] if x[0] != "face" and (not out or x[1] is not out[-1][1])]
-            if again:
-                kind, item = again[(k - 1) % len(again)][0], again[(k - 1) % len(again)][1]
-        if kind is None:
-            kind, item = "photo", (others[len(out) % len(others)] if others else photo)
+            # the scene shown least so far, so one picture never carries the whole Reel (973: the same face 9 times)
+            times = collections.Counter(key(x[1]) for x in out)
+            fresh = [("photo", im) for im in others if not times[key(im)]] + [("face", p) for p in people[1:] if not times[key(p)]]
+            again = [x for x in out[1:] if x[0] != "face" and key(x[1]) != key(out[-1][1])]
+            if fresh and (not again or min(times[key(x[1])] for x in again) > 1):
+                kind, item = fresh[0]
+            elif again:
+                kind, item = min(again, key=lambda x: times[key(x[1])])[:2]
+        if kind is None:  # nothing found at all: take turns with every picture there is
+            have = [("photo", im) for im in others] + [("face", p) for p in people] or [("photo", photo)]
+            kind, item = min(have, key=lambda x: (bool(out) and key(x[1]) == key(out[-1][1]), times[key(x[1])]))
         if kind != "face":
             used.add(key(item))
         out.append([kind, item, int(round((b - a) * FPS))])
@@ -714,10 +812,16 @@ def _video_frames(exe, path, duration, n, start=None):
     """Yields n RGB frames of the clip (a file or a URL to stream), cropped to fill 1080x1920
     (last frame held if the clip is short)."""
     if start is None:
-        start = 1.0 if duration >= 5 else 0.0  # skip slow fade-ins
+        start = _clip_start(duration)
     net = ["-rw_timeout", "30000000"] if path.startswith("http") else []  # give up on a stalled stream after 30s
     # NASA videos have their own captions burned in at the bottom: cut that band off so they don't clash with ours
     trim = "crop=iw:ih*0.8:0:0," if "nasa.gov" in path else ""
+    if not trim and not path.startswith("http"):
+        im = _clip_frame(path, start + 0.7, 270)
+        a, b = _bars(im) if im is not None else (0.0, 1.0)
+        if (a, b) != (0.0, 1.0):
+            trim = f"crop=iw:ih*{b - a:.4f}:0:ih*{a:.4f},"
+            print(f"[reel] black bars cut off {os.path.basename(path)}")
     cmd = [exe, "-loglevel", "error", *net, "-ss", str(start), "-i", path, "-an",
            "-vf", f"{trim}scale={RW}:{RH}:force_original_aspect_ratio=increase,crop={RW}:{RH},fps={FPS},eq=contrast=1.06:saturation=1.15",
            "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]

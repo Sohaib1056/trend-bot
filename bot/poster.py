@@ -323,10 +323,10 @@ def fresh_person_photo(name, headline):
 
 
 # ---------------------------------------------------------- image sources
-def _download(url, headers=None, timeout=60):
-    for attempt in range(3):  # Wikimedia answers 429 'too many requests' at busy times: wait and retry
+def _download(url, headers=None, timeout=60, attempts=3):
+    for attempt in range(attempts):  # Wikimedia answers 429 'too many requests' at busy times: wait and retry
         r = requests.get(url, headers=headers or {}, timeout=timeout)
-        if r.status_code in (429, 503) and attempt < 2:
+        if r.status_code in (429, 503) and attempt < attempts - 1:
             wait = min(int(r.headers.get("Retry-After", "0") or 0) or 3 * (attempt + 1), 8)
             print(f"[poster] {r.status_code} from {url.split('/')[2]}, retrying in {wait}s")
             time.sleep(wait)

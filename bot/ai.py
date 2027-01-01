@@ -66,6 +66,7 @@ in India/Asia such as Bollywood or K-drama actors unless they are huge in the US
 Lines marked "* REPORT" are the actual news reports (several outlets, sometimes the full article): topics that have
 them can be told with real detail, so prefer them when they are as big as the others.
 RULES:
+- The page is a news page: it never tried, tested, drove, bought, visited or asked anything itself. When a report says "I tried it", name who did ("A reviewer tried it", "A CNET reporter rode in one"); never write I, my or we as the page's own voice, in any field.
 - Use ONLY facts stated in the headlines/snippets/reports above. Never invent numbers, quotes, scores or claims. If unsure, keep it general.
 - The headline must say EXACTLY what the reports say, with the same strength - dramatic wording, never a different fact: 'offers buyouts to 60,000' is NOT 'fires 60,000'; 'plans' or 'wants' is NOT 'launches'; 'reportedly' or 'claims' must stay in; a rumour is never 'confirmed'; 'could' is never 'will'.
 - If two snippets disagree (e.g. different rankings or numbers), leave that detail out.
@@ -353,11 +354,11 @@ def write_posts(candidates, already_posted, n, performance="", special=""):
 _EMOTION = {"last": None}
 
 
-def judge_image(img, headline, broll=False, ai=False):
+def judge_image(img, headline, broll=False, ai=False, story="", thing=""):
     """Judge a photo (see _judge_image). Also keeps how expressive the person's face is in img.info["emotion"]
     (0-10, from the same answer, no extra call), so the Reel cover can take the most striking face."""
     _EMOTION["last"] = None
-    res = _judge_image(img, headline, broll, ai)
+    res = _judge_image(img, headline, broll, ai, story, thing)
     if res is not None and _EMOTION["last"] is not None:
         try:
             img.info["emotion"] = _EMOTION["last"]
@@ -366,10 +367,13 @@ def judge_image(img, headline, broll=False, ai=False):
     return res
 
 
-def _judge_image(img, headline, broll=False, ai=False):
+def _judge_image(img, headline, broll=False, ai=False, story="", thing=""):
     """Ask Gemini (vision) how well a background photo fits the headline and how good it looks.
     broll=True: a stock video frame used as B-roll, judged on theme and mood, not on showing the exact story.
     ai=True: an AI-generated picture, which must also pass for a real photo.
+    story: the picture is ONE scene of a Reel about this; headline is then the spoken line. Without it the judge saw only
+    'I tried it; it felt impressive' and threw out every real Cybercab photo for having no face (dry run 973).
+    thing: the Wikipedia article the photo comes from.
     Returns (relevance 0-10, quality 0-10, face_y 0-1 or None), or None if no judge is available."""
     if not config.GEMINI_API_KEY and not config.GROQ_API_KEY:
         return None
@@ -378,7 +382,15 @@ def _judge_image(img, headline, broll=False, ai=False):
     small.thumbnail((768, 768))
     buf = io.BytesIO()
     small.convert("RGB").save(buf, "JPEG", quality=85)
-    if broll:
+    if story:
+        task = (f'This picture fills the screen for two seconds in a news Reel about: "{story}".\n'
+                f'The voice then says: "{headline}". It is ONE of several scenes, so it does NOT need a person or a face.\n'
+                + (f'The photo comes from the Wikipedia article "{thing}".\n' if thing else "") +
+                "relevance: 0-10, does it clearly show the real product, vehicle, machine, place, person or event that the "
+                "story or this line is about? 8-10 = shows it clearly. Give 0-3 when a viewer would wonder what it has to "
+                "do with the story, when it shows a different product or person, when it is mainly words, a logo, a title "
+                "card or abstract graphics, or when it is only sky, clouds or empty scenery.\n")
+    elif broll:
         task = (f'A frame of stock video footage that a viral news page may use as B-roll in a Reel about: "{headline}".\n'
                 "Stock footage never shows the real people or the exact event; judge it like a video editor.\n"
                 "relevance: 0-10, does it fit the story's theme, setting and mood (e.g. any campus crowd for a student "
@@ -544,6 +556,21 @@ def _ask(prompt):
     return None
 
 
+_QUOTED = re.compile(r'["\u201c][^"\u201c\u201d]*["\u201d]|(?<!\w)[\'\u2018][^\'\u2018\u2019]{3,}[\'\u2019](?!\w)')
+_OWN_VOICE = re.compile(r"(?<!War )(?<!Phase )(?<!Part )\bI(?:['\u2019](?:m|ve|d|ll))?\s+[a-z]|\b[Mm]y\s+[a-z]|"
+                        r"\b[Ww]e(?:['\u2019]ve)?\s+(?:just\s+)?(?:tried|tested|drove|rode|visited|asked|bought|spoke|interviewed)\b")
+
+
+def own_voice(post):
+    """The page speaking as if it did something itself ('I tried it'), outside quotes: that is a reporter's experience
+    and false in the page's mouth (dry run 973). Returns the words found, or ''."""
+    for k in ("headline", "voiceover", "caption"):
+        m = _OWN_VOICE.search(_QUOTED.sub(" ", str(post.get(k) or "").replace("*", "")))
+        if m:
+            return m.group(0)
+    return ""
+
+
 def _review(post, facts, reel=True, long=False):
     length = "28-second life-story Reel script" if long else "15-second Reel script"
     prompt = (f"You are the strict editor of a viral US news page (like Pubity or Pop Base). Score this "
@@ -571,6 +598,11 @@ def _review(post, facts, reel=True, long=False):
         score = min(float(data.get(k, 0)) for k in (("hook", "clarity", "sense", "facts") if reel else ("facts",)))
     except (TypeError, ValueError):
         return None, ""
+    said = own_voice(post)
+    if said:
+        score = min(score, 3)
+        data["problems"] = (f"It says '{said}...' as if the page did this itself: name the reporter or reviewer who did. "
+                            + str(data.get("problems", "")))
     print(f"[editor] {score:.0f}/10 (hook {data.get('hook')}, clarity {data.get('clarity')}, sense {data.get('sense')}, "
           f"facts {data.get('facts')}) - {data.get('problems', '')}")
     return score, str(data.get("problems", ""))
@@ -608,6 +640,8 @@ def edit_reel(post, facts, reel=True, long=False):
               "choice (max 12 words, 1 emoji), e.g. 'Yes or No: would you ride in a Cybercab? 👇'.\n"
               "- caption: 80-140 words, first line a strong hook with 1-2 emojis, short paragraphs, only the FACTS, "
               "ends with ONE natural question; no engagement bait ('share this', 'tag a friend', 'like if').\n"
+              "- Never write I, my or we as the page's own voice: when the FACTS say 'I tried it', name who did ('A "
+              "reviewer tried it').\n"
               "- Use ONLY the FACTS, with the same strength: 'offers buyouts' is not 'fires', 'plans' is not "
               "'launches', claims stay claims, 'could' is not 'will'. Facebook-safe wording.\n"
               'Reply JSON only with the keys "headline", "voiceover", "scenes", "first_comment", "caption".')
