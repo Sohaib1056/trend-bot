@@ -1,17 +1,17 @@
 # Hype Atlas performance report
 
-_Updated 2027-01-01 04:07 UTC_
+_Updated 2027-01-01 05:13 UTC_
 
 ```
 Based on the last 249 posts on this page:
-Best categories: CELEBRITY (528.7), POLITICS (513.0), BUSINESS (509.6)
+Best categories: POLITICS (538.8), CELEBRITY (528.7), BUSINESS (509.8)
 Weakest categories: TV & FILM (181.8), MUSIC (110.4)
-Format: reel (484.3, 181 posts), photo (463.4, 68 posts)
-Best posting slots (UTC): 20:00 (652.1), 05:00 (606.3), 22:00 (535.0)
-Best faces on this page (avg views per post): Elon Musk 1504 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Donald Trump 854 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts). Prefer the top faces; faces with low numbers only for very big news.
+Format: reel (483.3, 181 posts), photo (463.9, 68 posts)
+Best posting slots (UTC): 20:00 (652.6), 05:00 (607.0), 22:00 (535.4)
+Best faces on this page (avg views per post): Elon Musk 1506 (229 posts), Jensen Huang 1024 (1 posts), Deontay Wilder 1015 (1 posts), Sam Altman 814 (2 posts), Mark Zuckerberg 719 (2 posts), Kate Middleton 606 (1 posts). Prefer the top faces; faces with low numbers only for very big news.
 Facebook Reels last 7 days: people watch 8.7 s on average
-Instagram last 7 days, per post: views 109, likes 12, comments 4, shares 2, saved 1
-YouTube Shorts last 7 days: 173 views per Short (33 Shorts)
+Instagram last 7 days, per post: views 108, likes 12, comments 4, shares 2, saved 1
+YouTube Shorts last 7 days: 176 views per Short (32 Shorts)
 Top posts: Elon Musk building a 64-foot wall around his data center (6743.4) | Own Tesla? You own a 95% bet beyond cars (5484.6) | Elon Musk's Tesla gets green light in Italy (4538.2)
 ```
 
@@ -19,26 +19,27 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 
 | Time (UTC) | Format | Category | Headline | FB views | Reactions | Comments | Shares | Watch s | IG v/l/c/s/sv | YT views | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01T04:09 | reel | VIRAL | Mamdani presses button as 1 million crowd crushes NYC | 40 | 0 | 0 | 0 | 4.6 | 2/0/1/0/0 |  | 8.0 |
 | 2027-01-01T02:10 | reel | BUSINESS | Elon Musk's Vegas Loop opens, offering underground rides | 108 | 2 | 0 | 0 | 6.4 | 3/0/1/0/0 |  | 25.6 |
 | 2027-01-01T00:09 | photo | TECH | Elon Musk: Tesla's Flying Roadster won't be legal | 127 | 14 | 11 | 0 |  | 19/3/1/0/0 |  | 86.4 |
 | 2026-12-31T23:10 | reel | CELEBRITY | NYC clears 50 tons of confetti in eight hours | 303 | 1 | 8 | 0 | 4.2 | 15/0/1/0/0 | 0 | 86.6 |
-| 2026-12-31T22:17 | reel | BUSINESS | Elon Musk briefly becomes trillionaire in June 2026 | 244 | 3 | 0 | 0 | 6.8 | 60/6/3/0/0 | 60 | 54.8 |
-| 2026-12-31T20:08 | reel | TECH | Elon Musk’s Tesla Model 3 gets $4,950 Pirelli track kit | 252 | 4 | 8 | 0 | 5.1 | 105/11/4/4/0 | 20 | 82.4 |
-| 2026-12-31T05:07 | photo | TECH | Elon Musk’s $20 B AI Bet Sparks $20 B Future | 845 | 55 | 16 | 2 |  | 51/10/3/0/0 |  | 333.0 |
-| 2026-12-31T04:12 | reel | TECH | Elon Musk’s Starlink: 11,150 satellites, 13.6 million users | 690 | 50 | 11 | 0 | 8.3 | 182/22/4/7/1 | 241 | 271.0 |
-| 2026-12-31T02:14 | reel | TECH | Elon Musk's Neuralink lets paralyzed woman create art | 244 | 0 | 0 | 0 | 7.2 | 98/7/6/7/0 | 17 | 48.8 |
-| 2026-12-31T00:10 | photo | TECH | Elon Musk Cybertruck Stranded on Donner Pass with 13% Battery | 436 | 25 | 12 | 0 |  | 58/12/2/0/0 |  | 173.2 |
-| 2026-12-30T23:07 | reel | SCIENCE | Elon Musk bets humans on Mars by 2026 | 384 | 11 | 0 | 0 | 7.0 | 154/19/4/0/1 | 110 | 98.8 |
-| 2026-12-30T22:07 | reel | POLITICS | Sundar Pichai, Elon Musk, Sam Altman face AI hearing | 851 | 31 | 3 | 0 | 9.9 | 173/26/5/0/2 | 7 | 241.2 |
-| 2026-12-30T20:10 | reel | AI | Elon Musk loses Anthropic AI after lifting models | 467 | 3 | 10 | 0 | 6.9 | 122/2/1/0/0 | 52 | 129.4 |
+| 2026-12-31T22:17 | reel | BUSINESS | Elon Musk briefly becomes trillionaire in June 2026 | 279 | 4 | 0 | 0 | 7.2 | 60/6/3/0/0 | 60 | 63.8 |
+| 2026-12-31T20:08 | reel | TECH | Elon Musk’s Tesla Model 3 gets $4,950 Pirelli track kit | 305 | 6 | 8 | 0 | 6.3 | 105/11/4/4/0 | 20 | 97.0 |
+| 2026-12-31T05:07 | photo | TECH | Elon Musk’s $20 B AI Bet Sparks $20 B Future | 906 | 60 | 17 | 2 |  | 51/10/3/0/0 |  | 358.2 |
+| 2026-12-31T04:12 | reel | TECH | Elon Musk’s Starlink: 11,150 satellites, 13.6 million users | 835 | 54 | 11 | 0 | 8.9 | 182/22/4/7/1 | 241 | 308.0 |
+| 2026-12-31T02:14 | reel | TECH | Elon Musk's Neuralink lets paralyzed woman create art | 246 | 0 | 0 | 0 | 7.1 | 98/7/6/7/0 | 17 | 49.2 |
+| 2026-12-31T00:10 | photo | TECH | Elon Musk Cybertruck Stranded on Donner Pass with 13% Battery | 454 | 25 | 12 | 0 |  | 58/12/2/0/0 |  | 176.8 |
+| 2026-12-30T23:07 | reel | SCIENCE | Elon Musk bets humans on Mars by 2026 | 392 | 13 | 0 | 0 | 7.0 | 154/19/4/0/1 | 110 | 104.4 |
+| 2026-12-30T22:07 | reel | POLITICS | Sundar Pichai, Elon Musk, Sam Altman face AI hearing | 884 | 31 | 3 | 0 | 9.6 | 173/26/5/0/2 | 7 | 247.8 |
+| 2026-12-30T20:10 | reel | AI | Elon Musk loses Anthropic AI after lifting models | 468 | 3 | 10 | 0 | 6.9 | 122/2/1/0/0 | 52 | 129.6 |
 | 2026-12-30T05:15 | photo | SCIENCE | Elon Musk's Dragon 2 first U.S. crew launch | 83 | 1 | 2 | 3 |  | 5/0/1/0/0 |  | 30.6 |
-| 2026-12-30T04:11 | reel | TECH | Elon Musk's robot will do anything humans refuse | 513 | 14 | 11 | 0 | 8.0 | 172/24/5/3/2 | 234 | 163.6 |
-| 2026-12-30T02:10 | reel | VIRAL | Elon Musk's fourth Falcon 1 survives implosion | 509 | 19 | 3 | 0 | 9.2 | 132/13/2/2/3 | 168 | 148.8 |
+| 2026-12-30T04:11 | reel | TECH | Elon Musk's robot will do anything humans refuse | 516 | 14 | 11 | 0 | 8.0 | 172/24/5/3/2 | 234 | 164.2 |
+| 2026-12-30T02:10 | reel | VIRAL | Elon Musk's fourth Falcon 1 survives implosion | 510 | 19 | 3 | 0 | 9.1 | 132/13/2/2/3 | 168 | 149.0 |
 | 2026-12-30T00:08 | photo | BUSINESS | Elon Musk's first startup had 200,000 users | 441 | 29 | 5 | 2 |  | 30/7/3/1/0 |  | 167.2 |
-| 2026-12-29T23:08 | reel | TECH | Elon Musk record delivery target fuels robotaxi hopes | 688 | 36 | 8 | 0 | 8.2 | 199/30/7/0/3 | 96 | 233.6 |
-| 2026-12-29T22:09 | reel | TECH | Tesla sends FSD v14.3.13 to Europe now | 527 | 4 | 0 | 0 | 10.7 | 164/22/4/7/2 | 229 | 113.4 |
-| 2026-12-29T20:09 | reel | TECH | Elon Musk stock spikes after moon internet approval | 951 | 12 | 0 | 0 | 8.6 | 166/20/4/0/1 | 1 | 214.2 |
-| 2026-12-29T05:09 | photo | BUSINESS | Elon Musk wants to stop making new Teslas | 236 | 11 | 0 | 1 |  | 31/6/3/0/1 |  | 72.2 |
+| 2026-12-29T23:08 | reel | TECH | Elon Musk record delivery target fuels robotaxi hopes | 692 | 36 | 8 | 0 | 8.2 | 199/30/7/0/3 | 96 | 234.4 |
+| 2026-12-29T22:09 | reel | TECH | Tesla sends FSD v14.3.13 to Europe now | 527 | 4 | 0 | 0 | 11.2 | 164/22/4/7/2 | 229 | 113.4 |
+| 2026-12-29T20:09 | reel | TECH | Elon Musk stock spikes after moon internet approval | 954 | 13 | 0 | 0 | 8.6 | 166/20/4/0/1 | 1 | 216.8 |
+| 2026-12-29T05:09 | photo | BUSINESS | Elon Musk wants to stop making new Teslas | 237 | 11 | 0 | 1 |  | 31/6/3/0/1 |  | 72.4 |
 | 2026-12-29T04:08 | reel | BUSINESS | Elon Musk's $40 million SEC fund closed | 595 | 24 | 3 | 0 | 14.5 | 177/15/1/0/2 | 238 | 176.0 |
 | 2026-12-29T02:08 | reel | BUSINESS | Elon Musk's satellite grip sparks global clash with democracies | 987 | 46 | 3 | 0 | 12.9 | 178/23/5/0/2 | 91 | 298.4 |
 | 2026-12-29T00:11 | photo | TECH | Elon Musk's Cybertruck design inspired by James Bond | 200 | 5 | 0 | 1 |  | 46/3/1/0/0 |  | 53.0 |
@@ -58,4 +59,3 @@ FB = Facebook, watch = average seconds watched (Reels), IG = Instagram views / l
 | 2026-12-27T00:09 | photo | BUSINESS | Elon Musk delivers Tesla electric semis to waiting truckers | 156 | 7 | 1 | 1 |  | 44/4/1/0/0 |  | 51.2 |
 | 2026-12-26T23:13 | reel | AI | Elon Musk unveils Grok 3 with 200,000 GPUs | 543 | 8 | 1 | 0 | 6.8 | 139/7/3/0/0 | 206 | 127.6 |
 | 2026-12-26T22:09 | reel | CELEBRITY | Elon Musk gift sparks 1 million Trump account claims | 737 | 27 | 4 | 0 | 11.0 | 72/7/1/0/0 | 19 | 213.4 |
-| 2026-12-26T20:09 | reel | BUSINESS | Elon Musk’s Cybertruck nets sizable Texas landscaping deal | 912 | 16 | 6 | 0 | 14.5 | 188/16/5/0/2 | 256 | 232.4 |
