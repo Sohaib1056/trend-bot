@@ -435,6 +435,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   the key words large and yellow, the person cut out (MODNet, Apache-2.0, 7 MB ONNX) in front of a big year/name on the
   brand gradient, count-up numbers, pink-orange tint on a 'fail' word, gradient wipes, soft sound hits, photos fill the
   whole screen. `REEL_STYLE=classic` = the old look; any error falls back to it. Text stays above y=1330.
+  Sound = the demo's exactly (owner): always the `krasnoshchok` track (`REEL_MUSIC=random` = any), a whoosh on every new
+  line, strong hits on count cards / big numbers / '!' words, a launch roar, -14 LUFS. Words are timed on the real pauses
+  in the voice (`kinetic.listen`). "One. Two. Three." said alone = full-colour digit cards, crossed out after a 'fail'.
 - **2027-01-01 Realistic AI pictures**: FLUX.2 klein-4b (~107 neurons, right shape) with FLUX.1 schnell as backup, a plain
   news-photo prompt (`poster._photo_prompt`), and the judge rejects pictures that look AI-made (quality < 7).
 

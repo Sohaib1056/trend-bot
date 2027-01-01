@@ -8,8 +8,10 @@ Same story, voice, pictures and Hype Atlas colours as before; what changes is ho
 Text stays above y=1330: Facebook covers the bottom of a Reel with the caption and buttons.
 REEL_STYLE=classic brings the old look back, and any error here falls back to it by itself (reel.make_reel).
 """
+import glob
 import os
 import re
+import subprocess
 import wave
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -31,6 +33,10 @@ FAIL = re.compile(r"^(fail\w*|lost|loses?|losing|crash\w*|broke|bankrupt\w*|expl
                   r"fired|sued|sues|drop\w*|plung\w*|wip\w*|reject\w*|blocked|worst|disaster)$", re.I)
 UNIT = re.compile(r"^(million|billion|trillion|thousand|hundred|percent|%|dollars?|years?|days?|hours?|minutes?|miles?)$", re.I)
 COUNT = re.compile(r"^(two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|zero|never|nobody)$", re.I)
+CARDS = {w: str(i) for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
+ROAR = re.compile(r"^(orbit|lift-?off|blast\w*|explo\w*|launched|launches|ignit\w*)$", re.I)
+MUSIC = "krasnoshchok-breaking-news-420075.mp3"  # the approved demo's track (owner, 2027-01-01: "exactly this sound")
+VOICE_RMS = .1056    # how loud the demo's voice was: every voice engine is brought to it, so the hits sit the same
 NUMBER = re.compile(r"^\$?\d[\d,]*(\.\d+)?(%|[KMBkmb])?$")
 
 
@@ -162,7 +168,7 @@ class _Word:
         self.cx, self.cy = x, y
         self.count = None
         m = re.match(r"^(\$?)(\d[\d,]*)(\.\d+)?(.*)$", text)
-        if big and m and float(m[2].replace(",", "") + (m[3] or "")) > 3:
+        if big and m and (m[1] or m[3] or float(m[2].replace(",", "")) > 3):
             value = float(m[2].replace(",", "") + (m[3] or ""))
             if not (m[1] == "" and not m[3] and "," not in m[2] and 1900 <= value <= 2100):  # a year does not count up
                 self.count = (m[1], value, len(m[3]) - 1 if m[3] else 0, "," in m[2], m[4])
@@ -358,6 +364,125 @@ def _full_photo(img, n, k):
 
 
 # ------------------------------------------------------------------ the Reel
+def music():
+    """The demo's track every time; REEL_MUSIC=random picks any track again."""
+    from . import reel
+    hit = glob.glob(os.path.join(reel.MUSIC_DIR, MUSIC))
+    return hit[0] if hit and os.getenv("REEL_MUSIC", "").strip().lower() != "random" else reel._music()
+
+
+def listen(exe, voice, chunks):
+    """(chunks, gain): word times moved onto the real pauses between the spoken sentences, so words and hits land with
+    the voice (they were only estimated from word length), and the gain that brings this voice to the demo's level."""
+    import numpy as np
+    from . import reel
+    sr = 16000
+    raw = subprocess.run([exe, "-loglevel", "error", "-i", voice, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32)
+    hop = sr // 100
+    lev = np.sqrt((a[: len(a) // hop * hop].reshape(-1, hop) ** 2).mean(1))
+    loud = lev > max(.004, lev.max() * .04)
+    if not loud.any():
+        return chunks, 1.0
+    gain = float(np.clip(VOICE_RMS / np.sqrt((lev[loud] ** 2).mean()), .4, 4))
+    on = np.nonzero(loud)[0].tolist()  # plain numbers: numpy ones confuse the drawing code
+    first, last = on[0] / 100, (on[-1] + 1) / 100
+    gaps = [(on[i] / 100 + .01, on[i + 1] / 100) for i in range(len(on) - 1) if on[i + 1] - on[i] > 7]
+    sents, cur = [], []
+    for w in (w for c in chunks for w in c):
+        cur.append(w)
+        if w[0][-1] in ".!?":
+            sents.append(cur)
+            cur = []
+    if cur:
+        sents.append(cur)
+    at = reel.VOICE_AT
+    def spoken(w):  # digits take longer to say than to write: "2008", "1.6", "$20,000"
+        return len(w) + 3 + 3.5 * sum(ch.isdigit() for ch in w) + (6 if "$" in w else 0) + (6 if w[-1] in ".,!?;:" else 0)
+    size = [sum(spoken(w[0]) for w in s) for s in sents]
+    want = [first + (last - first) * sum(size[: i + 1]) / sum(size) for i in range(len(sents) - 1)]
+    if len(gaps) < len(want):
+        return chunks, gain
+    # the best pause for every sentence end, in order: near the estimate, and long pauses first
+    INF = 1e9
+    best = [[INF] * len(gaps) for _ in want]
+    back = [[-1] * len(gaps) for _ in want]
+    for i, t in enumerate(want):
+        for j, (g0, g1) in enumerate(gaps):
+            c = abs(g0 - t) - 2.5 * min(g1 - g0, .5)
+            if i == 0:
+                best[i][j] = c
+            else:
+                p = min(range(j), key=lambda q: best[i - 1][q], default=None)
+                if p is not None and best[i - 1][p] < INF:
+                    best[i][j], back[i][j] = best[i - 1][p] + c, p
+    picks = []
+    if want:
+        j = min(range(len(gaps)), key=lambda q: best[-1][q])
+        for i in range(len(want) - 1, -1, -1):
+            picks.append(gaps[j])
+            j = back[i][j]
+        picks.reverse()
+    starts, ends = [first] + [g[1] for g in picks], [g[0] for g in picks] + [last]
+    moved = {}
+    for s, a0, b0 in zip(sents, starts, ends):
+        k, t = (b0 - a0) / sum(spoken(w[0]) for w in s), at + a0
+        for w in s:
+            moved[id(w)] = (w[0], t, t + spoken(w[0]) * k)
+            t += spoken(w[0]) * k
+    return [[moved[id(w)] for w in c] for c in chunks], gain
+
+
+class _Card:
+    """A full-colour card for a counted word said alone ("One. Two. Three."): huge digit, crossed out when the line
+    before was about failing, with a falling rocket in rocket stories."""
+
+    def __init__(self, k, word, a, b, crossed, rocket):
+        self.a, self.b, self.k, self.crossed = a, b, k, crossed
+        self.bg = (PINK, ORANGE, YELLOW)[k % 3]
+        fg = INK if self.bg == YELLOW else WHITE
+        self.cross = PINK if self.bg == YELLOW else INK
+        f = _font("bold", 1180)
+        x0, y0, x1, y1 = f.getbbox(CARDS[word])
+        self.digit = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+        ImageDraw.Draw(self.digit).text((-x0, -y0), CARDS[word], font=f, fill=fg + (255,))
+        self.word = word.upper()
+        self.fg, self.font = fg, _font("bold", 190)
+        self.rocket = None
+        if rocket:
+            body = PINK if self.bg == YELLOW else YELLOW
+            im = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            d.polygon([(425, 820), (380, 900), (425, 900)], fill=INK), d.polygon([(575, 820), (620, 900), (575, 900)], fill=INK)
+            d.ellipse([425, 90, 575, 590], fill=body), d.rectangle([425, 340, 575, 860], fill=body)
+            d.rectangle([425, 440, 575, 500], fill=INK), d.polygon([(460, 862), (540, 862), (555, 920), (445, 920)], fill=INK)
+            self.rocket = im
+
+    def paint(self, t):
+        import math
+        u = t - self.a
+        f = u / max(.01, self.b - self.a)
+        im = Image.new("RGB", (RW, RH), self.bg)
+        shake = math.exp(-u * 9) * 26
+        z = _mix(1.5, 1, _out(u / .2))
+        dg = self.digit if z < 1.005 else self.digit.resize((int(self.digit.width * z), int(self.digit.height * z)), Image.BILINEAR)
+        im.paste(dg, (int(RW / 2 - dg.width / 2 + math.sin(u * 90) * shake), int(690 - dg.height / 2 + math.cos(u * 77) * shake)), dg)
+        side = -1 if self.k % 2 else 1
+        if self.rocket:
+            r = self.rocket.rotate(-_mix(8, 150, f) * side, resample=Image.BICUBIC)
+            im.paste(r, (int(40 + 330 * f * f * side), int(_mix(170, 900, f * f))), r)
+        if self.crossed:
+            d = ImageDraw.Draw(im)
+            for j, (x0, x1) in enumerate(((200, 880), (880, 200))):
+                p = _out((f - .36 - j * .14) / .2)
+                if p > 0:
+                    d.line([(x0, 350), (_mix(x0, x1, p), _mix(350, 1030, p))], fill=self.cross, width=80)
+        _w = self.font.getlength(self.word)
+        ImageDraw.Draw(im).text((RW / 2 - _w / 2, 1100 + _mix(50, 0, _out(u / .2))), self.word, font=self.font, fill=self.fg)
+        return im
+
+
 class Plan:
     """Everything decided before rendering: word screens, wipes, tinted scenes and the sound hits."""
 
@@ -374,6 +499,19 @@ class Plan:
                 self.hero = _hero_frames(post, scenes[0][1][0], scenes[0][2], self.phrases[0])
             except Exception as e:
                 print(f"[kinetic] cut-out failed ({e}) -> plain photo")
+        alone = [_bare(p[0][0]).lower() if len(p) == 1 else "" for p in self.phrases]
+        run = [w in CARDS and (alone[k - 1: k] + alone[k + 1: k + 2] != [""] * len(alone[k - 1: k] + alone[k + 1: k + 2]))
+               for k, w in enumerate(alone)]
+        said = " ".join(w[0] for c in chunks for w in c)
+        self.cards, self.card_at = [], set()
+        for k, ok in enumerate(run):
+            if ok:
+                j = next((q for q in range(k, -1, -1) if not run[q]), None)
+                crossed = j is not None and any(FAIL.match(_bare(w)) for w, _, _ in self.phrases[j])
+                end = self.phrases[k + 1][0][1] - .07 if k + 1 < len(run) else duration
+                self.cards.append(_Card(len(self.cards), alone[k], self.phrases[k][0][1] - .07, end, crossed,
+                                        bool(re.search(r"\brockets?\b", said, re.I))))
+                self.card_at.add(k)
         self.screens = []
         for k, ph in enumerate(self.phrases):
             end = self.phrases[k + 1][0][1] - .05 if k + 1 < len(self.phrases) else self.follow_at
@@ -391,8 +529,34 @@ class Plan:
                 if end and a >= cuts[0][1] and not any(s <= a < e for s, e in self.tints):
                     self.tints.append((a, end))
 
+    def _sounds(self):
+        """(whooshes, [(time, strength)] hits, roar or None), the way the approved demo does it: a whoosh on every new
+        line or scene, a strong hit on every count card, hits on the hook's last key word, on big numbers and on a '!'
+        word, and an engine roar under a launch."""
+        whoosh, hits, roar = [], [], None
+        for t in sorted([p[0][1] - .04 for p in self.phrases[1:]] + [c[0] for c in self.cuts[1:]]):
+            if t < self.duration - .4 and (not whoosh or t - whoosh[-1] > .35):
+                whoosh.append(t)
+        last = 0.0
+        for k, (ph, (_, _, words)) in enumerate(zip(self.phrases, self.screens)):
+            if ph[0][1] >= self.follow_at:
+                break
+            if k in self.card_at:
+                hits.append((ph[0][1], .6))
+                last = ph[0][1]
+                continue
+            big = [w for w in words if w.big]
+            for w in big:
+                n = .7 if w.text.endswith("!") else .5 if w.count else .5 if w is big[-1] and (k == 0 or w.t - last > 4) else 0
+                if n:
+                    hits.append((w.t, n))
+                    last = w.t
+            if roar is None and any(ROAR.match(_bare(w)) for w, _, _ in ph):
+                roar = ph[0][1] - .1
+        return whoosh, hits, roar
+
     def sound(self, path):
-        """Soft whooshes on the wipes and low hits on the key words (made here, no licence needed)."""
+        """The demo's sound effects (made here, no licence needed), same shapes and strength."""
         import numpy as np
         sr = 44100
         o = np.zeros(int(self.duration * sr) + sr, np.float32)
@@ -402,19 +566,26 @@ class Plan:
             k = max(0, int(at * sr))
             s = s[: max(0, len(o) - k)]
             o[k:k + len(s)] += s
-        x = np.arange(int(.6 * sr)) / sr
-        boom = .30 * np.sin(2 * np.pi * (48 * x + 9 * (1 - np.exp(-x * 18)))) * np.exp(-x * 8)
-        y = np.arange(int(.4 * sr)) / sr / .4
-        noise = np.convolve(rng.uniform(-1, 1, len(y)), np.ones(14) / 14, "same")
-        whoosh = .28 * noise * np.sin(np.pi * y) ** 2
-        for t in self.wipes:
-            put(t - .2, whoosh)
-        last = -9
-        for _, end, words in self.screens:
-            for w in words:
-                if w.big and w.t - last > 1.2 and w.t < end:
-                    put(w.t, boom)
-                    last = w.t
+
+        def lowpass(x, c):
+            y, out = 0.0, np.empty(len(x), np.float32)
+            for i, (v, q) in enumerate(zip(x.tolist(), c.tolist())):
+                y += q * (v - y)
+                out[i] = y
+            return out
+        whoosh, hits, roar = self._sounds()
+        p = np.arange(int(.4 * sr)) / sr / .4
+        bell = np.sin(np.pi * p) ** 2
+        for t in whoosh:
+            put(t - .22, .39 * lowpass(rng.uniform(-1, 1, len(p)), .03 + .3 * bell) * bell)
+        x = np.arange(int(.7 * sr)) / sr
+        boom = np.sin(2 * np.pi * (48 * x + 9 * (1 - np.exp(-x * 18)))) * np.exp(-x * 7)
+        for t, g in hits:
+            put(t, g * boom)
+        if roar is not None:
+            x = np.arange(int(2.6 * sr)) / sr
+            put(roar, .55 * lowpass(rng.uniform(-1, 1, len(x)), np.full(len(x), .06)) * np.minimum(1, x * 4) * np.exp(-x * .9))
+        print(f"[kinetic] sound: {len(whoosh)} whooshes, {len(hits)} hits{', launch roar' if roar is not None else ''}")
         with wave.open(path, "wb") as f:
             f.setnchannels(1), f.setsampwidth(2), f.setframerate(sr)
             f.writeframes((np.clip(o, -1, 1) * 32000).astype("<i2").tobytes())
@@ -444,7 +615,8 @@ class Plan:
         shade = Image.alpha_composite(_vfade(RW, RH, 0, 330, (0, 0, 0), a0=120, a1=0, power=1),
                                       _vfade(RW, RH, 700, 1500, (8, 8, 12), a1=205, power=1.0))
         ImageDraw.Draw(shade).rectangle([0, 1500, RW, RH], fill=(8, 8, 12, 205))
-        top = Image.alpha_composite(shade, reel._header_layer(self.post))
+        header = reel._header_layer(self.post)
+        top = Image.alpha_composite(shade, header)
         banner = reel._follow_banner()
         bar = reel._hgradient(RW, 10, [PINK, ORANGE, YELLOW]).convert("RGB")
         grad = gradient()
@@ -458,8 +630,13 @@ class Plan:
             for a, b in self.tints:
                 if a <= t < b:
                     frame = Image.blend(frame, ImageChops.multiply(frame, grad), .9 * _out((t - a) / .3))
-            frame.paste(top, (0, 0), top)
-            if t < self.follow_at:
+            card = next((c for c in self.cards if c.a <= t < c.b), None)
+            if card:
+                frame = card.paint(t)
+            frame.paste(header if card else top, (0, 0), header if card else top)
+            if card:
+                pass
+            elif t < self.follow_at:
                 for a, b, words in self.screens:
                     if a <= t < b:
                         for w in words:

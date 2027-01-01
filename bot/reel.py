@@ -17,6 +17,7 @@ import random
 import re
 import subprocess
 import time
+import traceback
 
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
@@ -1209,7 +1210,7 @@ def make_reel(post, photo, path):
             vsecs, shortened = per_word * len(text.split()), True
         if shortened:
             vsecs = _audio_secs(exe, voice) if _tts(text, voice) else 0.0
-        fit = fit15 if vsecs <= fit15 * tempo else fit17
+        fit = fit15 if vsecs <= fit15 * tempo and not kinetic.ON else fit17  # kinetic: natural speed up to 17s
         if vsecs > fit:  # a little long: speak a touch faster (max 1.1x, still clear)
             fast = voice.replace(".mp3", "-fit.mp3")
             subprocess.run([exe, "-y", "-loglevel", "error", "-i", voice, "-filter:a",
@@ -1218,8 +1219,16 @@ def make_reel(post, photo, path):
             vsecs = _audio_secs(exe, voice)
         if vsecs:
             chunks = _subtitle_timeline(text, vsecs)
+            gain = 1.25
+            if kinetic.ON:
+                try:
+                    chunks, gain = kinetic.listen(exe, voice, chunks)
+                except Exception as e:
+                    print(f"[reel] could not time the voice ({e}) -> estimated word times")
             follow_at = next((c[0][1] for c in chunks if c[0][0].lower().startswith("follow")), vsecs - 1.5)
-            duration = min(max_len, max(reel_len, vsecs + VOICE_AT + 0.5))  # 15s, at most 17s (life: 25-30s)
+            # no spoken follow line: a little room after the last words for the follow strip (kinetic demo)
+            tail = 1.7 if kinetic.ON and not any(c[0][0].lower().startswith("follow") for c in chunks) else 0.5
+            duration = min(max_len, max(reel_len, vsecs + VOICE_AT + tail))  # 15s, at most 17s (life: 25-30s)
         else:
             chunks, duration = [], reel_len
             follow_at = duration - END_LEN
@@ -1231,7 +1240,7 @@ def make_reel(post, photo, path):
             per = int(duration * FPS) // len(plain)
             scenes = [(k, it, per) for k, it in plain]
             scenes[-1] = (scenes[-1][0], scenes[-1][1], int(duration * FPS) - per * (len(plain) - 1))
-        track = _music()
+        track = kinetic.music() if kinetic.ON else _music()
         plan = sfx = None
         if kinetic.ON and chunks:  # owner, 2027-01-01: the kinetic style; any problem -> the classic look
             try:
@@ -1249,11 +1258,15 @@ def make_reel(post, photo, path):
         fades = f"afade=t=in:d=0.3,afade=t=out:st={duration - 1.2:.2f}:d=1.2"
         if vsecs:
             ms = int(VOICE_AT * 1000)
-            extra = ["-i", sfx] if sfx else []
-            mix = "[3:a]apad[s];[m][v][s]amix=inputs=3" if sfx else "[m][v]amix=inputs=2"
-            cmd += ["-i", voice, *extra, "-filter_complex",
-                    f"[1:a]volume=0.22,{fades}[m];[2:a]adelay={ms}|{ms},volume=1.5[v];"
-                    f"{mix}:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+            if sfx:  # the approved demo's mix: voice + effects softly clipped together, quiet music, -14 LUFS
+                mix = (f"[1:a]volume=0.2,{fades}[m];[2:a]aformat=channel_layouts=mono,aresample=44100,volume={gain:.3f},"
+                       f"adelay={ms},apad[v];[3:a]apad[s];[v][s]amix=inputs=2:duration=longest:normalize=0,"
+                       f"asoftclip=type=tanh,aformat=channel_layouts=stereo[f];"
+                       f"[m][f]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]")
+            else:
+                mix = (f"[1:a]volume=0.22,{fades}[m];[2:a]adelay={ms}|{ms},volume=1.5[v];"
+                       f"[m][v]amix=inputs=2:duration=first:normalize=0[a]")
+            cmd += ["-i", voice, *(["-i", sfx] if sfx else []), "-filter_complex", mix, "-map", "0:v", "-map", "[a]"]
         else:
             cmd += ["-af", f"{fades},volume=0.8", "-map", "0:v", "-map", "1:a"]
         cmd += ["-t", f"{duration:.2f}",
@@ -1277,7 +1290,8 @@ def make_reel(post, photo, path):
         except Exception as e:
             if plan is None:
                 raise
-            print(f"[reel] kinetic style failed ({e}) -> classic style")
+            print(f"[reel] kinetic style failed ({type(e).__name__}: {e}, "
+                  f"line {traceback.extract_tb(e.__traceback__)[-1].lineno}) -> classic style")
             plan = None
             encode(_frames(post, scenes, exe, duration, chunks, follow_at))
         if sfx and os.path.exists(sfx):
