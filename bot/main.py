@@ -959,15 +959,14 @@ def main():
         elif faceless:  # no story had a real photo of its person: post the best one anyway (never skip a slot)
             p = faceless.pop(0)
             print(f"[main] no story with a real face photo -> posting '{p['headline'][:60]}' with its best image")
-        elif weak and not made:  # every other source is used up: never an empty slot, but the last choice
-            weak.sort(key=lambda x: -x[0])
-            score, p = weak.pop(0)
-            print(f"[main] nothing better found anywhere -> weak script after all ({score:.0f}/10): {p['headline'][:60]}")
         elif similar and not made:  # 12-02 7:05 PM ET slot went empty: every story was 'like an old one' and the
             p = similar.pop(0)      # AI quota was out. Never skip a slot: the first 'similar' (not identical) one
             p["_similar_ok"] = True
-            print(f"[main] every story was close to an older one -> posting the first: '{p['headline'][:60]}'")
+            edits = min(edits, 6)  # the last resort is always checked too
+            print(f"[main] every story was close to an older one -> trying the first: '{p['headline'][:60]}'")
         else:
+            if weak and not made:  # owner, 2027-01-02: a weak script is never posted, the next slot tries again
+                print(f"[main] best script only {max(s for s, _ in weak):.0f}/10 (needs {MIN_SCRIPT}) -> no post this time")
             break
         if p.get("_img"):
             img = p["_img"]
@@ -996,7 +995,7 @@ def main():
                 if not any(q is p for q in similar):
                     similar.append(p)  # kept as the very last resort, so the slot is never empty
                 continue
-            if not p.get("_edited") and edits < 6:
+            if not p.get("_edited") and edits < 7:
                 # a strict AI editor scores the post (Reels: hook, clarity, sense, facts; photos: facts - the
                 # headline must say exactly what the reports say) and gets weak or inaccurate ones rewritten
                 p["_edited"], edits = True, edits + 1

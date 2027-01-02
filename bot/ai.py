@@ -171,15 +171,19 @@ def _gemini_models():
         wanted += found
     except Exception as e:
         print(f"[ai] could not list Gemini models: {e}")
-    _GEMINI["models"] = list(dict.fromkeys(wanted))[:4]
+    wanted = [m for m in dict.fromkeys(wanted) if m]
+    lite = [m for m in wanted if "lite" in m][:1]  # the light model has its own, bigger free quota: always the last try
+    _GEMINI["models"] = [m for m in wanted if m not in lite][:3] + lite
     return _GEMINI["models"]
 
 
 def _gemini(prompt):
-    last = None
-    for m in _gemini_models():
+    last, slow = None, False
+    for m in list(_gemini_models()):
         if _GEMINI["down"]:
             break
+        if slow and "lite" not in m:  # the big model hangs: straight to the light one
+            continue
         try:
             r = requests.post(
                 f"{GEMINI_BASE}/models/{m}:generateContent",
@@ -195,9 +199,52 @@ def _gemini(prompt):
             return "".join(p.get("text", "") for p in parts if not p.get("thought"))
         except Exception as e:
             print(f"[ai] Gemini {m} failed: {str(e)[:160]}")
-            _gemini_failed(e)
+            slow = slow or isinstance(e, requests.exceptions.Timeout)
+            if slow and "lite" not in m:  # the rest of this run asks the light model only
+                _GEMINI["models"] = [x for x in _gemini_models() if "lite" in x] or _GEMINI["models"]
             last = e
+    # dry run 984: ONE slow answer switched Gemini off for the whole run; now only when its light model fails too
+    _gemini_failed(last) if last else None
     raise RuntimeError(f"All Gemini models failed: {last}")
+
+
+_MISTRAL = {"models": None}
+
+
+def _mistral(prompt, max_tokens=6000):
+    """Mistral's free plan (owner, 2027-01-02): its biggest models, with a far larger allowance than Groq's."""
+    key = os.getenv("MISTRAL_API_KEY", "").strip()
+    head = {"Authorization": f"Bearer {key}"}
+    if _MISTRAL["models"] is None:
+        wanted = ["mistral-large-latest", "mistral-medium-latest"]
+        try:
+            r = requests.get("https://api.mistral.ai/v1/models", headers=head, timeout=30)
+            have = {m["id"] for m in r.json().get("data", [])}
+            wanted = [m for m in wanted if m in have] or wanted
+        except Exception as e:
+            print(f"[ai] could not list Mistral models: {e}")
+        _MISTRAL["models"] = wanted
+    last = None
+    for m in _MISTRAL["models"]:
+        for attempt in range(2):
+            try:
+                r = requests.post("https://api.mistral.ai/v1/chat/completions", headers=head, timeout=90,
+                                  json={"model": m, "temperature": 0.7, "max_tokens": max_tokens,
+                                        "response_format": {"type": "json_object"},
+                                        "messages": [{"role": "user", "content": prompt + "\nReply with the JSON only."}]})
+            except requests.exceptions.RequestException as e:
+                last = f"Mistral {m}: {str(e)[:120]}"
+                break
+            if r.status_code == 200:
+                print(f"[ai] Mistral model used: {m}")
+                out = r.json()["choices"][0]["message"]["content"]
+                return out if isinstance(out, str) else "".join(x.get("text", "") for x in out if isinstance(x, dict))
+            last = f"Mistral {m} HTTP {r.status_code}: {r.text[:120]}"
+            if r.status_code != 429 or attempt:
+                break
+            time.sleep(6)  # the free plan allows only a few requests at once
+        print(f"[ai] {last}")
+    raise RuntimeError(last)
 
 
 def _groq_models():
@@ -207,7 +254,7 @@ def _groq_models():
                          headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"}, timeout=30)
         found = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
         # only big general chat models (the list also has speech, guard and tiny models)
-        good = ("gpt-oss-120b", "llama-3.3-70b", "kimi-k2", "qwen3", "llama-4-maverick", "deepseek", "gpt-oss-20b")
+        good = ("gpt-oss-120b", "llama-3.3-70b", "kimi-k2", "qwen3", "llama-4-maverick", "deepseek")  # no 20b: weak scripts
         found = [m for m in found if any(k in m.lower() for k in good) and not any(w in m.lower() for w in SKIP_WORDS)]
         found.sort(key=lambda m: next(i for i, k in enumerate(good) if k in m.lower()))
         wanted += found
@@ -231,10 +278,10 @@ def _groq_fix(text, max_tokens):
     return None
 
 
-def _groq(prompt):
+def _groq(prompt, max_tokens=6000):
     last = None
     for m in _groq_models():
-        strict, max_tokens, fixes = True, 6000, 0
+        strict, fixes = True, 0
         while True:
             body = {"model": m, "temperature": 0.7, "max_tokens": max_tokens,
                     "messages": [{"role": "user", "content": prompt + ("" if strict else "\nReply with the JSON only.")}]}
@@ -320,10 +367,14 @@ def _cloudflare_text(prompt):
     return out or ""
 
 
-def _writers():
-    """The big writers in order: Gemini -> Groq -> Cloudflare (GitHub Models was retired on 2026-07-30)."""
-    return [e for e, ok in ((_gemini, config.GEMINI_API_KEY), (_groq, config.GROQ_API_KEY),
-                            (_cloudflare_text, os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN"))) if ok]
+def _writers(job="write"):
+    """The big writers in order (GitHub Models was retired on 2026-07-30). New posts: Gemini first. Rewriting: Mistral
+    first, Gemini's small daily quota is for new posts. Scoring: Groq first, so nobody marks their own script."""
+    on = {_gemini: config.GEMINI_API_KEY, _mistral: os.getenv("MISTRAL_API_KEY", "").strip(), _groq: config.GROQ_API_KEY,
+          _cloudflare_text: os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN")}
+    order = {"write": (_gemini, _mistral, _groq, _cloudflare_text), "rewrite": (_mistral, _gemini, _groq, _cloudflare_text),
+             "score": (_groq, _mistral, _gemini, _cloudflare_text)}[job]
+    return [e for e in order if on[e]]
 
 
 def write_posts(candidates, already_posted, n, performance="", special=""):
@@ -547,16 +598,52 @@ def same_story(headline, recent):
     return recent[n - 1] if 1 <= n <= len(recent) else ""
 
 
-def _ask(prompt):
-    """One JSON answer from the big writers (Gemini -> Groq -> Cloudflare), or None when all are busy."""
-    engines = _writers()
-    for engine in engines:
-        try:
-            data = _parse_json(engine(prompt))
-            return data[0] if isinstance(data, list) and data else data
+def _ask(prompt, job="rewrite"):
+    """One JSON answer from the big writers (see _writers), or None when all are busy."""
+    for engine in _writers(job):
+        try:  # a score is short: asking Groq for less room keeps it inside its per-minute limit
+            data = _parse_json(engine(prompt, 2500) if job == "score" and engine in (_groq, _mistral) else engine(prompt))
+            data = data[0] if isinstance(data, list) and data else data
+            if isinstance(data, dict):
+                return data
         except Exception as e:
             print(f"[editor] {engine.__name__} error: {str(e)[:150]}")
     return None
+
+
+def _first_sentence(text):
+    return re.split(r"(?<=[.!?])\s+", str(text).strip(), maxsplit=1)[0]
+
+
+def _swap_hook(post, hook):
+    """Another opening sentence for the script; the scene list must keep the exact words of the narration."""
+    old, scenes = _first_sentence(post["voiceover"]), post.get("scenes") or []
+    if not hook or hook == old or (scenes and str(scenes[0].get("line", "")).strip() != old):
+        return post
+    new = dict(post, voiceover=hook + post["voiceover"].strip()[len(old):])
+    if scenes:
+        new["scenes"] = [dict(scenes[0], line=hook)] + scenes[1:]
+    return new
+
+
+def _best_hook(post, hooks, facts):
+    """Three openings are written for every rewritten script; the editor picks the one that stops a scroller."""
+    first = _first_sentence(post["voiceover"])
+    hooks = [first] + [h for h in (str(h).strip() for h in hooks if isinstance(h, str)) if h != first
+                       and 3 <= len(h.split()) <= 12 and h[-1:] in ".!?"][:3]
+    if len(hooks) < 2:
+        return post
+    data = _ask("You are the strict editor of a viral US news page. These are openings for the same 15-second Reel:\n"
+                + "\n".join(f"{i}. {h}" for i, h in enumerate(hooks, 1))
+                + f"\n\nThe rest of the script: {post['voiceover'].strip()[len(first):]}\n\nFACTS (the only true information):\n{facts}\n\n"
+                "Pick the ONE that best stops a scroller within 2 seconds (famous name, big number, clash), says nothing the "
+                'FACTS do not say, and leads into the rest. Reply JSON only: {"best": number}', "score")
+    try:
+        pick = hooks[int(data["best"]) - 1] if 1 <= int(data["best"]) <= len(hooks) else first
+    except (TypeError, ValueError, KeyError):
+        return post
+    print(f"[editor] best of {len(hooks)} openings: {pick}")
+    return _swap_hook(post, pick)
 
 
 _QUOTED = re.compile(r'["\u201c][^"\u201c\u201d]*["\u201d]|(?<!\w)[\'\u2018][^\'\u2018\u2019]{3,}[\'\u2019](?!\w)')
@@ -596,7 +683,7 @@ def _review(post, facts, reel=True, long=False):
               "goal'): never more than 4 then.\n"
               'Reply JSON only: {"hook": n, "clarity": n, "sense": n, "facts": n, '
               '"problems": "exactly what is weak, in one or two sentences"}')
-    data = _ask(prompt)
+    data = _ask(prompt, "score")
     if not isinstance(data, dict):
         return None, ""
     try:  # photo posts: only the facts count (the narration is not used)
@@ -614,12 +701,31 @@ def _review(post, facts, reel=True, long=False):
 
 
 def edit_reel(post, facts, reel=True, long=False):
-    """A strict AI editor scores the post (Reels: hook, clarity, sense, facts; photos: facts) and has it rewritten
-    once when it is weak or not accurate. long = a 25-30 second life-story Reel (60-72 words). Returns (score
+    """A strict AI editor scores the post (Reels: hook, clarity, sense, facts; photos: facts) and has it rewritten,
+    up to twice, when it is weak or not accurate. long = a 25-30 second life-story Reel (60-72 words). Returns (score
     0-10, post); score None means no editor was available, so the post is used as it is."""
     score, problems = _review(post, facts, reel, long)
-    if score is None or score >= 8:
-        return score, post
+    for _ in range(2):
+        if score is None or score >= 8:
+            break
+        new = _rewrite(post, problems, facts, long)
+        if new is None:
+            break
+        if reel:
+            hooks = new.pop("_hooks", [])
+            new = _best_hook(new, hooks, facts)
+        new.pop("_hooks", None)
+        print(f"[editor] rewritten: {new['headline']} | {new['voiceover']}")
+        score2, problems2 = _review(new, facts, reel, long)
+        if score2 is None:
+            return score, new
+        if score2 >= score:
+            score, post, problems = score2, new, problems2
+    return score, post
+
+
+def _rewrite(post, problems, facts, long=False):
+    """The script written again so it fixes the editor's problems, or None when no writer answered."""
     keys = ("headline", "voiceover", "scenes", "first_comment", "caption")
     old = json.dumps({k: post.get(k) for k in keys}, ensure_ascii=False)
     prompt = (f"You write Reels for a viral US news page (like Pubity or Pop Base). The editor rejected this "
@@ -649,12 +755,14 @@ def edit_reel(post, facts, reel=True, long=False):
               "reviewer tried it').\n"
               "- Use ONLY the FACTS, with the same strength: 'offers buyouts' is not 'fires', 'plans' is not "
               "'launches', claims stay claims, 'could' is not 'will'. Facebook-safe wording.\n"
-              'Reply JSON only with the keys "headline", "voiceover", "scenes", "first_comment", "caption".')
+              'Reply JSON only with the keys "headline", "voiceover", "scenes", "first_comment", "caption", and "hooks": 3 '
+              "other opening sentences for the voiceover (max 8 words each, each a different true angle: the number, "
+              "the clash, the surprise).")
     data = _ask(prompt)
     if not isinstance(data, dict) or not str(data.get("voiceover", "")).strip() or not str(data.get("headline", "")).strip():
         print("[editor] rewrite failed -> keeping the first version")
-        return score, post
-    new = dict(post)
+        return None
+    new = dict(post, _hooks=data["hooks"] if isinstance(data.get("hooks"), list) else [])
     new["headline"], new["voiceover"] = str(data["headline"]).strip(), str(data["voiceover"]).strip()
     scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict) and str(s.get("line", "")).strip()]
     new["scenes"] = scenes if len(scenes) >= 2 else []
@@ -662,8 +770,4 @@ def edit_reel(post, facts, reel=True, long=False):
         new["first_comment"] = str(data["first_comment"]).strip()
     if len(str(data.get("caption", "")).split()) >= 40:  # same clean-up as a freshly written post
         new["caption"] = BAIT.sub("", str(data["caption"]).replace("*", "")).strip()
-    print(f"[editor] rewritten: {new['headline']} | {new['voiceover']}")
-    score2, _ = _review(new, facts, reel)
-    if score2 is None or score2 >= score:
-        return (score2 if score2 is not None else score), new
-    return score, post
+    return new

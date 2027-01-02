@@ -443,6 +443,10 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   is really shown; baked-in black bars are cropped; the least-shown scene is reused first. The page never says 'I tried'
   (`ai.own_voice`, hard skip). Scripts under 6/10 (`MIN_SCRIPT`) make the bot look for another story; a weak one goes out
   only when every other source is used up (never an empty slot).
+- **2027-01-02 (owner: stronger scripts):** Mistral (free plan, secret `MISTRAL_API_KEY`) rewrites scripts and backs up
+  Gemini; Groq scores them, so no AI marks its own text. A weak script is rewritten up to twice, the editor picks the best
+  of four openings, one slow Gemini answer only switches to its light model, gpt-oss-20b no longer writes, and a script under
+  6/10 (`MIN_SCRIPT`) is never posted: that slot stays empty.
 - **2027-01-02 (owner: same images repeated)** Live Reels had 2-3 pictures shown 5-7 times. Now: all of Wikimedia Commons is
   searched for what a line names, up to 6 realistic AI scenes fill gaps (never for a real product; the caption says so), a
   picture or clip is never shown twice (look-alikes count too), brand backdrops are never scenes, and a story with fewer
