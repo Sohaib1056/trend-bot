@@ -68,6 +68,7 @@ them can be told with real detail, so prefer them when they are as big as the ot
 RULES:
 - The page is a news page: it never tried, tested, drove, bought, visited or asked anything itself. When a report says "I tried it", name who did ("A reviewer tried it", "A CNET reporter rode in one"); never write I, my or we as the page's own voice, in any field.
 - Use ONLY facts stated in the headlines/snippets/reports above. Never invent numbers, quotes, scores or claims. If unsure, keep it general.
+- If the reports describe something that happened years ago (history or background facts), write it in the past tense with its year (e.g. 'bought Twitter for $44B in 2022'). Never use 'just', 'now', 'breaking' or 'new' for it: the 12-09 post 'Elon Musk just purchased Twitter for $44B' looked like fresh news.
 - The headline must say EXACTLY what the reports say, with the same strength - dramatic wording, never a different fact: 'offers buyouts to 60,000' is NOT 'fires 60,000'; 'plans' or 'wants' is NOT 'launches'; 'reportedly' or 'claims' must stay in; a rumour is never 'confirmed'; 'could' is never 'will'.
 - If two snippets disagree (e.g. different rankings or numbers), leave that detail out.
 - SKIP: deaths, tragedies, disasters with victims, crime/violence, shootings, war, medical claims, adult content, gambling. {politics}
