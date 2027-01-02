@@ -287,6 +287,7 @@ def fresh_person_photo(name, headline):
             title, ii = p.get("title", ""), (p.get("imageinfo") or [{}])[0]
             lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
             if (last in title.lower() and title.lower().endswith((".jpg", ".jpeg")) and not COMMONS_SKIP.search(title)
+                    and not NOT_THE_PERSON.search(title)
                     and min(ii.get("width", 0), ii.get("height", 0)) >= 900
                     and lic.lower().startswith(FREE_LICENSE) and "non-free" not in lic.lower()):
                 artist = re.sub(r"<[^>]+>", "", ii.get("extmetadata", {}).get("Artist", {}).get("value", "")).strip()[:40]
@@ -546,7 +547,8 @@ def openverse_person(name, headline, want=1, skip=(), skip_recent=False):
         return []
     last = name.split()[-1].lower()
     good = [x for x in results if last in (x.get("title", "") + " " + " ".join(t.get("name", "") for t in x.get("tags") or [])).lower()
-            and min(x.get("width") or 0, x.get("height") or 0) >= 600 and x.get("url") not in skip]
+            and min(x.get("width") or 0, x.get("height") or 0) >= 600 and x.get("url") not in skip
+            and not NOT_THE_PERSON.search(x.get("title") or "")]
     good.sort(key=lambda x: (x.get("source") == "wikimedia", (x.get("width") or 0) > (x.get("height") or 0)))
     good = fresh_first(good, lambda x: x.get("url") or "", headline)  # pictures not shown lately first
     if skip_recent:
@@ -579,6 +581,9 @@ def openverse_person(name, headline, want=1, skip=(), skip_recent=False):
     return out
 
 
+# a 'photo of Elon Musk' that is really a book or a wall painting of him (live 2027-01-01: a quotes book opened two Reels)
+NOT_THE_PERSON = re.compile(r"#|\b(quotes?|books?|cover|magazine|painting|mural|graffiti|wax|statue|sculpture|cartoon|"
+                            r"caricature|drawing|sketch|toy|doll|figurine|cosplay|costume|mask|sticker|t-?shirt|mug)\b", re.I)
 COMMONS_SKIP = re.compile(r"logo|map|flag|diagram|chart|icon|seal|coat.of.arms|screenshot|signature|poster|banner|svg", re.I)
 
 
@@ -1084,6 +1089,7 @@ def make_poster(post, path, photo=None, template=None):
     if photo is None:
         print("[poster] no background image (add CF_ACCOUNT_ID + CF_API_TOKEN or PIXABAY_API_KEY) -> brand backdrop")
         photo = _brand_backdrop(post)
+        photo.info["backdrop"] = True  # brand colours with a big word: no scene for a Reel
     post["_photo"] = photo  # reused by the Reel
     name = template or DEFAULT_TEMPLATE
     if name not in PHOTO_TEMPLATES:

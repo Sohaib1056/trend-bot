@@ -389,7 +389,9 @@ def _judge_image(img, headline, broll=False, ai=False, story="", thing=""):
                 "relevance: 0-10, does it clearly show the real product, vehicle, machine, place, person or event that the "
                 "story or this line is about? 8-10 = shows it clearly. Give 0-3 when a viewer would wonder what it has to "
                 "do with the story, when it shows a different product or person, when it is mainly words, a logo, a title "
-                "card or abstract graphics, or when it is only sky, clouds or empty scenery.\n")
+                "card or abstract graphics, when it is a cartoon, drawing, animation or green screen, or when it is only sky, "
+                "water, clouds or empty scenery. Give at most 4 to a stock model who just poses, thinks or looks at a "
+                "phone.\n")
     elif broll:
         task = (f'A frame of stock video footage that a viral news page may use as B-roll in a Reel about: "{headline}".\n'
                 "Stock footage never shows the real people or the exact event; judge it like a video editor.\n"
@@ -407,7 +409,8 @@ def _judge_image(img, headline, broll=False, ai=False, story="", thing=""):
     prompt = (task +
               "quality: 0-10, is it sharp, well lit, professional and eye-catching (not blurry, dull, amateur or cluttered)?\n"
               "face_y: vertical position of the centre of the main person's face, from 0.0 (top edge of the photo) "
-              "to 1.0 (bottom edge), or -1 if no face is clearly visible.\n"
+              "to 1.0 (bottom edge), or -1 if no face is clearly visible. Only a real living person in front of the camera "
+              "counts: -1 for a book cover, poster, phone screen, drawing, statue, wax figure, mask or silhouette.\n"
               "emotion: 0-10, how strong and readable the main person's facial expression is (surprise, anger, big "
               "smile, intense stare = high; neutral, eyes closed, face tiny or turned away = low; 0 if no face).\n"
               'Reply JSON only: {"relevance": n, "quality": n, "face_y": n, "emotion": n, "why": "few words"}')

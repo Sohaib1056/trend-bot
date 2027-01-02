@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 from . import config, kinetic
 from .growth import FOLLOW_PROMISE
-from .poster import (COMMONS_SKIP, FREE_LICENSE, MARKER, INK, PAD, PINK, ORANGE, YELLOW, WHITE, WIKI_UA,
+from .poster import (COMMONS_SKIP, NOT_THE_PERSON, FREE_LICENSE, MARKER, INK, PAD, PINK, ORANGE, YELLOW, WHITE, WIKI_UA,
                      BROWSER_UA, _cloudflare_image, _cover, _download, _enhance, _fit, _font, _hgradient, _logo,
                      _wm_thumb, openverse_person, fresh_first, is_recent, nasa_photos, note_used,
                      _paste_rounded, _tokens, _vfade)
@@ -76,10 +76,19 @@ def _with_alpha(layer, a):
 _STORY = {"text": "", "things": ()}  # what this Reel is about: every scene is judged against the story, not only its own line
 
 
-def _judge(im, line, thing=""):
+def _green_screen(im):
+    """A cut-out clip on flat studio green (live 2027-01-01: a cartoon man on green in the Neuralink Reel)."""
+    px = im.convert("RGB").resize((48, 48)).tobytes()
+    flat = sum(px[i + 1] > 90 and px[i + 1] > px[i] * 1.8 and px[i + 1] > px[i + 2] * 1.8 for i in range(0, len(px), 3))
+    return flat > 48 * 48 * 0.35
+
+
+def _judge(im, line, thing="", ai=False):
     """The judge's score for one scene of this Reel (see ai.judge_image)."""
     from .ai import judge_image
-    return judge_image(im, line, broll=True, story=_STORY["text"] or line, thing=thing)
+    if _green_screen(im):
+        return 0.0, 0.0, None
+    return judge_image(im, line, broll=True, ai=ai, story=_STORY["text"] or line, thing=thing)
 
 
 def _clip_frame(path, start, width=540):
@@ -342,7 +351,8 @@ def _person_photos(post, want=3, used=()):
         if len(out) >= want or judged >= 5:
             break
         title, ii = p.get("title", ""), (p.get("imageinfo") or [{}])[0]
-        if last not in title.lower() or not title.lower().endswith((".jpg", ".jpeg")) or COMMONS_SKIP.search(title):
+        if (last not in title.lower() or not title.lower().endswith((".jpg", ".jpeg")) or COMMONS_SKIP.search(title)
+                or NOT_THE_PERSON.search(title)):
             continue
         if _base_file(title) in used:  # a crop of a photo already in the Reel
             continue
@@ -402,7 +412,7 @@ def _real_photo(query, line, seen):
             if score is None:  # 12-07: with every judge busy a random Flickr portrait went into an Elon Reel
                 print(f"[reel] no judge free -> not using an unchecked Openverse photo for '{query}'")
                 return None
-            if score[0] < 6 or score[1] < 7:  # professional-looking only
+            if score[0] < 7 or score[1] < 6:  # the backup judge gives most good photos a 6: on-topic counts more
                 print(f"[reel] photo for '{query}' rejected by the judge")
                 continue
             lic = x.get("license", "")
@@ -413,6 +423,92 @@ def _real_photo(query, line, seen):
         except Exception as e:
             print(f"[reel] photo for '{query}' failed: {e}")
     return None
+
+
+_COMMONS = {}  # search words -> free Commons photos found
+
+
+def _commons_scene(query, line, seen, tries=3):
+    """A free photo of what a line names from all of Wikimedia Commons, not only from one Wikipedia article.
+    Returns (img, credit) or None."""
+    if query not in _COMMONS:
+        items = []
+        try:
+            r = requests.get("https://commons.wikimedia.org/w/api.php", headers=WIKI_UA, timeout=25, params={
+                "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+                "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 30,
+                "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": PHOTO_W})
+            for p in sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+                name, ii = p.get("title", ""), (p.get("imageinfo") or [{}])[0]
+                meta = ii.get("extmetadata", {})
+                lic = meta.get("LicenseShortName", {}).get("value", "")
+                if (not name.lower().endswith((".jpg", ".jpeg")) or COMMONS_SKIP.search(name) or NOT_A_SCENE.search(name)
+                        or NOT_THE_PERSON.search(name) or min(ii.get("width", 0), ii.get("height", 0)) < 900
+                        or not lic.lower().startswith(FREE_LICENSE) or "non-free" in lic.lower()):
+                    continue
+                artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
+                items.append((name, ii.get("thumburl") or ii["url"], f"{artist or 'Wikimedia Commons'}, {lic}, via Wikimedia Commons"))
+        except Exception as e:
+            print(f"[reel] Commons search for '{query}' failed: {str(e)[:120]}")
+        _COMMONS[query] = items
+    for name, url, credit in fresh_first(_COMMONS[query], lambda x: x[0], line):
+        if tries <= 0:
+            break
+        if url in seen or _base_file(name) in seen:
+            continue
+        if _STORY["things"] and not any(_core(t) and _core(t) <= _words_of(name) for t in _STORY["things"]):
+            continue
+        seen.update((url, _base_file(name)))
+        tries -= 1
+        try:
+            im = _download(url, WIKI_UA, attempts=2)
+            score = _judge(im, line)
+            if score is None or score[0] < 7 or score[1] < 6:
+                print(f"[reel] Commons photo {name[5:55]} rejected by the judge")
+                continue
+            print(f"[reel] Commons photo for '{query}': {name[5:65]}")
+            note_used(name)
+            return im, credit
+        except Exception as e:
+            print(f"[reel] Commons photo {name[5:45]} failed: {str(e)[:100]}")
+    return None
+
+
+MIN_PICTURES = 4  # fewer than this is the same picture over and over: post the story as a photo instead
+
+
+class TooFewPictures(RuntimeError):
+    pass
+
+
+AI_SCENES = 5  # at most this many AI-made scenes in a Reel (about 107 of the 10,000 free daily neurons each)
+AI_CREDIT = "some scenes are AI-made illustrations"
+
+
+def _ai_scene(what, line, seed):
+    """A realistic AI picture of what a line describes, only when no real one was found (owner, 2027-01-01: AI pictures
+    must look real; 01-02: no repeated pictures). Never a real person; the caption says that it is AI-made."""
+    im = _cloudflare_image(f"{what}. The moment: {line}", seed, size=(768, 1344))
+    if im is None:
+        return None
+    score = _judge(im, line, ai=True)
+    if score is None or score[0] < 6 or score[1] < 7:
+        print(f"[reel] AI picture for '{line[:40]}' rejected by the judge")
+        return None
+    print(f"[reel] AI picture for: {line[:60]}")
+    return im
+
+
+def _reframe(im, n):
+    """Another framing of a picture that was already shown: n = 1, 2... So a second look is a new shot, not a repeat."""
+    w, h = im.size
+    if w > h * 1.15:  # wide photo: the screen showed only one slice of it
+        box = (0, 0, int(w * .5), h) if n % 2 else (int(w * .5), 0, w, h)
+    else:
+        box = (int(w * .15), 0, int(w * .85), int(h * .7)) if n % 2 else (int(w * .15), int(h * .25), int(w * .85), int(h * .95))
+    out = im.crop(box)
+    out.info["src"] = im.info.get("src") or id(im)
+    return out
 
 
 # article pictures that are not scenes: statistics, documents, maps
@@ -647,7 +743,7 @@ def _people(post, photo, want):
     return people
 
 
-SEARCH_SECS = 150  # at most this long looking for the Reel's pictures (then reuse what was found)
+SEARCH_SECS = 240  # at most this long looking for the Reel's pictures (then reuse what was found)
 MIN_SCENE, MAX_SCENE = 1.0, 2.2  # seconds: a new picture at least every ~2s (owner: more scenes)
 REEL_LEN = 15.0  # Reels run 15 seconds...
 MAX_LEN = 17.0   # ...or up to 17 when the full story needs it (owner's rule)
@@ -677,7 +773,8 @@ def _planned_scenes(post, photo, words, duration):
         n = int(n)
         segs += [[s, a + (b - a) * j / n, a + (b - a) * (j + 1) / n, j] for j in range(n)]
     people = _people(post, photo, want=1)  # the opening face (+ one spare, only if nothing else can be found)
-    others = [im for im in post.get("_extras", []) if im is not photo] + ([] if post.get("_person") else [photo])
+    backdrop = bool(photo.info.get("backdrop"))  # live 01-02: 'ROSE' on brand colours came back 7 times in one Reel
+    others = [im for im in post.get("_extras", []) if im is not photo] + ([] if post.get("_person") or backdrop else [photo])
     main = (post.get("wiki_title") or "").strip()
     skip = main.split()[-1].lower() if main and post.get("_person") else ""  # the face is shown once, at the start
     wikis = list(dict.fromkeys(str(s.get("wiki") or "").strip() for s in plan if str(s.get("wiki") or "").strip()))
@@ -693,10 +790,12 @@ def _planned_scenes(post, photo, words, duration):
     # 12-14: a story with no real pictures (a cat on a Cybercab) made the run judge 150+ photos for 15 minutes and
     # used up the free judge quota; after SEARCH_SECS the remaining scenes reuse the scenes already found
     deadline = time.monotonic() + SEARCH_SECS
+    originals = {}  # picture -> its full version, for another framing later
     shown = collections.Counter()  # fallback photos taken from each article
-    def key(item):  # clips by file, photos (and faces) by object
+    ai_made = 0
+    def key(item):  # clips by file, photos (and faces) by object; another framing counts as the same picture
         first = item[0] if isinstance(item, tuple) else item
-        return first if isinstance(first, str) else id(first)
+        return first if isinstance(first, str) else first.info.get("src") or id(first)
 
     def new_photo(get):
         got = get()
@@ -718,6 +817,9 @@ def _planned_scenes(post, photo, words, duration):
         tries = []
         if wiki and wiki.lower() != main.lower():  # a real photo of exactly what the line names
             tries.append(("photo", lambda: new_photo(lambda: _wiki_photos(wiki, line, seen, skip))))
+            if q:
+                tries.append(("photo", lambda: new_photo(lambda: _commons_scene(q, line, seen))))
+            tries.append(("photo", lambda: new_photo(lambda: _commons_scene(wiki, line, seen))))
             shown[wiki] += 1
         if query:  # real footage of the action
             tries.append(("video", lambda: new_clip(query, lambda: _pixabay_videos(
@@ -726,11 +828,13 @@ def _planned_scenes(post, photo, words, duration):
             tries.append(("photo", lambda: new_photo(lambda: _nasa_scene(q, line, seen))))
         if q:  # a real photo (Openverse) of the thing the line names
             tries.append(("photo", lambda: new_photo(lambda: _real_photo(q, line, seen))))
+            if not (wiki and wiki.lower() != main.lower()):
+                tries.append(("photo", lambda: new_photo(lambda: _commons_scene(q, line, seen))))
         # the story's own product: its real photos, before a stock clip of some other car or rocket
         own = [w for w in subjects if w.lower() != wiki.lower()]
         if own:
             w = min(own, key=lambda w: shown[w])
-            tries.insert(1 if _is_star_thing(wiki) else 0, ("photo", lambda: new_photo(lambda: _wiki_photos(w, line, seen, skip))))
+            tries.insert(3 if _is_star_thing(wiki) else 0, ("photo", lambda: new_photo(lambda: _wiki_photos(w, line, seen, skip))))
             shown[w] += 1
         # owner, 11-11: moving footage like a professional Reel, not a slideshow of photos: a clip that fits the
         # line (the judge checks it) comes first, a photo only when there is none. 12-03: but when the line names
@@ -760,23 +864,53 @@ def _planned_scenes(post, photo, words, duration):
                     kind = "photo"
                     shown[w] += 1
                     break
+        # a made-up picture of a real product would be wrong: those stories show the real one from another side instead
+        if kind is None and not subjects and ai_made < AI_SCENES and time.monotonic() < deadline + 60:
+            item = _ai_scene(q or str(post.get("image_prompt") or line), line, abs(hash(post["key"])) % 100000 + 17 * (k + 1))
+            if item is not None:
+                kind = "photo"
+                ai_made += 1
+        seen_before = False
         if kind is None:  # 12-03: no generic 'story' stock clips any more (rooftops, deserts, strangers): show a
             # scene of this Reel that fitted its line again, never right after itself and never the face
             # the scene shown least so far, so one picture never carries the whole Reel (973: the same face 9 times)
             times = collections.Counter(key(x[1]) for x in out)
             fresh = [("photo", im) for im in others if not times[key(im)]] + [("face", p) for p in people[1:] if not times[key(p)]]
-            again = [x for x in out[1:] if x[0] != "face" and key(x[1]) != key(out[-1][1])]
+            again = [x for x in out if x[0] != "face" and key(x[1]) != key(out[-1][1])]
             if fresh and (not again or min(times[key(x[1])] for x in again) > 1):
                 kind, item = fresh[0]
             elif again:
                 kind, item = min(again, key=lambda x: times[key(x[1])])[:2]
+                seen_before = True
         if kind is None:  # nothing found at all: take turns with every picture there is
-            have = [("photo", im) for im in others] + [("face", p) for p in people] or [("photo", photo)]
+            have = [x[:2] for x in out if not (backdrop and key(x[1]) == key(photo))] if backdrop else []
+            have += [("photo", im) for im in others] + [("face", p) for p in people]
+            have = have or [("photo", photo)]
             kind, item = min(have, key=lambda x: (bool(out) and key(x[1]) == key(out[-1][1]), times[key(x[1])]))
+            seen_before = times[key(item)] > 0
+        frames = int(round((b - a) * FPS))
+        if seen_before:  # owner, 01-02: 'same same images': hold the scene a little longer, or show it from another side
+            n = times[key(item)]
+            if n >= 2 and out[-1][2] + frames <= 3.6 * FPS:
+                out[-1][2] += frames
+                print(f"[reel] {a:4.1f}-{b:4.1f}s the scene before stays on (no new picture)")
+                continue
+            if kind == "photo":
+                item = _reframe(originals.get(key(item), item), n)
+            elif kind == "video" and len(item) == 2 and item[1] >= 5 + 3 * n:
+                item = (item[0], item[1], 1.0 + 3 * n)  # a later part of the clip
+        elif kind == "photo":
+            originals[key(item)] = item
         if kind != "face":
             used.add(key(item))
-        out.append([kind, item, int(round((b - a) * FPS))])
+        out.append([kind, item, frames])
         print(f"[reel] {a:4.1f}-{b:4.1f}s {kind:5} for: {line[:60]}")
+    if ai_made:
+        credits.append(AI_CREDIT)
+    shots = collections.Counter(key(x[1]) for x in out)
+    print(f"[reel] {len(out)} scenes, {len(shots)} different pictures, {ai_made} AI-made, the most shown one {max(shots.values())}x")
+    if len(shots) < MIN_PICTURES:
+        raise TooFewPictures(f"only {len(shots)} different pictures for this story")
     if credits:  # real photos used need attribution in the caption
         post["_reel_credits"] = list(dict.fromkeys((post.get("_reel_credits") or []) + credits))
     if people and out[0][0] != "face":  # a Reel about a famous person always opens on their face
