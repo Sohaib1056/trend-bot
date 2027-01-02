@@ -602,7 +602,7 @@ def _wiki_photos(title, line, seen, skip="", tries=3):
             # a photo whose file name names the story's own product ('Tesla Cybercab Rear.jpg') IS that product: only
             # its quality counts (973: seven real Cybercab photos were thrown out as 'car not cybercab')
             sure = title in _STORY["things"] and _core(title) and _core(title) <= _words_of(name)
-            if score is not None and (score[1] < 6 if sure else score[0] < 5 or score[1] < 7):
+            if score is not None and (score[1] < 6 if sure else score[0] < 7 or score[1] < 7):  # 984: a groom (6) in a New Year story
                 print(f"[reel] Wikipedia photo {name[5:55]} rejected by the judge")
                 continue
             print(f"[reel] real photo from '{title}': {name[5:65]}" + (" (shown lately)" if is_recent(name) else ""))
