@@ -444,9 +444,9 @@ then shift every slot back -1 h (`1,3,4,19,21,22,23`, photos `4,23`, star `19,21
   (`ai.own_voice`, hard skip). Scripts under 6/10 (`MIN_SCRIPT`) make the bot look for another story; a weak one goes out
   only when every other source is used up (never an empty slot).
 - **2027-01-02 (owner: same images repeated)** Live Reels had 2-3 pictures shown 5-7 times. Now: all of Wikimedia Commons is
-  searched for what a line names, up to 5 realistic AI scenes fill gaps (never for a real product; the caption says so), a
-  picture comes back only in another framing, brand backdrops are never scenes, and under 4 different pictures the story
-  goes out as a photo (`MIN_PICTURES`). Book covers, murals etc. no longer pass as the person; green-screen cartoons are out.
+  searched for what a line names, up to 6 realistic AI scenes fill gaps (never for a real product; the caption says so), a
+  picture or clip is never shown twice (look-alikes count too), brand backdrops are never scenes, and a story with fewer
+  than 5 different pictures goes out as a photo (`MIN_PICTURES`, owner). New photos of the person are judged as portraits. Book covers, murals etc. no longer pass as the person; green-screen cartoons are out.
 - **2027-01-01 Realistic AI pictures**: FLUX.2 klein-4b (~107 neurons, right shape) with FLUX.1 schnell as backup, a plain
   news-photo prompt (`poster._photo_prompt`), and the judge rejects pictures that look AI-made (quality < 7).
 

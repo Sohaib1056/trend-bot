@@ -365,7 +365,7 @@ def _person_photos(post, want=3, used=()):
         try:
             im = _download(ii.get("thumburl") or ii["url"], WIKI_UA)
             judged += 1
-            score = judge_image(im, post["headline"].replace("*", ""))
+            score = judge_image(im, f"News about {name}")
             if score is not None and (score[0] < 6 or score[1] < 6):
                 print(f"[reel] photo {title[:50]} rejected by the judge")
                 continue
@@ -474,14 +474,16 @@ def _commons_scene(query, line, seen, tries=3):
     return None
 
 
-MIN_PICTURES = 4  # fewer than this is the same picture over and over: post the story as a photo instead
+MIN_PICTURES = 5  # owner, 2027-01-02: every Reel shows at least 5 different pictures or clips and never one twice;
+# a story without that many goes out as a photo
+MAX_HOLD = 3.7  # a picture stays at most this many seconds
 
 
 class TooFewPictures(RuntimeError):
     pass
 
 
-AI_SCENES = 5  # at most this many AI-made scenes in a Reel (about 107 of the 10,000 free daily neurons each)
+AI_SCENES = 6  # at most this many AI-made scenes in a Reel (about 107 of the 10,000 free daily neurons each)
 AI_CREDIT = "some scenes are AI-made illustrations"
 
 
@@ -499,16 +501,17 @@ def _ai_scene(what, line, seed):
     return im
 
 
-def _reframe(im, n):
-    """Another framing of a picture that was already shown: n = 1, 2... So a second look is a new shot, not a repeat."""
-    w, h = im.size
-    if w > h * 1.15:  # wide photo: the screen showed only one slice of it
-        box = (0, 0, int(w * .5), h) if n % 2 else (int(w * .5), 0, w, h)
-    else:
-        box = (int(w * .15), 0, int(w * .85), int(h * .7)) if n % 2 else (int(w * .15), int(h * .25), int(w * .85), int(h * .95))
-    out = im.crop(box)
-    out.info["src"] = im.info.get("src") or id(im)
-    return out
+def _print_of(im):
+    """A tiny fingerprint of a picture: (brightness pattern, colours)."""
+    g = im.convert("L").resize((9, 8)).tobytes()
+    return [g[y * 9 + x] > g[y * 9 + x + 1] for y in range(8) for x in range(8)], im.convert("RGB").resize((6, 6)).tobytes()
+
+
+def _same_look(a, b):
+    """The same shot in another crop or size, or two photos nobody could tell apart at a glance."""
+    bits = sum(x != y for x, y in zip(a[0], b[0]))
+    color = sum(abs(x - y) for x, y in zip(a[1], b[1])) / len(a[1])
+    return (bits <= 10 and color < 40) or color < 9
 
 
 # article pictures that are not scenes: statistics, documents, maps
@@ -790,24 +793,47 @@ def _planned_scenes(post, photo, words, duration):
     # 12-14: a story with no real pictures (a cat on a Cybercab) made the run judge 150+ photos for 15 minutes and
     # used up the free judge quota; after SEARCH_SECS the remaining scenes reuse the scenes already found
     deadline = time.monotonic() + SEARCH_SECS
-    originals = {}  # picture -> its full version, for another framing later
     shown = collections.Counter()  # fallback photos taken from each article
     ai_made = 0
-    def key(item):  # clips by file, photos (and faces) by object; another framing counts as the same picture
+    def key(item):  # clips by file, photos (and faces) by object
         first = item[0] if isinstance(item, tuple) else item
-        return first if isinstance(first, str) else first.info.get("src") or id(first)
+        return first if isinstance(first, str) else id(first)
+
+    prints = [_print_of(people[0][0])] if people else []
+
+    def is_new(im):  # never the same picture twice, also not as another file or crop
+        p = _print_of(im)
+        if any(_same_look(p, q) for q in prints):
+            print("[reel] looks like a picture already in this Reel -> another one")
+            return False
+        prints.append(p)
+        return True
 
     def new_photo(get):
-        got = get()
-        if got and key(got[0]) not in used:
-            credits.append(got[1])
-            return got[0]
+        for _ in range(3):
+            got = get()
+            if not got:
+                return None
+            if key(got[0]) not in used and is_new(got[0]):
+                credits.append(got[1])
+                return got[0]
         return None
 
     def new_clip(cache_key, fetch):
         if cache_key not in clips_cache:
             clips_cache[cache_key] = fetch()
-        return next((c for c in clips_cache[cache_key] if key(c) not in used), None)
+        for c in clips_cache[cache_key]:
+            if key(c) in used:
+                continue
+            im = None if c[0].startswith("http") else _clip_frame(c[0], _clip_start(c[1]) + 0.7)
+            if im is None or is_new(im):
+                return c
+            used.add(key(c))
+        return None
+
+    def ai_scene(what, line, n):
+        im = _ai_scene(what, line, abs(hash(post["key"])) % 100000 + 17 * (n + 1))
+        return im if im is not None and is_new(im) else None
 
     for k, (s, a, b, part) in enumerate(segs):
         query = str(s.get("query") or "").strip()
@@ -847,7 +873,7 @@ def _planned_scenes(post, photo, words, duration):
             kind, item = "face", people[0]
         late = time.monotonic() > deadline
         if late and not kind and out:
-            print(f"[reel] picture search over {SEARCH_SECS}s -> reusing this Reel's scenes")
+            print(f"[reel] picture search over {SEARCH_SECS}s -> only the last checks now")
         for kd, fn in ([] if kind or (late and out) else tries):
             item = fn()
             if item is not None:
@@ -866,56 +892,70 @@ def _planned_scenes(post, photo, words, duration):
                     break
         # a made-up picture of a real product would be wrong: those stories show the real one from another side instead
         if kind is None and not subjects and ai_made < AI_SCENES and time.monotonic() < deadline + 60:
-            item = _ai_scene(q or str(post.get("image_prompt") or line), line, abs(hash(post["key"])) % 100000 + 17 * (k + 1))
+            item = ai_scene(q or str(post.get("image_prompt") or line), line, k)
             if item is not None:
                 kind = "photo"
                 ai_made += 1
-        seen_before = False
-        if kind is None:  # 12-03: no generic 'story' stock clips any more (rooftops, deserts, strangers): show a
-            # scene of this Reel that fitted its line again, never right after itself and never the face
-            # the scene shown least so far, so one picture never carries the whole Reel (973: the same face 9 times)
-            times = collections.Counter(key(x[1]) for x in out)
-            fresh = [("photo", im) for im in others if not times[key(im)]] + [("face", p) for p in people[1:] if not times[key(p)]]
-            again = [x for x in out if x[0] != "face" and key(x[1]) != key(out[-1][1])]
-            if fresh and (not again or min(times[key(x[1])] for x in again) > 1):
-                kind, item = fresh[0]
-            elif again:
-                kind, item = min(again, key=lambda x: times[key(x[1])])[:2]
-                seen_before = True
-        if kind is None:  # nothing found at all: take turns with every picture there is
-            have = [x[:2] for x in out if not (backdrop and key(x[1]) == key(photo))] if backdrop else []
-            have += [("photo", im) for im in others] + [("face", p) for p in people]
-            have = have or [("photo", photo)]
-            kind, item = min(have, key=lambda x: (bool(out) and key(x[1]) == key(out[-1][1]), times[key(x[1])]))
-            seen_before = times[key(item)] > 0
+        if kind is None and others:  # another good picture found for the poster
+            while others and kind is None:
+                im = others.pop(0)
+                if is_new(im):
+                    kind, item = "photo", im
+                    ai_made += bool(im.info.get("ai"))
         frames = int(round((b - a) * FPS))
-        if seen_before:  # owner, 01-02: 'same same images': hold the scene a little longer, or show it from another side
-            n = times[key(item)]
-            if n >= 2 and out[-1][2] + frames <= 3.6 * FPS:
-                out[-1][2] += frames
-                print(f"[reel] {a:4.1f}-{b:4.1f}s the scene before stays on (no new picture)")
-                continue
-            if kind == "photo":
-                item = _reframe(originals.get(key(item), item), n)
-            elif kind == "video" and len(item) == 2 and item[1] >= 5 + 3 * n:
-                item = (item[0], item[1], 1.0 + 3 * n)  # a later part of the clip
-        elif kind == "photo":
-            originals[key(item)] = item
+        if kind is None:  # nothing new: no picture is shown twice, the scenes around it stay on longer
+            out.append([None, None, frames])
+            print(f"[reel] {a:4.1f}-{b:4.1f}s no new picture for: {line[:60]}")
+            continue
         if kind != "face":
             used.add(key(item))
         out.append([kind, item, frames])
         print(f"[reel] {a:4.1f}-{b:4.1f}s {kind:5} for: {line[:60]}")
+    # too few: more pictures of the story's product and its person, then realistic AI scenes
+    need = max(MIN_PICTURES, -(-duration // MAX_HOLD))
+    story = post["headline"].replace("*", "")
+    more = [("video", lambda q=q: new_clip(q, list)) for q, got in clips_cache.items() for _ in got]  # passed, not shown yet
+    more += [("photo", lambda w=w: new_photo(lambda: _wiki_photos(w, story, seen, skip))) for w in subjects + wikis] + [
+        ("photo", lambda w=w: new_photo(lambda: _commons_scene(w, story, seen))) for w in subjects + wikis] + [
+        ("face", lambda p=p: p if is_new(p[0]) else None) for p in people[1:]]
+    angles = ("wide view of", "close-up detail of", "low-angle view of", "view from behind of", "view from above of")
+    base = str(post.get("image_prompt") or post.get("image_query") or story)
+    if not subjects:
+        more += [("ai", lambda n=n, g=g: ai_scene(f"{g} {base}", story, 50 + n)) for n, g in enumerate(angles)]
+    for kd, get in more:
+        gaps = [i for i, x in enumerate(out) if x[0] is None]
+        if len(out) - len(gaps) >= need or time.monotonic() > deadline + 120:
+            break
+        item = get() if kd != "ai" or ai_made < AI_SCENES else None
+        if item is None:
+            continue
+        ai_made += kd == "ai"
+        spot = gaps[len(gaps) // 2] if gaps else None
+        if spot is not None:
+            out[spot][:2] = ["photo" if kd == "ai" else kd, item]
+        else:  # every line has a picture but there are few lines: split the longest scene
+            i = max(range(len(out)), key=lambda i: out[i][2])
+            half = out[i][2] // 2
+            out[i][2] -= half
+            out.insert(i + 1, ["photo" if kd == "ai" else kd, item, half])
+    total = sum(x[2] for x in out)
+    kept = [x for x in out if x[0] is not None]
+    for i, x in enumerate(out):  # a line without a picture: the scene before it stays on, or the next one starts early
+        if x[0] is None and kept:
+            near = next((y for y in reversed(out[:i]) if y[0] is not None), None) or next(y for y in out[i:] if y[0] is not None)
+            near[2] += x[2]
+    if kept and max(x[2] for x in kept) > MAX_HOLD * FPS:  # one picture would stand too long: share the time evenly
+        for i, x in enumerate(kept):
+            x[2] = total * (i + 1) // len(kept) - total * i // len(kept)
+    out = kept
     if ai_made:
         credits.append(AI_CREDIT)
     shots = collections.Counter(key(x[1]) for x in out)
-    print(f"[reel] {len(out)} scenes, {len(shots)} different pictures, {ai_made} AI-made, the most shown one {max(shots.values())}x")
-    if len(shots) < MIN_PICTURES:
+    print(f"[reel] {len(out)} scenes, {len(shots)} different pictures, {ai_made} AI-made")
+    if len(shots) < need:
         raise TooFewPictures(f"only {len(shots)} different pictures for this story")
     if credits:  # real photos used need attribution in the caption
         post["_reel_credits"] = list(dict.fromkeys((post.get("_reel_credits") or []) + credits))
-    if people and out[0][0] != "face":  # a Reel about a famous person always opens on their face
-        out[0][0], out[0][1] = "face", people[0]
-        print("[reel] first scene -> the face")
     out[-1][2] += int(duration * FPS) - sum(n for _, _, n in out)  # exact total length
     return [tuple(x) for x in out]
 
@@ -1477,7 +1517,13 @@ def make_reel(post, photo, path):
         scenes = _planned_scenes(post, photo, words, duration)  # visuals that follow what the voice says
         if not scenes:
             count = max(3, min(int(MAX_SCENES * max_len / MAX_LEN), round(duration / SCENE)))
-            plain = _scenes(post, photo, count)
+            plain, had = [], []
+            for kd, it in _scenes(post, photo, count):  # no picture twice here either
+                if not any(it is h for h in had) and not (kd == "photo" and it.info.get("backdrop")):
+                    had.append(it)
+                    plain.append((kd, it))
+            if len(plain) < max(MIN_PICTURES, -(-duration // MAX_HOLD)):
+                raise TooFewPictures(f"only {len(plain)} different pictures for this story")
             per = int(duration * FPS) // len(plain)
             scenes = [(k, it, per) for k, it in plain]
             scenes[-1] = (scenes[-1][0], scenes[-1][1], int(duration * FPS) - per * (len(plain) - 1))

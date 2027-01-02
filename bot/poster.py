@@ -303,7 +303,7 @@ def fresh_person_photo(name, headline):
         tried += 1
         try:
             im = _download(url, WIKI_UA)
-            score = judge_image(im, headline)
+            score = judge_image(im, f"News about {name}")  # the face, not the story: 'no robots' threw out every new one
             if score is None or score[0] < 6 or score[1] < 6 or (len(score) > 2 and score[2] is None):
                 print(f"[poster] fresh photo {title[5:50]} rejected (no clear face / off-topic)")
                 continue
@@ -315,7 +315,7 @@ def fresh_person_photo(name, headline):
     for im, credit, nid in nasa_photos(name, want=2, must=last):  # NASA: public domain, e.g. Elon at SpaceX events
         if is_recent(nid):
             continue
-        score = judge_image(im, headline)
+        score = judge_image(im, f"News about {name}")  # the face, not the story: 'no robots' threw out every new one
         if score is not None and score[0] >= 6 and score[1] >= 6 and (len(score) < 3 or score[2] is not None):
             return im, "📷 Photo: " + credit, nid
     for im, credit, face in openverse_person(name, headline, 1, skip_recent=True):
@@ -565,7 +565,7 @@ def openverse_person(name, headline, want=1, skip=(), skip_recent=False):
             # Wikimedia wants a descriptive bot User-Agent; Flickr refuses those and wants a browser one
             im = _download(url, WIKI_UA if x.get("source") == "wikimedia" else BROWSER_UA)
             judged += 1
-            score = judge_image(im, headline)
+            score = judge_image(im, f"News about {name}")
             if score is not None and (score[0] < 5 or score[1] < 5 or (len(score) > 2 and score[2] is None)):
                 print(f"[poster] Openverse photo '{x.get('title', '')[:40]}' rejected (no clear face / off-topic)")
                 continue
@@ -627,6 +627,7 @@ def _candidates(post):
     prompt = post.get("image_prompt") or post.get("image_query")
     im = _cloudflare_image(prompt, seed) or _ai_image(prompt, seed)
     if im is not None:
+        im.info["ai"] = True
         yield im, None, "AI image"
     for im in _pixabay_photos(post.get("image_query")):
         yield im, None, "Pixabay"
